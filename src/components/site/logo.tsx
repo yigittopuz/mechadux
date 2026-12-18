@@ -1,46 +1,53 @@
+import { useId } from "react";
 import { cn } from "@/lib/cn";
+import { BRAND_GRADIENT, LETTER_COLOR, MARK, WORDMARK } from "./logo-paths";
 
-/**
- * Amblem: QR "finder pattern" + modül ızgarası — 7x7 birimlik keskin kare.
- * Tek renk, crispEdges; 16–24px arası net okunur.
- */
-export function LogoMark({ className }: { className?: string }) {
+function Gradient({ id, x }: { id: string; x: readonly [number, number] }) {
   return (
-    <svg
-      viewBox="0 0 14 14"
-      aria-hidden
-      shapeRendering="crispEdges"
-      className={cn("size-5 shrink-0", className)}
-    >
-      {/* finder pattern (sol üst) */}
-      <path d="M0 0h6v6H0z M1 1v4h4V1z" fill="currentColor" fillRule="evenodd" />
-      <rect x="2" y="2" width="2" height="2" fill="currentColor" />
-      {/* veri modülleri */}
-      <rect x="8" y="0" width="2" height="2" fill="currentColor" />
-      <rect x="12" y="2" width="2" height="2" fill="currentColor" />
-      <rect x="8" y="4" width="4" height="2" fill="currentColor" />
-      <rect x="0" y="8" width="2" height="2" fill="currentColor" />
-      <rect x="4" y="8" width="2" height="4" fill="currentColor" />
-      <rect x="0" y="12" width="4" height="2" fill="currentColor" />
-      {/* vurgu modülü */}
-      <rect x="8" y="8" width="6" height="6" className="fill-accent" />
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={x[0]} y1={0} x2={x[1]} y2={0}>
+      {BRAND_GRADIENT.map((s) => (
+        <stop key={s.offset} offset={s.offset} stopColor={s.color} />
+      ))}
+    </linearGradient>
+  );
+}
+
+/** Yalnızca "m" amblemi (favicon, küçük alanlar). */
+export function LogoMark({ className }: { className?: string }) {
+  const gid = `mx-mark-${useId()}`;
+  return (
+    <svg viewBox={MARK.viewBox} aria-hidden className={cn("h-5 w-auto shrink-0", className)}>
+      <defs>
+        <Gradient id={gid} x={MARK.gradientX} />
+      </defs>
+      <path fill={`url(#${gid})`} fillRule="evenodd" d={MARK.d} />
     </svg>
   );
 }
 
+/**
+ * Yatay Mechadux logosu.
+ * tone="dark": orijinal renkler (koyu zemin, #A9B4C2 harfler).
+ * tone="light": açık zemin varyantı (harfler ana metin rengi #0F172A).
+ */
 export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+  const gid = `mx-word-${useId()}`;
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2.5",
-        tone === "dark" ? "text-white" : "text-fg",
-        className,
-      )}
+    <svg
+      viewBox={WORDMARK.viewBox}
+      role="img"
+      aria-label="Mechadux"
+      className={cn("h-[22px] w-auto shrink-0", className)}
     >
-      <LogoMark />
-      <span className="font-display text-[17px] font-bold leading-none tracking-[0.14em]">
-        MECHADUX
-      </span>
-    </span>
+      <defs>
+        <Gradient id={gid} x={WORDMARK.gradientX} />
+      </defs>
+      <path fill={`url(#${gid})`} fillRule="evenodd" d={WORDMARK.markD} />
+      <path
+        fill={tone === "dark" ? LETTER_COLOR.onDark : LETTER_COLOR.onLight}
+        fillRule="evenodd"
+        d={WORDMARK.lettersD}
+      />
+    </svg>
   );
 }

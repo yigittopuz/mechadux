@@ -20,6 +20,13 @@
 - Birincil Vurgu (Industrial Safety Orange): #EA580C (hover: #C2410C) — yalnızca birincil CTA ve kritik rozetler
 - Yasal Uyum / Başarı: #10B981 | Güvenlik Kalkanı Uyarısı: #DC2626
 
+## Marka Logosu
+- Dosyalar: `public/brand/mechadux-logo-on-light.svg`, `mechadux-logo-on-dark.svg`, `mechadux-mark.svg`; favicon `src/app/icon.svg`.
+- Bileşen: `src/components/site/logo.tsx` (`<Logo tone="light|dark" />`, `<LogoMark />`). Path verisi `logo-paths.ts` — elle düzenleme.
+- Amblem gradyanı (yatay): #2F6FE0 → #5A88D8 → #97AAC8. Yalnızca logoda kullanılır; arayüz gradyanı DEĞİLDİR.
+- Harf rengi: koyu zeminde #A9B4C2 (orijinal), açık zeminde #0F172A.
+- Logo yeniden boyanmaz, gerilmez, gölge/efekt almaz.
+
 ## Tipografi
 - Başlıklar: Space Grotesk (font-semibold/bold, tracking: -0.03em, leading: 1.08)
 - Gövde: Plus Jakarta Sans (15px-16px, leading-relaxed)
