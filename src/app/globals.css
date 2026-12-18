@@ -20,9 +20,11 @@
   --color-fg: #0f172a;
   --color-fg-muted: #475569;
 
-  /* Vurgu (10) — yalnızca birincil CTA ve kritik rozetler */
-  --color-accent: #ea580c;
-  --color-accent-hover: #c2410c;
+  /* Vurgu (10) — logo mavisinden türetildi; yalnızca birincil CTA ve kritik rozetler.
+     accent: beyaz metinle 5.4:1 (AA). accent-bright: koyu zeminde metin/çizgi (ink üzerinde 6.3:1). */
+  --color-accent: #2563d9;
+  --color-accent-hover: #1f4fb0;
+  --color-accent-bright: #6b95e0;
 
   /* Durum */
   --color-ok: #10b981;

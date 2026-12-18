@@ -53,7 +53,9 @@ export function GridSection({
               tone === "dark" ? "text-white/55" : "text-fg-muted",
             )}
           >
-            {index && <span className="text-accent">{index}</span>}
+            {index && (
+              <span className={tone === "dark" ? "text-accent-bright" : "text-accent"}>{index}</span>
+            )}
             {label && <span>{label}</span>}
           </div>
         )}

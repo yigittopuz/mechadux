@@ -50,11 +50,11 @@ export function Tab3d() {
                 className={cn(
                   "label-mono h-8 truncate rounded-[4px] border px-1.5 text-[9px] transition-colors duration-200",
                   isActive
-                    ? "border-accent bg-accent/15 text-white"
+                    ? "border-accent-bright bg-accent/25 text-white"
                     : "border-white/15 text-white/65 hover:border-white/35",
                 )}
               >
-                <span className="text-accent">{p.no}</span> {p.chip}
+                <span className="text-accent-bright">{p.no}</span> {p.chip}
               </button>
             );
           })}
@@ -74,7 +74,7 @@ export function Tab3d() {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="label-mono text-[9px] text-white/50">
-                    <span className="text-accent">{part.no}</span> · P/N {part.pn}
+                    <span className="text-accent-bright">{part.no}</span> · P/N {part.pn}
                   </p>
                   <p className="mt-0.5 font-display text-[15px] font-semibold tracking-[-0.02em]">{part.name}</p>
                   <p className="mt-0.5 text-[11px] text-white/60">{part.spec}</p>
@@ -98,7 +98,7 @@ export function Tab3d() {
                 <span className="label-mono text-[9.5px] text-white/60">{part.ref}</span>
                 <span
                   aria-hidden
-                  className={cn("ml-1.5 size-1.5 rounded-full", part.stockOk ? "bg-ok" : "bg-accent")}
+                  className={cn("ml-1.5 size-1.5 rounded-full", part.stockOk ? "bg-ok" : "bg-white/45")}
                 />
                 <span className="text-white/80">{part.stock}</span>
               </div>

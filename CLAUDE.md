@@ -17,7 +17,9 @@
 - Ana Zemin (Light): #F7F8FA | Kart Yüzeyi: #FFFFFF | İnce Sınır: #E2E6EC
 - Teknik Kontrast Bölümleri (Dark): #0B111B | Kart: #121A26 | Sınır: rgba(255,255,255,0.09)
 - Ana Metin: #0F172A | İkincil Metin: #475569
-- Birincil Vurgu (Industrial Safety Orange): #EA580C (hover: #C2410C) — yalnızca birincil CTA ve kritik rozetler
+- Birincil Vurgu (Logo Mavisi): #2563D9 (hover: #1F4FB0) — yalnızca birincil CTA ve kritik rozetler. Logo gradyanının başlangıcı #2F6FE0 açık zeminde AA kontrastı tutmadığı için bir ton koyusu.
+- Koyu zeminde vurgu (metin/çizgi): #6B95E0 (`accent-bright`)
+- Turuncu (#EA580C) artık kullanılmıyor.
 - Yasal Uyum / Başarı: #10B981 | Güvenlik Kalkanı Uyarısı: #DC2626
 
 ## Marka Logosu
@@ -40,7 +42,7 @@
 ## Kod Haritası (altyapı)
 - Tasarım tokenları: `src/app/globals.css` (`@theme` bloğu — Tailwind v4, ayrı `tailwind.config` yok).
   Sınıf örnekleri: `bg-canvas`, `bg-surface`, `border-line`, `bg-ink`, `bg-ink-card`, `border-ink-line`,
-  `text-fg`, `text-fg-muted`, `bg-accent`, `hover:bg-accent-hover`, `text-ok`, `text-danger`,
+  `text-fg`, `text-fg-muted`, `bg-accent`, `hover:bg-accent-hover`, `text-accent-bright`, `text-ok`, `text-danger`,
   `font-display`, `font-sans`, `font-mono`, `.label-mono`, `.h-display`.
 - Fontlar: `src/app/fonts.ts` (next/font/google, self-host).
 - Hareket sabitleri: `src/lib/motion.ts` (`EASE`, `DUR`, varsayılan transition).

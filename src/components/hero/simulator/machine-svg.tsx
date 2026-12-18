@@ -47,7 +47,7 @@ function circle(center: V3, r: number, plane: "xy" | "yz" | "xz", n = 28): V3[] 
 const FILL = { top: "#1B2534", left: "#141D2A", right: "#0F1722", glass: "#0E1A27" };
 const STROKE = "rgba(255,255,255,0.62)";
 const FAINT = "rgba(255,255,255,0.28)";
-const ACCENT = "#EA580C";
+const ACCENT_LINE = "#6B95E0"; // koyu zeminde çizgi/vurgu
 
 function Box({
   a,
@@ -112,7 +112,7 @@ export function MachineSvg({
   onSelect: (id: PartId) => void;
   labels: Record<PartId, { no: string; name: string }>;
 }) {
-  const st = (id: PartId) => (active === id ? ACCENT : STROKE);
+  const st = (id: PartId) => (active === id ? ACCENT_LINE : STROKE);
 
   // Zemin ızgarası
   const grid: { x1: number; y1: number; x2: number; y2: number }[] = [];
@@ -189,14 +189,14 @@ export function MachineSvg({
       <Box a={[2.55, 1.25, 4.0]} b={[3.15, 1.75, 4.5]} stroke={st("sensor")} />
       <polygon
         points={pts(circle([2.85, 1.5, 4.5], 0.14, "xy", 16))}
-        fill={active === "sensor" ? ACCENT : "#2A3646"}
+        fill={active === "sensor" ? ACCENT_LINE : "#2A3646"}
         stroke={st("sensor")}
         strokeWidth={0.7}
       />
 
       {/* servo motor */}
       <Box a={[5, 1.0, 0.5]} b={[6.4, 2.0, 1.5]} stroke={st("servo")} />
-      <g stroke={active === "servo" ? ACCENT : FAINT} strokeWidth={0.6}>
+      <g stroke={active === "servo" ? ACCENT_LINE : FAINT} strokeWidth={0.6}>
         {fins.map((l, i) => (
           <line key={i} {...l} />
         ))}
@@ -271,14 +271,14 @@ export function MachineSvg({
             className="group cursor-pointer outline-none"
           >
             {!isActive && (
-              <circle cx={x} cy={y} r={11} stroke={ACCENT} strokeWidth={1} className="animate-pin-pulse [transform-box:fill-box] [transform-origin:center]" />
+              <circle cx={x} cy={y} r={11} stroke={ACCENT_LINE} strokeWidth={1} className="animate-pin-pulse [transform-box:fill-box] [transform-origin:center]" />
             )}
             <circle cx={x} cy={y} r={20} fill="transparent" />
             <circle
               cx={x}
               cy={y}
               r={9.5}
-              stroke={ACCENT}
+              stroke={ACCENT_LINE}
               strokeWidth={1}
               className={isActive ? "fill-accent" : "fill-ink transition-colors duration-200 group-hover:fill-accent group-focus-visible:fill-accent"}
             />

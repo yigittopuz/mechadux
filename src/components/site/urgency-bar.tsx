@@ -31,8 +31,8 @@ export function UrgencyBar() {
         </p>
         <p className="flex shrink-0 items-center gap-2" aria-live="polite">
           <span className="relative flex size-1.5">
-            <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" />
-            <span className="relative size-1.5 rounded-full bg-accent" />
+            <span className="absolute inset-0 animate-ping rounded-full bg-accent-bright opacity-60" />
+            <span className="relative size-1.5 rounded-full bg-accent-bright" />
           </span>
           <span className="tabular-nums">
             KALAN <span className="text-white">{days === null ? "--" : days}</span> GÜN
