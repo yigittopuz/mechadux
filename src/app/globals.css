@@ -1,26 +1,126 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Mechadux — Industrial Precision tasarım tokenları (CLAUDE.md ile birebir).
+ * Tailwind v4: tema burada tanımlanır, ayrı tailwind.config dosyası yoktur.
+ */
+@theme {
+  /* Light zemin (60) */
+  --color-canvas: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-line: #e2e6ec;
+
+  /* Dark teknik kontrast bölümleri (30) */
+  --color-ink: #0b111b;
+  --color-ink-card: #121a26;
+  --color-ink-line: rgb(255 255 255 / 0.09);
+
+  /* Metin */
+  --color-fg: #0f172a;
+  --color-fg-muted: #475569;
+
+  /* Vurgu (10) — yalnızca birincil CTA ve kritik rozetler */
+  --color-accent: #ea580c;
+  --color-accent-hover: #c2410c;
+
+  /* Durum */
+  --color-ok: #10b981;
+  --color-danger: #dc2626;
+
+  /* Tipografi — Inter/Roboto/Arial yok, fallback'ler de sistem dışı jenerik değil */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --tracking-display: -0.03em;
+  --tracking-label: 0.06em;
+  --leading-display: 1.08;
+
+  /* Mühendislik eğrisi: tok, yaylanmasız */
+  --ease-precise: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Gölge yok: kalın box-shadow'u varsayılan setten kaldır */
+  --shadow-*: initial;
+  --shadow-hairline: 0 0 0 1px var(--color-line);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 16px;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Teknik etiket / mevzuat kodu / hata kodu / URL */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+
+  @media (min-width: 768px) {
+    .label-mono {
+      font-size: 12px;
+    }
+  }
+
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
