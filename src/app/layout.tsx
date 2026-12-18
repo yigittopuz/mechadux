@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { LenisProvider } from "@/components/providers/lenis-provider";
+import { MotionProvider } from "@/components/providers/motion-provider";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -18,7 +19,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={fontVariables}>
       <body className="min-h-dvh">
-        <LenisProvider>{children}</LenisProvider>
+        <MotionProvider>
+          <LenisProvider>{children}</LenisProvider>
+        </MotionProvider>
       </body>
     </html>
   );
