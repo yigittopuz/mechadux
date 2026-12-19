@@ -53,7 +53,8 @@
 - İçerik verisi: `src/content/` (`solutions`, `sectors`, `packages`, `regulation`, `legal`, `nav`); her kayıt `tr` ve `en` alanı taşır. Metin değişiklikleri buradan yapılır.
 - Şirket bilgileri ve WhatsApp numarası: `src/lib/site.ts` (`COMPANY`, `WHATSAPP_NUMBER`). Köşeli parantezli değerler yer tutucudur.
 - İletişim formu: `src/lib/contact-action.ts` — `CONTACT_WEBHOOK_URL` ortam değişkenine JSON gönderir (gönderimde `locale` alanı bulunur).
-- Ürün simülatörü: `src/components/hero/simulator/` (metinler `data.ts` → `SIM`, `AI_CHAT`, `PARTS`).
+- Ürün simülatörü: `src/components/hero/simulator/`. Metinler `data.ts`'de: telefon dışı metinler site dilinde (`SIM[locale]`); telefon ekranının içi seçilen telefon dilinde (`PHONE`, `GUIDE`, `AI_CHAT`, `PARTS`, hepsi `Record<GuideLang>`: TR, DE, EN, FR, AR).
+- Telefon dili ziyaretçinin tarayıcı dilinden gelir (`detectLang`), desteklenmiyorsa sitenin dili; AR sağdan sola (`RTL_LANGS`). Yeni bir telefon metni beş dilin hepsine eklenir.
 
 ## Next.js sürüm notları
 @AGENTS.md

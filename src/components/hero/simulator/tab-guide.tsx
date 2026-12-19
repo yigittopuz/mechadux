@@ -3,26 +3,19 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Download, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
-import { GUIDE, RTL_LANGS, SIM, type GuideLang } from "./data";
-import { LangPicker } from "./lang-picker";
+import { GUIDE, PHONE, type GuideLang } from "./data";
 type PdfState = "idle" | "loading" | "done";
 
-export function TabGuide({
-  locale,
-  lang,
-  onLang,
-}: {
-  locale: Locale;
-  lang: GuideLang;
-  onLang: (l: GuideLang) => void;
-}) {
-  const [pdf, setPdf] = useState<PdfState>("idle");
+/** `auto`: dil tarayıcıdan algılandı (elle seçilmedi). */
+export function TabGuide({ lang, auto }: { lang: GuideLang; auto: boolean }) {
+  // PDF durumu dile bağlıdır: dil değişince indirme düğmesi baştan başlar.
+  const [pdfState, setPdfState] = useState<{ lang: GuideLang; s: PdfState }>({ lang, s: "idle" });
+  const pdf = pdfState.lang === lang ? pdfState.s : "idle";
+  const setPdf = (s: PdfState) => setPdfState({ lang, s });
   const timer = useRef<number | undefined>(undefined);
   const g = GUIDE[lang];
-  const dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -35,17 +28,7 @@ export function TabGuide({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-3.5 pb-4">
-        <LangPicker
-          id="guide-lang"
-          lang={lang}
-          label={SIM[locale].phoneLang}
-          onChange={(l) => {
-            onLang(l);
-            setPdf("idle");
-          }}
-        />
-
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-4">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={lang}
@@ -53,13 +36,18 @@ export function TabGuide({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: DUR.fast, ease: EASE }}
-            lang={lang.toLowerCase()}
-            dir={dir}
           >
-            <p className="label-mono mt-3 flex items-center gap-1.5 text-[9.5px] text-ok">
-              <span className="size-1 rounded-full bg-ok" aria-hidden />
-              {g.detected}
-            </p>
+            {auto ? (
+              <p className="label-mono flex items-center gap-1.5 text-[9.5px] text-ok">
+                <span className="size-1 rounded-full bg-ok" aria-hidden />
+                {g.detected}
+              </p>
+            ) : (
+              <p className="label-mono flex items-center gap-1.5 text-[9.5px] text-fg-muted">
+                <span className="size-1 rounded-full bg-fg-muted" aria-hidden />
+                {PHONE[lang].manual}
+              </p>
+            )}
 
             <h3 className="mt-2.5 text-[15px] leading-snug tracking-[-0.015em] text-fg">{g.title}</h3>
 
@@ -96,8 +84,6 @@ export function TabGuide({
         <button
           type="button"
           onClick={startPdf}
-          lang={lang.toLowerCase()}
-          dir={dir}
           className="relative flex h-11 w-full items-center justify-between overflow-hidden rounded-md border border-line px-3.5 text-start transition-colors duration-200 hover:border-fg/40"
         >
           {pdf === "loading" && (

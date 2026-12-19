@@ -2,7 +2,6 @@
 import type { Locale } from "@/i18n/config";
 
 export const PRODUCT = {
-  name: { tr: "K-420 Otomatik Paketleme Makinesi", en: "K-420 Automatic Packaging Machine" },
   short: "K-420",
   rev: "REV 2.4",
   url: "qr.mechadux.com/p/k-420-paketleme",
@@ -13,6 +12,125 @@ export type GuideLang = "TR" | "DE" | "EN" | "FR" | "AR";
 
 /** Sağdan sola yazılan kılavuz dilleri. */
 export const RTL_LANGS: GuideLang[] = ["AR"];
+
+export const LANGS: GuideLang[] = ["TR", "DE", "EN", "FR", "AR"];
+
+/** Tarayıcı dil listesinden desteklenen ilk telefon dilini bulur (ör. "de-AT" → "DE"). */
+export function detectLang(languages: readonly string[]): GuideLang | null {
+  for (const l of languages) {
+    const code = l.slice(0, 2).toUpperCase() as GuideLang;
+    if (LANGS.includes(code)) return code;
+  }
+  return null;
+}
+
+/** Telefon ekranındaki arayüz metinleri: seçilen telefon dilinde gösterilir. */
+export type PhoneText = {
+  product: string;
+  passport: string;
+  tabs: { guide: string; ai: string; "3d": string };
+  tablist: string;
+  manual: string;
+  iso: string;
+  scale: string;
+  selected: string;
+  tapPins: string;
+  closeCard: string;
+  spareRequest: string;
+  spareDone: string;
+  arHint: string;
+  arCta: string;
+  drawing: string;
+};
+
+// TODO: DE, FR ve AR arayüz metinleri yayın öncesi ana dil konuşurlarına kontrol ettirilmeli.
+export const PHONE: Record<GuideLang, PhoneText> = {
+  TR: {
+    product: "K-420 Otomatik Paketleme Makinesi",
+    passport: "DİJİTAL ÜRÜN PASAPORTU",
+    tabs: { guide: "Kılavuz", ai: "AI Destek", "3d": "3D & AR" },
+    tablist: "Ürün merkezi",
+    manual: "Dil elle seçildi: Türkçe",
+    iso: "İZOMETRİK",
+    scale: "ÖLÇEK 1:20 · MM",
+    selected: "PARÇA SEÇİLDİ",
+    tapPins: "PİNLERE DOKUNUN",
+    closeCard: "Parça kartını kapat",
+    spareRequest: "Yedek Parça Talebi",
+    spareDone: "Talep oluşturuldu · #SP-0931",
+    arHint: "Gerçek cihazda kamera açılır, K-420 zemine 1:1 ölçekte yerleşir.",
+    arCta: "Mekânında Gör (1:1 AR)",
+    drawing: "K-420 Otomatik Paketleme Makinesi izometrik teknik çizimi",
+  },
+  DE: {
+    product: "K-420 Automatische Verpackungsmaschine",
+    passport: "DIGITALER PRODUKTPASS",
+    tabs: { guide: "Anleitung", ai: "KI-Support", "3d": "3D & AR" },
+    tablist: "Produktzentrale",
+    manual: "Sprache manuell gewählt: Deutsch",
+    iso: "ISOMETRIE",
+    scale: "MASSSTAB 1:20 · MM",
+    selected: "TEIL AUSGEWÄHLT",
+    tapPins: "PINS ANTIPPEN",
+    closeCard: "Teilekarte schließen",
+    spareRequest: "Ersatzteil anfragen",
+    spareDone: "Anfrage erstellt · #SP-0931",
+    arHint: "Auf einem echten Gerät öffnet sich die Kamera und die K-420 steht im Maßstab 1:1 auf dem Boden.",
+    arCta: "Im eigenen Raum ansehen (1:1 AR)",
+    drawing: "Isometrische technische Zeichnung der K-420 Automatischen Verpackungsmaschine",
+  },
+  EN: {
+    product: "K-420 Automatic Packaging Machine",
+    passport: "DIGITAL PRODUCT PASSPORT",
+    tabs: { guide: "Manual", ai: "AI Support", "3d": "3D & AR" },
+    tablist: "Product hub",
+    manual: "Language chosen manually: English",
+    iso: "ISOMETRIC",
+    scale: "SCALE 1:20 · MM",
+    selected: "PART SELECTED",
+    tapPins: "TAP THE PINS",
+    closeCard: "Close part card",
+    spareRequest: "Request Spare Part",
+    spareDone: "Request created · #SP-0931",
+    arHint: "On a real device the camera opens and the K-420 is placed on the floor at 1:1 scale.",
+    arCta: "View in Your Space (1:1 AR)",
+    drawing: "Isometric technical drawing of the K-420 Automatic Packaging Machine",
+  },
+  FR: {
+    product: "Machine d’emballage automatique K-420",
+    passport: "PASSEPORT NUMÉRIQUE PRODUIT",
+    tabs: { guide: "Notice", ai: "Support IA", "3d": "3D & RA" },
+    tablist: "Espace produit",
+    manual: "Langue choisie manuellement : français",
+    iso: "ISOMÉTRIE",
+    scale: "ÉCHELLE 1:20 · MM",
+    selected: "PIÈCE SÉLECTIONNÉE",
+    tapPins: "TOUCHEZ LES REPÈRES",
+    closeCard: "Fermer la fiche pièce",
+    spareRequest: "Demander une pièce",
+    spareDone: "Demande créée · #SP-0931",
+    arHint: "Sur un appareil réel, la caméra s’ouvre et la K-420 est posée au sol à l’échelle 1:1.",
+    arCta: "Voir chez vous (RA 1:1)",
+    drawing: "Dessin technique isométrique de la machine d’emballage automatique K-420",
+  },
+  AR: {
+    product: "آلة التغليف الأوتوماتيكية K-420",
+    passport: "جواز المنتج الرقمي",
+    tabs: { guide: "الدليل", ai: "الدعم الذكي", "3d": "ثلاثي الأبعاد" },
+    tablist: "مركز المنتج",
+    manual: "تم اختيار اللغة يدويًا: العربية",
+    iso: "منظور أيزومتري",
+    scale: "المقياس 1:20 · مم",
+    selected: "تم اختيار القطعة",
+    tapPins: "المس النقاط",
+    closeCard: "إغلاق بطاقة القطعة",
+    spareRequest: "طلب قطعة غيار",
+    spareDone: "تم إنشاء الطلب SP-0931",
+    arHint: "على جهاز حقيقي تُفتح الكاميرا وتُوضع K-420 على الأرض بمقياس 1:1.",
+    arCta: "شاهدها في مكانك بالواقع المعزز",
+    drawing: "رسم فني أيزومتري لآلة التغليف الأوتوماتيكية K-420",
+  },
+};
 
 export const GUIDE: Record<
   GuideLang,
@@ -215,7 +333,7 @@ export const AI_CHAT: Record<GuideLang, Chat> = {
     head: "MECHADUX AI · دليل K-420",
     shieldLabel: "درع السلامة",
     handoff: "إرسال إلى الصيانة مع ملخص",
-    handoffDone: "تم الإرسال إلى الصيانة · الطلب #SR-2417 · أُرفق الملخص ومصدر الصفحة 14",
+    handoffDone: "تم الإرسال إلى الصيانة · الطلب SR-2417 · أُرفق الملخص ومصدر الصفحة 14",
   },
 };
 
@@ -239,6 +357,7 @@ export const DEFAULT_LANG: Record<Locale, GuideLang> = { tr: "TR", en: "EN" };
 export type PartId = "sensor" | "panel" | "servo";
 
 type Part = {
+  id: PartId;
   no: string;
   name: string;
   chip: string;
@@ -253,6 +372,7 @@ type Part = {
 
 const PARTS_TR: Record<PartId, Part> = {
   sensor: {
+    id: "sensor",
     no: "01",
     name: "Basınç Sensörü",
     chip: "Sensör",
@@ -265,6 +385,7 @@ const PARTS_TR: Record<PartId, Part> = {
     stockOk: true,
   },
   panel: {
+    id: "panel",
     no: "02",
     name: "Kontrol Paneli",
     chip: "Panel",
@@ -277,6 +398,7 @@ const PARTS_TR: Record<PartId, Part> = {
     stockOk: true,
   },
   servo: {
+    id: "servo",
     no: "03",
     name: "Ana Servo Motor",
     chip: "Servo",
@@ -320,46 +442,116 @@ const PARTS_EN: Record<PartId, Part> = {
   },
 };
 
-export const PARTS: Record<Locale, Record<PartId, Part>> = { tr: PARTS_TR, en: PARTS_EN };
+const PARTS_DE: Record<PartId, Part> = {
+  sensor: {
+    ...PARTS_TR.sensor,
+    name: "Drucksensor",
+    chip: "Sensor",
+    faultText: "Drucksignal niedrig / fehlt",
+    ref: "Seite 14 · §4.2",
+    stock: "Auf Lager · 2 Werktage",
+  },
+  panel: {
+    ...PARTS_TR.panel,
+    name: "Bedienpanel",
+    chip: "Panel",
+    spec: '7" Touch-HMI · PROFINET',
+    faultText: "Zeitüberschreitung SPS-Kommunikation",
+    ref: "Seite 9 · §3.1",
+    stock: "Auf Lager · 3 Werktage",
+  },
+  servo: {
+    ...PARTS_TR.servo,
+    name: "Hauptservomotor",
+    chip: "Servo",
+    spec: "750 W · 3000 U/min · 2,39 Nm",
+    faultText: "Überstrom / Antriebsalarm",
+    ref: "Seite 22 · §5.4",
+    stock: "Lieferant · 5 Werktage",
+  },
+};
 
-/** Simülatör arayüz metinleri. */
+const PARTS_FR: Record<PartId, Part> = {
+  sensor: {
+    ...PARTS_TR.sensor,
+    name: "Capteur de pression",
+    chip: "Capteur",
+    faultText: "Signal de pression faible / absent",
+    ref: "Page 14 · §4.2",
+    stock: "En stock · 2 jours ouvrés",
+  },
+  panel: {
+    ...PARTS_TR.panel,
+    name: "Pupitre de commande",
+    chip: "Pupitre",
+    spec: '7" IHM tactile · PROFINET',
+    faultText: "Délai de communication API dépassé",
+    ref: "Page 9 · §3.1",
+    stock: "En stock · 3 jours ouvrés",
+  },
+  servo: {
+    ...PARTS_TR.servo,
+    name: "Servomoteur principal",
+    chip: "Servo",
+    spec: "750 W · 3000 tr/min · 2,39 Nm",
+    faultText: "Surintensité / alarme variateur",
+    ref: "Page 22 · §5.4",
+    stock: "Fournisseur · 5 jours ouvrés",
+  },
+};
+
+const PARTS_AR: Record<PartId, Part> = {
+  sensor: {
+    ...PARTS_TR.sensor,
+    name: "حساس الضغط",
+    chip: "الحساس",
+    spec: "0–10 بار · القيمة الاسمية 6.0 بار · M12",
+    faultText: "إشارة الضغط منخفضة / مفقودة",
+    ref: "الصفحة 14 · القسم 4.2",
+    stock: "متوفر · يوما عمل",
+  },
+  panel: {
+    ...PARTS_TR.panel,
+    name: "لوحة التحكم",
+    chip: "اللوحة",
+    spec: 'شاشة لمس HMI مقاس 7" · PROFINET',
+    faultText: "انتهاء مهلة اتصال PLC",
+    ref: "الصفحة 9 · القسم 3.1",
+    stock: "متوفر · 3 أيام عمل",
+  },
+  servo: {
+    ...PARTS_TR.servo,
+    name: "محرك السيرفو الرئيسي",
+    chip: "السيرفو",
+    spec: "750 واط · 3000 دورة/دقيقة · 2.39 نيوتن·متر",
+    faultText: "تيار زائد / إنذار وحدة التشغيل",
+    ref: "الصفحة 22 · القسم 5.4",
+    stock: "من المورّد · 5 أيام عمل",
+  },
+};
+
+export const PARTS: Record<GuideLang, Record<PartId, Part>> = {
+  TR: PARTS_TR,
+  DE: PARTS_DE,
+  EN: PARTS_EN,
+  FR: PARTS_FR,
+  AR: PARTS_AR,
+};
+
+/** Simülatörün telefon dışındaki metinleri: sitenin dilinde gösterilir. */
 export const SIM = {
   tr: {
-    tabs: { guide: "Kılavuz", ai: "AI Destek", "3d": "3D & AR" },
-    tablist: "Ürün merkezi",
     label: "MAKİNE ETİKETİ",
     scanned: "TARANDI",
-    passport: "DİJİTAL ÜRÜN PASAPORTU",
-    caption: "Örnek ürün sayfası — sekmelere dokunarak inceleyin",
+    caption: "Örnek ürün sayfası — dili değiştirip sekmelere dokunarak inceleyin",
     phoneLang: "Telefon dili",
     replay: "Simülasyonu yeniden oynat",
-    iso: "İZOMETRİK",
-    scale: "ÖLÇEK 1:20 · MM",
-    selected: "PARÇA SEÇİLDİ",
-    tapPins: "PİNLERE DOKUNUN",
-    closeCard: "Parça kartını kapat",
-    spareRequest: "Yedek Parça Talebi",
-    arHint: "Gerçek cihazda kamera açılır, K-420 zemine 1:1 ölçekte yerleşir.",
-    arCta: "Mekânında Gör (1:1 AR)",
-    drawing: "K-420 Otomatik Paketleme Makinesi izometrik teknik çizimi",
   },
   en: {
-    tabs: { guide: "Manual", ai: "AI Support", "3d": "3D & AR" },
-    tablist: "Product hub",
     label: "MACHINE LABEL",
     scanned: "SCANNED",
-    passport: "DIGITAL PRODUCT PASSPORT",
-    caption: "Sample product page — tap the tabs to explore",
+    caption: "Sample product page — switch the language and tap the tabs to explore",
     phoneLang: "Phone language",
     replay: "Replay simulation",
-    iso: "ISOMETRIC",
-    scale: "SCALE 1:20 · MM",
-    selected: "PART SELECTED",
-    tapPins: "TAP THE PINS",
-    closeCard: "Close part card",
-    spareRequest: "Request Spare Part",
-    arHint: "On a real device the camera opens and the K-420 is placed on the floor at 1:1 scale.",
-    arCta: "View in Your Space (1:1 AR)",
-    drawing: "Isometric technical drawing of the K-420 Automatic Packaging Machine",
   },
 } as const satisfies Record<Locale, unknown>;

@@ -2,11 +2,12 @@
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { BookOpen, Box, Lock, MessageSquareText, Signal, BatteryMedium } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
 import type { Locale } from "@/i18n/config";
-import { DEFAULT_LANG, PRODUCT, SIM, type GuideLang } from "./data";
+import { DEFAULT_LANG, PHONE, PRODUCT, RTL_LANGS, SIM, detectLang, type GuideLang } from "./data";
+import { LangPicker } from "./lang-picker";
 import { QrGlyph } from "./qr-glyph";
 import { TabGuide } from "./tab-guide";
 import { TabAi } from "./tab-ai";
@@ -20,12 +21,23 @@ const TABS: { id: TabId; Icon: typeof BookOpen }[] = [
   { id: "3d", Icon: Box },
 ];
 
+// Tarayıcının dil listesi oturum boyunca değişmez; abonelik gerekmez.
+const noSubscribe = () => () => {};
+const browserLang = () => detectLang(navigator.languages ?? [navigator.language]);
+const serverLang = () => null;
+
 /** Hero sağ kolonu: blueprint zemin + fiziksel QR etiketi + mobil ürün pasaportu. */
 export function Simulator({ locale }: { locale: Locale }) {
   const t = SIM[locale];
   const [tab, setTab] = useState<TabId>("guide");
-  // Telefon dili: kılavuz ve servis asistanı sekmelerinde ortak
-  const [lang, setLang] = useState<GuideLang>(DEFAULT_LANG[locale]);
+  // Telefon dili, ürünün gerçek davranışı gibi ziyaretçinin tarayıcı dilinden gelir;
+  // desteklenmiyorsa sitenin dili. Ziyaretçi elle değiştirirse o geçerli olur.
+  const detected = useSyncExternalStore(noSubscribe, browserLang, serverLang);
+  const [chosen, setChosen] = useState<GuideLang | null>(null);
+  const lang = chosen ?? detected ?? DEFAULT_LANG[locale];
+  const p = PHONE[lang];
+  const code = lang.toLowerCase();
+  const dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
 
   return (
     <div className="relative flex h-full flex-col items-center gap-5 overflow-hidden px-4 py-8 sm:px-8 md:py-10">
@@ -65,72 +77,83 @@ export function Simulator({ locale }: { locale: Locale }) {
             <span className="truncate font-mono text-[10.5px]">{PRODUCT.url}</span>
           </div>
 
-          {/* ürün başlığı */}
-          <div className="flex shrink-0 items-start justify-between gap-3 px-4 pt-3.5 pb-3">
-            <div className="min-w-0">
-              <p className="label-mono text-[9.5px] text-fg-muted">{t.passport}</p>
-              <p className="mt-1 font-display text-[16px] font-semibold leading-tight tracking-[-0.02em] text-fg">
-                {PRODUCT.name[locale]}
-              </p>
-            </div>
-            <span className="label-mono mt-0.5 shrink-0 rounded-[4px] border border-accent/40 px-1.5 py-0.5 text-[9.5px] text-accent">
-              {PRODUCT.rev}
-            </span>
-          </div>
-
-          {/* sekmeler */}
-          <LayoutGroup id="sim-tabs">
-            <div role="tablist" aria-label={t.tablist} className="flex shrink-0 border-y border-line">
-              {TABS.map(({ id, Icon }) => {
-                const active = tab === id;
-                return (
-                  <button
-                    key={id}
-                    id={`sim-tab-${id}`}
-                    role="tab"
-                    type="button"
-                    aria-selected={active}
-                    aria-controls={`sim-panel-${id}`}
-                    onClick={() => setTab(id)}
-                    className={cn(
-                      "relative flex h-11 flex-1 items-center justify-center gap-1.5 text-[12.5px] font-semibold transition-colors duration-200",
-                      active ? "text-fg" : "text-fg-muted hover:text-fg",
-                    )}
-                  >
-                    <Icon className="size-3.5" strokeWidth={1.5} />
-                    {t.tabs[id]}
-                    {active && (
-                      <motion.span
-                        layoutId="sim-tab-bar"
-                        className="absolute inset-x-3 -bottom-px h-[2px] bg-fg"
-                        transition={{ duration: DUR.base, ease: EASE }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </LayoutGroup>
-
-          {/* panel */}
-          <div className="relative min-h-0 flex-1">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={tab}
-                id={`sim-panel-${tab}`}
-                role="tabpanel"
-                aria-labelledby={`sim-tab-${tab}`}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: DUR.fast, ease: EASE }}
-                className="absolute inset-0"
+          {/* telefon dilindeki ürün sayfası */}
+          <div lang={code} dir={dir} className="flex min-h-0 flex-1 flex-col">
+            {/* ürün başlığı */}
+            <div className="flex shrink-0 items-start justify-between gap-3 px-4 pt-3.5 pb-2.5">
+              <div className="min-w-0">
+                <p className="label-mono text-[9.5px] text-fg-muted">{p.passport}</p>
+                <p className="mt-1 font-display text-[16px] font-semibold leading-tight tracking-[-0.02em] text-fg">
+                  {p.product}
+                </p>
+              </div>
+              <span
+                dir="ltr"
+                className="label-mono mt-0.5 shrink-0 rounded-[4px] border border-accent/40 px-1.5 py-0.5 text-[9.5px] text-accent"
               >
-                {tab === "guide" && <TabGuide locale={locale} lang={lang} onLang={setLang} />}
-                {tab === "ai" && <TabAi locale={locale} lang={lang} onLang={setLang} />}
-                {tab === "3d" && <Tab3d locale={locale} />}
-              </motion.div>
-            </AnimatePresence>
+                {PRODUCT.rev}
+              </span>
+            </div>
+
+            {/* telefon dili: tüm sekmelerde ortak */}
+            <div lang={locale} dir="ltr" className="shrink-0 px-4 pb-3">
+              <LangPicker id="phone-lang" lang={lang} label={t.phoneLang} onChange={setChosen} />
+            </div>
+
+            {/* sekmeler */}
+            <LayoutGroup id="sim-tabs">
+              <div role="tablist" aria-label={p.tablist} className="flex shrink-0 border-y border-line">
+                {TABS.map(({ id, Icon }) => {
+                  const active = tab === id;
+                  return (
+                    <button
+                      key={id}
+                      id={`sim-tab-${id}`}
+                      role="tab"
+                      type="button"
+                      aria-selected={active}
+                      aria-controls={`sim-panel-${id}`}
+                      onClick={() => setTab(id)}
+                      className={cn(
+                        "relative flex h-11 flex-1 items-center justify-center gap-1.5 text-[12.5px] font-semibold transition-colors duration-200",
+                        active ? "text-fg" : "text-fg-muted hover:text-fg",
+                      )}
+                    >
+                      <Icon className="size-3.5" strokeWidth={1.5} />
+                      {p.tabs[id]}
+                      {active && (
+                        <motion.span
+                          layoutId="sim-tab-bar"
+                          className="absolute inset-x-3 -bottom-px h-[2px] bg-fg"
+                          transition={{ duration: DUR.base, ease: EASE }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
+
+            {/* panel */}
+            <div className="relative min-h-0 flex-1">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={tab}
+                  id={`sim-panel-${tab}`}
+                  role="tabpanel"
+                  aria-labelledby={`sim-tab-${tab}`}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: DUR.fast, ease: EASE }}
+                  className="absolute inset-0"
+                >
+                  {tab === "guide" && <TabGuide lang={lang} auto={chosen === null} />}
+                  {tab === "ai" && <TabAi key={lang} locale={locale} lang={lang} />}
+                  {tab === "3d" && <Tab3d lang={lang} />}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>

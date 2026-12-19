@@ -196,7 +196,7 @@ export function PartsVisual({ locale }: { locale: Locale }) {
           </tr>
         </thead>
         <tbody>
-          {Object.values(PARTS[locale]).map((p) => (
+          {Object.values(PARTS[DEFAULT_LANG[locale]]).map((p) => (
             <tr key={p.pn} className="border-b border-line last:border-b-0">
               <td className="px-5 py-3 align-top">
                 <span className="font-medium text-fg">{p.name}</span>

@@ -6,8 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { DUR, EASE } from "@/lib/motion";
 import type { Locale } from "@/i18n/config";
-import { AI_CHAT as CHATS, DEFAULT_LANG, HANDOFF_SUMMARY, RTL_LANGS, SIM, type GuideLang } from "./data";
-import { LangPicker } from "./lang-picker";
+import { AI_CHAT as CHATS, DEFAULT_LANG, HANDOFF_SUMMARY, SIM, type GuideLang } from "./data";
 
 /**
  * Aşamalar:
@@ -21,19 +20,10 @@ const item = {
   animate: { opacity: 1, y: 0, transition: { duration: DUR.base, ease: EASE } },
 };
 
-export function TabAi({
-  locale,
-  lang,
-  onLang,
-}: {
-  locale: Locale;
-  lang: GuideLang;
-  onLang: (l: GuideLang) => void;
-}) {
+/** Dil değişince üst bileşen `key` ile yeniden kurar; sohbet o dilde baştan oynar. */
+export function TabAi({ locale, lang }: { locale: Locale; lang: GuideLang }) {
   const AI_CHAT = CHATS[lang];
   const t = SIM[locale];
-  const dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
-  const code = lang.toLowerCase();
   // Sohbet başka bir dildeyse servis ekibine giden özet sitenin dilinde gösterilir
   const summary = lang !== DEFAULT_LANG[locale] ? HANDOFF_SUMMARY[locale] : null;
   const reduce = useReducedMotion();
@@ -49,20 +39,13 @@ export function TabAi({
     }
     const ids = TIMELINE.map((ms, i) => window.setTimeout(() => setStage(i), ms));
     return () => ids.forEach((id) => window.clearTimeout(id));
-  }, [run, reduce, lang]);
+  }, [run, reduce]);
 
   // Yeni içerik geldikçe sohbet alanını aşağı kaydır.
   useEffect(() => {
     const el = scroller.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduce ? "auto" : "smooth" });
   }, [stage, sent, reduce]);
-
-  const changeLang = (l: GuideLang) => {
-    if (l === lang) return;
-    setSent(false);
-    setStage(0);
-    onLang(l);
-  };
 
   const replay = () => {
     setSent(false);
@@ -74,14 +57,9 @@ export function TabAi({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="shrink-0 px-4 pt-3.5">
-        <LangPicker id="ai-lang" lang={lang} label={t.phoneLang} onChange={changeLang} />
-      </div>
       <div
         ref={scroller}
-        lang={code}
-        dir={dir}
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pt-3 pb-4"
+        className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pt-3.5 pb-4"
         aria-live="polite"
       >
         {/* kullanıcı sorusu */}
@@ -188,8 +166,6 @@ export function TabAi({
       <div className="flex shrink-0 items-center gap-2 border-t border-line p-3">
         <button
           type="button"
-          lang={code}
-          dir={dir}
           disabled={stage < LAST || sent}
           onClick={() => setSent(true)}
           className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-md bg-fg px-3 text-[12px] font-semibold text-white transition-[background-color,opacity] duration-200 hover:bg-fg/90 disabled:opacity-40"
@@ -201,6 +177,7 @@ export function TabAi({
         <button
           type="button"
           onClick={replay}
+          lang={locale}
           aria-label={t.replay}
           className="grid size-11 shrink-0 place-items-center rounded-md border border-line text-fg-muted transition-colors duration-200 hover:text-fg"
         >

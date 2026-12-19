@@ -4,11 +4,9 @@ import { LayoutGroup, motion } from "framer-motion";
 import { Globe } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
-import type { GuideLang } from "./data";
+import { LANGS, type GuideLang } from "./data";
 
-export const LANGS: GuideLang[] = ["TR", "DE", "EN", "FR", "AR"];
-
-/** Telefon dili seçici: kılavuz ve servis asistanı sekmelerinde ortak. */
+/** Telefon dili seçici: telefon ekranındaki tüm sekmeler bu dili kullanır. */
 export function LangPicker({
   id,
   lang,

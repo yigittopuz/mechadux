@@ -1,37 +1,40 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { FileText, PackageSearch, ScanLine, X } from "lucide-react";
+import { Check, FileText, PackageSearch, ScanLine, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
-import type { Locale } from "@/i18n/config";
-import { PARTS as ALL_PARTS, PRODUCT, SIM, type PartId } from "./data";
+import { PARTS as ALL_PARTS, PHONE, PRODUCT, type GuideLang, type PartId } from "./data";
 import { MachineSvg } from "./machine-svg";
 
 const ORDER: PartId[] = ["sensor", "panel", "servo"];
 
-export function Tab3d({ locale }: { locale: Locale }) {
-  const PARTS = ALL_PARTS[locale];
-  const t = SIM[locale];
+export function Tab3d({ lang }: { lang: GuideLang }) {
+  const PARTS = ALL_PARTS[lang];
+  const t = PHONE[lang];
   const [active, setActive] = useState<PartId | null>(null);
   const [arHint, setArHint] = useState(false);
+  // Talebi oluşturulan parçalar (demo: gerçek üründe servis paneline düşer)
+  const [requested, setRequested] = useState<PartId[]>([]);
   const part = active ? PARTS[active] : null;
 
   return (
     <div className="flex h-full flex-col">
       <div className="relative min-h-0 flex-1 overflow-hidden bg-ink">
         {/* başlık bloğu */}
-        <div className="label-mono pointer-events-none absolute top-2.5 left-3 z-10 text-[9px] leading-relaxed text-white/55">
-          <p className="text-white/75">{PRODUCT.short} · {t.iso}</p>
+        <div className="label-mono pointer-events-none absolute start-3 top-2.5 z-10 text-[9px] leading-relaxed text-white/55">
+          <p className="text-white/75">
+            <span dir="ltr">{PRODUCT.short}</span> · {t.iso}
+          </p>
           <p>{t.scale}</p>
         </div>
-        <p className="label-mono pointer-events-none absolute top-2.5 right-3 z-10 text-[9px] text-white/55">
+        <p className="label-mono pointer-events-none absolute end-3 top-2.5 z-10 text-[9px] text-white/55">
           {active ? t.selected : t.tapPins}
         </p>
 
-        {/* çizim (pinler SVG içinde) */}
-        <div className="absolute inset-x-1 top-9 bottom-12">
+        {/* çizim (pinler SVG içinde); çizim yönü dile göre aynalanmaz */}
+        <div dir="ltr" className="absolute inset-x-1 top-9 bottom-12">
           <MachineSvg
             active={active}
             onSelect={(id) => setActive((cur) => (cur === id ? null : id))}
@@ -78,7 +81,8 @@ export function Tab3d({ locale }: { locale: Locale }) {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="label-mono text-[9px] text-white/50">
-                    <span className="text-accent-bright">{part.no}</span> · P/N {part.pn}
+                    <span className="text-accent-bright">{part.no}</span> ·{" "}
+                    <span dir="ltr">P/N {part.pn}</span>
                   </p>
                   <p className="mt-0.5 font-display text-[15px] font-semibold tracking-[-0.02em]">{part.name}</p>
                   <p className="mt-0.5 text-[11px] text-white/60">{part.spec}</p>
@@ -87,33 +91,44 @@ export function Tab3d({ locale }: { locale: Locale }) {
                   type="button"
                   onClick={() => setActive(null)}
                   aria-label={t.closeCard}
-                  className="-mt-2 -mr-2 grid size-10 place-items-center rounded-md text-white/60 hover:text-white"
+                  className="-mt-2 -me-2 grid size-10 place-items-center rounded-md text-white/60 hover:text-white"
                 >
                   <X className="size-4" strokeWidth={1.5} />
                 </button>
               </div>
 
               <div className="mt-2.5 grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-1.5 border-t border-ink-line pt-2.5 text-[11px]">
-                <span className="label-mono rounded-[3px] bg-danger/20 px-1.5 py-0.5 text-[9px] text-[#FCA5A5]">
+                <span dir="ltr" className="label-mono rounded-[3px] bg-danger/20 px-1.5 py-0.5 text-[9px] text-[#FCA5A5]">
                   {part.fault}
                 </span>
                 <span className="text-white/80">{part.faultText}</span>
-                <FileText className="ml-1 size-3.5 text-white/50" strokeWidth={1.5} />
+                <FileText className="ms-1 size-3.5 text-white/50" strokeWidth={1.5} />
                 <span className="label-mono text-[9.5px] text-white/60">{part.ref}</span>
                 <span
                   aria-hidden
-                  className={cn("ml-1.5 size-1.5 rounded-full", part.stockOk ? "bg-ok" : "bg-white/45")}
+                  className={cn("ms-1.5 size-1.5 rounded-full", part.stockOk ? "bg-ok" : "bg-white/45")}
                 />
                 <span className="text-white/80">{part.stock}</span>
               </div>
 
-              <button
-                type="button"
-                className="mt-3 flex h-9 w-full items-center justify-center gap-2 rounded-md border border-white/15 text-[11.5px] font-semibold transition-colors duration-200 hover:border-white/40"
-              >
-                <PackageSearch className="size-3.5" strokeWidth={1.5} />
-                {t.spareRequest}
-              </button>
+              {requested.includes(part.id) ? (
+                <p
+                  role="status"
+                  className="mt-3 flex h-9 w-full items-center justify-center gap-2 rounded-md border border-ok/40 bg-ok/10 text-[11.5px] font-semibold text-[#6EE7B7]"
+                >
+                  <Check className="size-3.5" strokeWidth={1.5} />
+                  {t.spareDone}
+                </p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setRequested((r) => [...r, part.id])}
+                  className="mt-3 flex h-9 w-full items-center justify-center gap-2 rounded-md border border-white/15 text-[11.5px] font-semibold transition-colors duration-200 hover:border-white/40"
+                >
+                  <PackageSearch className="size-3.5" strokeWidth={1.5} />
+                  {t.spareRequest}
+                </button>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
@@ -131,12 +146,12 @@ export function Tab3d({ locale }: { locale: Locale }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: DUR.fast, ease: EASE }}
-              className="flex h-11 w-full items-center gap-2.5 rounded-md border border-line bg-canvas px-3 text-left"
+              className="flex h-11 w-full items-center gap-2.5 rounded-md border border-line bg-canvas px-3 text-start"
             >
               <ScanLine className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
               <span className="text-[11px] leading-snug text-fg">
                 {t.arHint}
-                <span className="label-mono block text-[8.5px] text-fg-muted">
+                <span dir="ltr" className="label-mono block text-[8.5px] text-fg-muted">
                   IOS QUICK LOOK · ANDROID SCENE VIEWER
                 </span>
               </span>
