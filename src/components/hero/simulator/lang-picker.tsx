@@ -4,6 +4,7 @@ import { LayoutGroup, motion } from "framer-motion";
 import { Globe } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
+import { radioKeyDown } from "@/components/ui/radio-keys";
 import { LANGS, type GuideLang } from "./data";
 
 /** Telefon dili seçici: telefon ekranındaki tüm sekmeler bu dili kullanır. */
@@ -30,7 +31,9 @@ export function LangPicker({
                 type="button"
                 role="radio"
                 aria-checked={active}
+                tabIndex={active ? 0 : -1}
                 onClick={() => onChange(l)}
+                onKeyDown={(e) => radioKeyDown(e, LANGS, lang, onChange)}
                 className={cn(
                   "label-mono relative h-9 w-10 rounded-[4px] text-[10.5px] transition-colors duration-200",
                   active ? "text-white" : "text-fg-muted hover:text-fg",

@@ -15,6 +15,15 @@ export const RTL_LANGS: GuideLang[] = ["AR"];
 
 export const LANGS: GuideLang[] = ["TR", "DE", "EN", "FR", "AR"];
 
+/** Dillerin kendi dilindeki adı (dil seçicilerde). */
+export const LANG_NATIVE: Record<GuideLang, string> = {
+  TR: "Türkçe",
+  DE: "Deutsch",
+  EN: "English",
+  FR: "Français",
+  AR: "العربية",
+};
+
 /** Tarayıcı dil listesinden desteklenen ilk telefon dilini bulur (ör. "de-AT" → "DE"). */
 export function detectLang(languages: readonly string[]): GuideLang | null {
   for (const l of languages) {

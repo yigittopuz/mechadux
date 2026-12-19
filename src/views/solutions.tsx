@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { CtaBand } from "@/components/layout/cta-band";
 import { PageHeader } from "@/components/layout/page-header";
-import { SOLUTION_VISUALS } from "@/components/solutions/visuals";
+import { SolutionVisual } from "@/components/solutions/visuals";
 import { ButtonLink } from "@/components/ui/button";
 import { getSolutions } from "@/content/solutions";
 import { path, type Locale } from "@/i18n/config";
@@ -82,7 +82,6 @@ export function SolutionsView({ locale: l }: { locale: Locale }) {
       </nav>
 
       {solutions.map((s, i) => {
-        const Visual = SOLUTION_VISUALS[s.key];
         return (
           <section
             key={s.id}
@@ -109,7 +108,7 @@ export function SolutionsView({ locale: l }: { locale: Locale }) {
                 </ul>
               </div>
               <div className={cn("min-w-0", i % 2 === 1 && "lg:order-1")}>
-                <Visual locale={l} />
+                <SolutionVisual kind={s.key} locale={l} />
               </div>
             </Container>
           </section>
