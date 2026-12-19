@@ -11,7 +11,7 @@ import { MobileCta } from "./mobile-cta";
 /** Her dilin kök düzeni bu kabuğu kullanır: <html lang>, header, footer, mobil iletişim çubuğu. */
 export function SiteShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang={HTML_LANG[locale]} className={fontVariables}>
+    <html lang={HTML_LANG[locale]} className={fontVariables} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
         <a
           href="#icerik"

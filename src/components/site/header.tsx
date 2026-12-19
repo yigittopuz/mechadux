@@ -53,7 +53,7 @@ function LangSwitch({
 function UtilityBar({ locale }: { locale: Locale }) {
   const t = UI[locale];
   return (
-    <div className="bg-ink text-[13px] text-white/75">
+    <div className="bg-ink text-[13px] text-white/75 print:hidden">
       <Container className="flex h-9 items-center justify-between gap-4">
         <p className="truncate">
           <span className="hidden sm:inline">{t.regulationBar(REGULATION.code[locale], REGULATION.effectiveLabel[locale])}</span>
@@ -185,7 +185,7 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <>
       <UtilityBar locale={locale} />
-      <header ref={navRef} className="sticky top-0 z-50 border-b border-line bg-surface" onPointerLeave={() => hoverOpen(null)}>
+      <header ref={navRef} className="sticky top-0 z-50 border-b border-line bg-surface print:hidden" onPointerLeave={() => hoverOpen(null)}>
         <Container className="flex h-[68px] items-center justify-between gap-6">
           <Link href={path("home", locale)} aria-label={t.homeAria} onClick={close} className="shrink-0">
             <Logo className="h-[22px] md:h-6" />

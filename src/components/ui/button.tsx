@@ -22,7 +22,7 @@ const SIZE: Record<Size, string> = {
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
   return cn(
     "inline-flex select-none items-center justify-center whitespace-nowrap rounded-[5px] font-semibold",
-    "transition-[background-color,border-color,color] duration-200 ease-[var(--ease-precise)]",
+    "transition-[background-color,border-color,color,transform] duration-200 ease-[var(--ease-precise)] active:translate-y-px",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT[variant],
     SIZE[size],

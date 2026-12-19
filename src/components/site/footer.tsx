@@ -45,7 +45,7 @@ function Contact({ label, value, href }: { label: string; value: string; href?: 
 export function Footer({ locale: l }: { locale: Locale }) {
   const t = UI[l];
   return (
-    <footer id="site-footer" className="bg-ink text-white">
+    <footer id="site-footer" className="bg-ink text-white print:hidden">
       <Container className="grid gap-12 py-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo tone="dark" className="h-6" />

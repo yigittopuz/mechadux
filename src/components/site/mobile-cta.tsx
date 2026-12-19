@@ -53,7 +53,7 @@ export function MobileCta({ locale }: { locale: Locale }) {
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
           transition={{ duration: DUR.base, ease: EASE }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface print:hidden px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden"
         >
           <div className="mx-auto flex max-w-[560px] gap-2">
             <ButtonLink href={contactHref} className="flex-1">

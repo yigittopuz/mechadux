@@ -3,7 +3,7 @@
 import { CircleAlert, CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { legalHref } from "@/content/legal";
 import { getPackage, getPackages } from "@/content/packages";
@@ -103,9 +103,21 @@ export function ContactForm({ locale: l, defaultPackage }: { locale: Locale; def
   const aria = (k: ContactField) =>
     e[k] ? { "aria-invalid": true as const, "aria-describedby": `${k}-error` } : {};
 
+  // Hata dönünce ilk hatalı alana odaklan; başarıda onay kartını görünür yap
+  const formRef = useRef<HTMLFormElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (state.status === "success") {
+      doneRef.current?.focus();
+      return;
+    }
+    const firstInvalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    firstInvalid?.focus();
+  }, [state]);
+
   if (state.status === "success") {
     return (
-      <div role="status" className="rounded-lg border border-line bg-surface p-8">
+      <div ref={doneRef} tabIndex={-1} role="status" className="rounded-lg border border-line bg-surface p-8 outline-none">
         <CircleCheck className="size-7 text-ok" strokeWidth={1.5} />
         <h2 className="mt-5 text-[24px]">{t.successTitle}</h2>
         <p className="mt-3 text-[16px] leading-relaxed text-fg-muted">
@@ -116,7 +128,7 @@ export function ContactForm({ locale: l, defaultPackage }: { locale: Locale; def
   }
 
   return (
-    <form action={action} noValidate className="rounded-lg border border-line bg-surface p-6 md:p-8">
+    <form ref={formRef} action={action} noValidate className="rounded-lg border border-line bg-surface p-6 md:p-8">
       <input type="hidden" name="locale" value={l} />
       {state.status === "error" && state.message && (
         <p role="alert" className="mb-6 flex gap-3 rounded-md border border-danger/25 bg-danger/[0.05] p-4 text-[14.5px] text-[#b91c1c]">
@@ -127,13 +139,13 @@ export function ContactForm({ locale: l, defaultPackage }: { locale: Locale; def
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="name" label={t.name} error={e.name}>
-          <input id="name" name="name" autoComplete="name" defaultValue={v.name} className={input} {...aria("name")} />
+          <input id="name" name="name" autoComplete="name" defaultValue={v.name} className={input} aria-required {...aria("name")} />
         </Field>
         <Field id="company" label={t.company} error={e.company}>
-          <input id="company" name="company" autoComplete="organization" defaultValue={v.company} className={input} {...aria("company")} />
+          <input id="company" name="company" autoComplete="organization" defaultValue={v.company} className={input} aria-required {...aria("company")} />
         </Field>
         <Field id="email" label={t.email} error={e.email}>
-          <input id="email" name="email" type="email" autoComplete="email" defaultValue={v.email} className={input} {...aria("email")} />
+          <input id="email" name="email" type="email" autoComplete="email" defaultValue={v.email} className={input} aria-required {...aria("email")} />
         </Field>
         <Field id="phone" label={t.phone} optional={t.optional}>
           <input id="phone" name="phone" type="tel" autoComplete="tel" defaultValue={v.phone} className={input} />
@@ -182,6 +194,7 @@ export function ContactForm({ locale: l, defaultPackage }: { locale: Locale; def
           <input
             type="checkbox"
             name="consent"
+            aria-required
             className="mt-1 size-4 shrink-0 accent-accent"
             {...(e.consent ? { "aria-invalid": true, "aria-describedby": "consent-error" } : {})}
           />

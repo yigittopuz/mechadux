@@ -147,7 +147,7 @@ export function IndustryView({ locale: l, sector: s }: { locale: Locale; sector:
                 <li key={m.id}>
                   <Link href={solutionHref(l, m)} className="group flex items-center gap-4 py-4">
                     <m.Icon className="size-5 shrink-0 text-accent" strokeWidth={1.5} />
-                    <span className="flex-1 text-[16px] font-medium text-fg">{m.name}</span>
+                    <span className="flex-1 text-[16px] font-medium text-fg transition-colors duration-200 group-hover:text-accent">{m.name}</span>
                     <ArrowRight className="size-4 text-fg-muted transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} />
                   </Link>
                 </li>
