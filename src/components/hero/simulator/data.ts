@@ -9,7 +9,10 @@ export const PRODUCT = {
   serial: "SN 24-0117",
 } as const;
 
-export type GuideLang = "TR" | "DE" | "EN" | "FR";
+export type GuideLang = "TR" | "DE" | "EN" | "FR" | "AR";
+
+/** Sağdan sola yazılan kılavuz dilleri. */
+export const RTL_LANGS: GuideLang[] = ["AR"];
 
 export const GUIDE: Record<
   GuideLang,
@@ -91,6 +94,24 @@ export const GUIDE: Record<
     pdf: "Télécharger le PDF hors ligne",
     pdfMeta: "PDF · 68 PAGES · 4,2 MO",
     pdfDone: "Enregistré sur l’appareil",
+  },
+  // TODO: Arapça metin, yayın öncesi ana dili Arapça olan bir teknik çevirmene kontrol ettirilmeli.
+  AR: {
+    title: "آلة التغليف الأوتوماتيكية K-420 — دليل التشغيل",
+    detected: "تم اكتشاف لغة الهاتف: العربية",
+    safetyHead: "4.1 تعليمات السلامة",
+    safety:
+      "قبل الصيانة أو التنظيف، اضبط المفتاح الرئيسي على الوضع 0 وقم بقفله (LOTO). قم بتفريغ الضغط المتبقي في الخط الهوائي عبر صمام التصريف V-3.",
+    toc: [
+      ["1  معلومات عامة", "3"],
+      ["2  التركيب والتوصيل", "6"],
+      ["3  التشغيل", "9"],
+      ["4  الصيانة والسلامة", "13"],
+      ["5  رموز الأعطال", "18"],
+    ],
+    pdf: "تنزيل PDF دون اتصال",
+    pdfMeta: "68 صفحة · 4.2 ميجابايت",
+    pdfDone: "تم الحفظ على الجهاز",
   },
 };
 

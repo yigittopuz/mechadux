@@ -103,9 +103,10 @@ export function GuideVisual({ locale }: { locale: Locale }) {
   return (
     <Frame title={t.guideTitle} note={t.sample}>
       <div className="flex flex-wrap gap-2 border-b border-line px-5 py-4">
-        {["Türkçe", "Deutsch", "English", "Français"].map((l, i) => (
+        {["Türkçe", "Deutsch", "English", "Français", "العربية"].map((l, i) => (
           <span
             key={l}
+            lang={l === "العربية" ? "ar" : undefined}
             className={cn(
               "rounded-[4px] border px-2.5 py-1 text-[13px]",
               i === (locale === "en" ? 2 : 0) ? "border-fg bg-fg text-white" : "border-line text-fg-muted",

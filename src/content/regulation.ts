@@ -39,7 +39,7 @@ const TR = {
   COMPARISON_ROWS: [
   { k: "Erişim süresi", paper: "Sahada kaybolur; yağ, toz ve nemle okunmaz hale gelir.", mx: "Aynı QR, aynı adres; ürün ömrü ve en az 10 yıl erişim." },
   { k: "Bağlantı kalıcılığı", paper: "Kurumsal site yenilenince PDF linki kırılır.", mx: "Kendi alt alan adınızda kalıcı adres; site değişse de QR çalışır." },
-  { k: "Dil", paper: "Yurt dışında dil bariyeri; teknisyen talimatı yorumlar.", mx: "Telefon diline göre otomatik açılış: TR, DE, EN, FR ve onaylı ek diller." },
+  { k: "Dil", paper: "Yurt dışında dil bariyeri; teknisyen talimatı yorumlar.", mx: "Telefon diline göre otomatik açılış: TR, DE, EN, FR, AR ve onaylı ek diller." },
   { k: "Revizyon", paper: "Her revizyonda yeniden baskı; sahadaki sürüm bilinmez.", mx: "Revizyon geçmişi kayıtlı; sahada yürürlükteki sürüm görüntülenir." },
   { k: "Basılı kopya", paper: "Talep geldiğinde dosya aranır, çevrilir, gönderilir.", mx: "Çevrimdışı PDF ve baskıya hazır güvenlik föyü hazır bekler." },
   { k: "Arıza desteği", paper: "Mesai dışındaki soru ertesi güne kalır.", mx: "Kılavuz kaynaklı yanıt 7/24; çözülemeyen talep servise aktarılır." },
@@ -103,7 +103,7 @@ const EN: typeof TR = {
   COMPARISON_ROWS: [
     { k: "Access period", paper: "Gets lost on site; oil, dust and moisture make it unreadable.", mx: "Same QR, same address; access for the product's lifetime and at least 10 years." },
     { k: "Link permanence", paper: "When the corporate website is rebuilt, the PDF link breaks.", mx: "Permanent address on your own subdomain; the QR keeps working even if the website changes." },
-    { k: "Language", paper: "Language barriers abroad; technicians interpret the instructions.", mx: "Opens automatically in the phone's language: TR, DE, EN, FR and additional approved languages." },
+    { k: "Language", paper: "Language barriers abroad; technicians interpret the instructions.", mx: "Opens automatically in the phone's language: TR, DE, EN, FR, AR and additional approved languages." },
     { k: "Revisions", paper: "Every revision means a reprint; nobody knows which version is in the field.", mx: "Revision history is recorded; the field always sees the version in force." },
     { k: "Paper copy", paper: "When requested, the file has to be found, translated and sent.", mx: "Offline PDF and print-ready safety sheet are ready to go." },
     { k: "Fault support", paper: "Questions outside working hours wait until the next day.", mx: "Answers sourced from the manual, 24/7; unresolved requests go to your service team." },

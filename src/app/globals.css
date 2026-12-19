@@ -110,6 +110,13 @@
 }
 
 @layer components {
+  /* Arapça içerik: aynı ailenin Arapça kesimi; mono etiketler de bu fonta düşer */
+  [lang="ar"],
+  [lang="ar"] .label-mono {
+    font-family: var(--font-plex-arabic), var(--font-sans);
+    letter-spacing: 0;
+  }
+
   /* Teknik etiket / mevzuat kodu / hata kodu / URL */
   .label-mono {
     font-family: var(--font-mono);

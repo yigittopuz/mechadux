@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
 import type { Locale } from "@/i18n/config";
-import { GUIDE, SIM, type GuideLang } from "./data";
+import { GUIDE, RTL_LANGS, SIM, type GuideLang } from "./data";
 
-const LANGS: GuideLang[] = ["TR", "DE", "EN", "FR"];
+const LANGS: GuideLang[] = ["TR", "DE", "EN", "FR", "AR"];
 type PdfState = "idle" | "loading" | "done";
 
 export function TabGuide({ locale }: { locale: Locale }) {
@@ -16,6 +16,7 @@ export function TabGuide({ locale }: { locale: Locale }) {
   const [pdf, setPdf] = useState<PdfState>("idle");
   const timer = useRef<number | undefined>(undefined);
   const g = GUIDE[lang];
+  const dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -46,7 +47,7 @@ export function TabGuide({ locale }: { locale: Locale }) {
                       setPdf("idle");
                     }}
                     className={cn(
-                      "label-mono relative h-9 w-11 rounded-[4px] text-[10.5px] transition-colors duration-200",
+                      "label-mono relative h-9 w-10 rounded-[4px] text-[10.5px] transition-colors duration-200",
                       active ? "text-white" : "text-fg-muted hover:text-fg",
                     )}
                   >
@@ -74,6 +75,7 @@ export function TabGuide({ locale }: { locale: Locale }) {
             exit={{ opacity: 0 }}
             transition={{ duration: DUR.fast, ease: EASE }}
             lang={lang.toLowerCase()}
+            dir={dir}
           >
             <p className="label-mono mt-3 flex items-center gap-1.5 text-[9.5px] text-ok">
               <span className="size-1 rounded-full bg-ok" aria-hidden />
@@ -115,12 +117,14 @@ export function TabGuide({ locale }: { locale: Locale }) {
         <button
           type="button"
           onClick={startPdf}
-          className="relative flex h-11 w-full items-center justify-between overflow-hidden rounded-md border border-line px-3.5 text-left transition-colors duration-200 hover:border-fg/40"
+          lang={lang.toLowerCase()}
+          dir={dir}
+          className="relative flex h-11 w-full items-center justify-between overflow-hidden rounded-md border border-line px-3.5 text-start transition-colors duration-200 hover:border-fg/40"
         >
           {pdf === "loading" && (
             <motion.span
               aria-hidden
-              className="absolute inset-0 origin-left bg-fg/[0.06]"
+              className="absolute inset-0 origin-left bg-fg/[0.06] rtl:origin-right"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 1.1, ease: EASE }}

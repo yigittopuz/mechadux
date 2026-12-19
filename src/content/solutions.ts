@@ -19,7 +19,8 @@ const DATA: { key: SolutionKey; Icon: LucideIcon; tr: SolutionText; en: Solution
         "Kılavuzunuz, ürün üzerindeki tek bir QR kod ile telefon diline göre açılır. Adres sabittir; kurumsal siteniz yenilense de etiketteki kod çalışmaya devam eder.",
       points: [
         "Kendi alt alan adınızda kalıcı adres (qr.firmaniz.com)",
-        "Telefon diline göre otomatik dil seçimi: TR, DE, EN, FR ve onaylı ek diller",
+        "Telefon diline göre otomatik dil seçimi: TR, DE, EN, FR, AR ve onaylı ek diller",
+        "Arapça gibi sağdan sola yazılan dillerde aynalanmış sayfa düzeni",
         "Revizyon geçmişi; sahada her zaman yürürlükteki sürüm görüntülenir",
         "İndirilebilir ve yazdırılabilir PDF, talep halinde basılı kopya akışı",
         "Baskıya hazır güvenlik bilgileri föyü",
@@ -33,7 +34,8 @@ const DATA: { key: SolutionKey; Icon: LucideIcon; tr: SolutionText; en: Solution
         "Your manual opens in the phone's language from a single QR code on the product. The address never changes; even if your corporate website is rebuilt, the code on the label keeps working.",
       points: [
         "Permanent address on your own subdomain (qr.yourcompany.com)",
-        "Automatic language selection: TR, DE, EN, FR and additional approved languages",
+        "Automatic language selection: TR, DE, EN, FR, AR and additional approved languages",
+        "Mirrored page layout for right-to-left languages such as Arabic",
         "Revision history; the field always sees the version in force",
         "Downloadable and printable PDF, with a paper-copy request flow",
         "Print-ready safety information sheet",

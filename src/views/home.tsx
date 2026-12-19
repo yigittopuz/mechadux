@@ -39,7 +39,7 @@ const TR = {
   heroSecondary: "Çözümleri İnceleyin",
   facts: [
     { k: "10 yıl", v: "aynı adreste erişim güvencesi" },
-    { k: "4+ dil", v: "telefon diline göre otomatik" },
+    { k: "5+ dil", v: "telefon diline göre otomatik" },
     { k: "AB", v: "veri merkezlerinde barındırma" },
     { k: "Tarayıcıda", v: "uygulama indirmeden açılır" },
   ],
@@ -95,7 +95,7 @@ const EN: typeof TR = {
   heroSecondary: "Explore Solutions",
   facts: [
     { k: "10 years", v: "of access at the same address" },
-    { k: "4+ languages", v: "matched to the phone's language" },
+    { k: "5+ languages", v: "matched to the phone's language" },
     { k: "EU", v: "hosting in EU data centres" },
     { k: "In-browser", v: "opens with no app to install" },
   ],
