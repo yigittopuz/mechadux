@@ -2,16 +2,35 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
 import { LOCALES, OG_LOCALE, path, type Locale, type RouteKey } from "./config";
 
+/**
+ * Paylaşım görseli. Sayfa düzeyindeki `openGraph` kök düzenin görselini ezdiği için
+ * her sayfada açıkça verilir (dosyalar: src/app/opengraph-image.png, src/app/en/opengraph-image.png).
+ */
+const OG_IMAGE: Record<Locale, { url: string; width: number; height: number; alt: string }> = {
+  tr: {
+    url: "/opengraph-image.png",
+    width: 1200,
+    height: 630,
+    alt: "Mechadux — 2023/1230/AB uyumlu dijital kılavuz, teknik servis ve 3D ürün sunumu",
+  },
+  en: {
+    url: "/en/opengraph-image.png",
+    width: 1200,
+    height: 630,
+    alt: "Mechadux — digital instructions, technical service and 3D product presentation ready for EU Regulation 2023/1230",
+  },
+};
+
 const BASE: Record<Locale, { title: string; description: string }> = {
   tr: {
     title: "Mechadux — 2023/1230/AB Uyumlu Dijital Kılavuz ve Servis Platformu",
     description:
-      "Makine ve ekipman üreticileri için kalıcı QR ile erişilen çok dilli dijital kılavuz, kaynaklı servis asistanı ve 3D/WebAR ürün sunumu. 2023/1230/AB Makine Yönetmeliği'ne hazır.",
+      "Makine ve ekipman üreticileri için kalıcı QR'lı çok dilli dijital kılavuz, kaynaklı servis asistanı ve 3D/WebAR ürün sunumu. 2023/1230/AB'ye hazır.",
   },
   en: {
-    title: "Mechadux — Digital Instructions and Service Platform for EU Regulation 2023/1230",
+    title: "Mechadux — Digital Instructions and Service for EU 2023/1230",
     description:
-      "Multilingual digital instructions accessed via a permanent QR code, a source-cited service assistant and 3D/WebAR product presentation for machinery and equipment manufacturers. Ready for the EU Machinery Regulation 2023/1230.",
+      "Multilingual digital instructions behind a permanent QR code, a source-cited service assistant and 3D/WebAR for machinery makers. Ready for EU Regulation 2023/1230.",
   },
 };
 
@@ -21,8 +40,8 @@ export function rootMetadata(locale: Locale): Metadata {
     title: { default: BASE[locale].title, template: "%s | Mechadux" },
     description: BASE[locale].description,
     metadataBase: new URL(SITE_URL),
-    openGraph: { type: "website", locale: OG_LOCALE[locale], siteName: "Mechadux" },
-    twitter: { card: "summary_large_image" },
+    openGraph: { type: "website", locale: OG_LOCALE[locale], siteName: "Mechadux", images: [OG_IMAGE[locale]] },
+    twitter: { card: "summary_large_image", images: [OG_IMAGE[locale].url] },
   };
 }
 
@@ -44,6 +63,13 @@ export function pageMetadata(
     ...(opts.description ? { description: opts.description } : {}),
     alternates: { canonical: href(locale), languages },
     ...(opts.noindex ? { robots: { index: false } } : {}),
-    openGraph: { type: "website", locale: OG_LOCALE[locale], siteName: "Mechadux", url: href(locale) },
+    openGraph: {
+      type: "website",
+      locale: OG_LOCALE[locale],
+      siteName: "Mechadux",
+      url: href(locale),
+      images: [OG_IMAGE[locale]],
+    },
+    twitter: { card: "summary_large_image", images: [OG_IMAGE[locale].url] },
   };
 }

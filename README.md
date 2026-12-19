@@ -60,11 +60,12 @@ Tasarım kuralları ve kod haritası: [`CLAUDE.md`](CLAUDE.md).
 - [ ] `src/lib/site.ts` → `WHATSAPP_NUMBER` gerçek iş hattı olmalı (ör. `905xxxxxxxxx`). Şu an tüm WhatsApp bağlantıları yer tutucu numaraya gider.
 - [ ] `CONTACT_WEBHOOK_URL` ortam değişkenini barındırma ortamında tanımlayın; formu bir kez test edin.
 - [ ] `src/content/legal.ts` → metinleri hukuk danışmanına inceletin, `[...]` alanlarını doldurun, ardından `LEGAL_DRAFT = false` yapın (taslak uyarısı kalkar, sayfalar site haritasına eklenir).
-- [ ] `/kurumsal` → kuruluş hikâyesi alanını doldurun (`src/app/kurumsal/page.tsx`).
+- [ ] `/kurumsal` ve `/en/company` → kuruluş hikâyesi, ekip ve referans alanlarını doldurun (`src/views/company.tsx`).
 - [ ] Mevzuat özetini (`src/content/regulation.ts`) ve sektör notlarını bir CE danışmanına teyit ettirin.
 - [ ] Sektör senaryoları, paket özellikleri, Çözüm Ortaklığı koşulları ve kurucu pilot programı metinlerini gerçek tekliflerinizle karşılaştırın.
 - [ ] Gizlilik politikasındaki platform ifadelerini (anonim istatistik, AB barındırma, servis asistanı verisi) gerçek altyapıyla doğrulayın.
-- [ ] Paket fiyatları netleşince `src/content/packages.ts`'e ekleyin.
+- [ ] Paket fiyatları netleşince `src/content/packages.ts`'e ekleyin. Uyum ve AI Starter paketinde "4 dil" yazıyor; sitenin geri kalanı 5 dili (TR, DE, EN, FR, AR) anlatıyor. Pakete dahil dil sayısını teklifinize göre netleştirin.
+- [ ] Siteye analiz aracı, harici font, video ya da sohbet aracı eklerseniz alan adını `next.config.ts` içindeki içerik güvenlik politikasına (`CSP`) ekleyin; yoksa tarayıcı onu engeller. Çerez Politikası'nı da güncelleyin.
 - [ ] Simülatördeki Almanca, Fransızca ve Arapça metinleri (`src/components/hero/simulator/data.ts` → `PHONE`, `GUIDE`, `AI_CHAT`, `PARTS` içindeki DE, FR, AR kayıtları) ana dili o dil olan teknik çevirmenlere kontrol ettirin.
 - [ ] İngilizce metinleri ana dili İngilizce olan biri veya hedef pazardaki bir iş ortağı gözden geçirsin; özellikle mevzuat ve yasal sayfalar.
 - [ ] İngilizce yasal metinler Türk hukukuna (KVKK) göre yazılmış taslakların çevirisidir. AB'deki ziyaretçiler için GDPR kapsamında ek bilgi gerekip gerekmediğini hukuk danışmanına sorun.

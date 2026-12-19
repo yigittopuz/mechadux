@@ -49,7 +49,10 @@ export function TabGuide({ lang, auto }: { lang: GuideLang; auto: boolean }) {
               </p>
             )}
 
-            <h3 className="mt-2.5 text-[15px] leading-snug tracking-[-0.015em] text-fg">{g.title}</h3>
+            {/* Telefon içi demo içerik: sayfanın başlık hiyerarşisine girmez */}
+            <p className="mt-2.5 font-display text-[15px] font-semibold leading-snug tracking-[-0.015em] text-fg">
+              {g.title}
+            </p>
 
             {/* güvenlik talimatı */}
             <div className="mt-3.5 rounded-md border border-danger/25 bg-danger/[0.04] p-3">

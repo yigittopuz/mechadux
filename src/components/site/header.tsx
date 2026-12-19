@@ -235,7 +235,8 @@ export function Header({ locale }: { locale: Locale }) {
             >
               {t.contact}
             </Link>
-            <ButtonLink href={contactHref} size="sm" className="hidden sm:inline-flex" onClick={close}>
+            {/* max-sm: varyantı, düğmenin kendi inline-flex sınıfını ezer (cn sınıfları birleştirmez) */}
+            <ButtonLink href={contactHref} size="sm" className="max-sm:hidden" onClick={close}>
               {t.demo}
             </ButtonLink>
             <button

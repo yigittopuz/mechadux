@@ -41,7 +41,7 @@ const T = {
   en: {
     title: "EU Machinery Regulation 2023/1230 Guide",
     description:
-      "Digital instructions requirements of the EU Machinery Regulation 2023/1230, applicable from 20 January 2027: 10-year access, downloadability and paper copies on request.",
+      "What EU Machinery Regulation 2023/1230 requires of digital instructions from 20 January 2027: 10-year access, downloadable files and paper copies on request.",
     crumb: "2027 Regulation",
     h1: "EU Machinery Regulation 2023/1230 and digital instructions for use",
     lead: "On 20 January 2027 the new Regulation replaces Machinery Directive 2006/42/EC. It allows instructions for use to be provided digitally, but sets clear requirements on access, duration and format.",

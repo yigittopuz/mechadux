@@ -81,6 +81,8 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...values, source: `mechadux.com (${locale})`, locale, at: new Date().toISOString() }),
+      // Webhook yanıt vermezse ziyaretçi sonsuza dek beklemesin
+      signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) throw new Error(String(res.status));
   } catch {

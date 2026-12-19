@@ -51,7 +51,7 @@ const TR = {
 
 const EN: typeof TR = {
   description:
-    "Four Mechadux packages, each made up of a one-off set-up fee and a 12-month subscription: 3D Sales Accelerator, Compliance & AI Starter, AI Service Pro and Complete Product Hub.",
+    "Four Mechadux packages, each a one-off set-up plus a 12-month subscription: 3D Sales Accelerator, Compliance & AI Starter, AI Service Pro and Complete Product Hub.",
   h1: "Start with what you need, expand on the same QR code",
   lead: "Each package consists of a one-off set-up and a 12-month subscription. Prices depend on the number of products and languages; we send a written quote after reviewing your product.",
   pilotTitle: "Founding pilot program",
