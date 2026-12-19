@@ -98,6 +98,29 @@
     text-wrap: balance;
   }
 
+  /* Tıklanabilir her öğe el imleci gösterir (Tailwind v4 düğmelerde varsayılanı "default" yapar) */
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  [role="radio"],
+  [role="option"],
+  [role="menuitem"],
+  [role="switch"],
+  summary,
+  select,
+  label:has(> input[type="checkbox"]:not(:disabled)),
+  label:has(> input[type="radio"]:not(:disabled)),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="submit"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   ::selection {
     background: var(--color-accent);
     color: #fff;
