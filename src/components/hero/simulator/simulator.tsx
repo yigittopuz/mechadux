@@ -24,13 +24,7 @@ export function Simulator() {
   const [tab, setTab] = useState<TabId>("guide");
 
   return (
-    <div className="relative flex h-full flex-col items-center gap-5 overflow-hidden px-4 py-8 sm:px-8 md:py-12">
-      {/* Blueprint ızgarası — dekoratif, statik */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:32px_32px] [background-position:-1px_-1px] opacity-70"
-      />
-
+    <div className="relative flex h-full flex-col items-center gap-5 overflow-hidden px-4 py-8 sm:px-8 md:py-10">
       {/* Fiziksel etiket -> URL akışı */}
       <div className="relative flex w-full max-w-[360px] items-center gap-3 rounded-md border border-line bg-surface p-2.5">
         <div className="grid size-11 shrink-0 place-items-center rounded-[4px] border border-line bg-canvas">
@@ -137,8 +131,8 @@ export function Simulator() {
         </div>
       </div>
 
-      <p className="label-mono relative text-center text-[10px] text-fg-muted">
-        CANLI SİMÜLASYON · SEKMELERE DOKUNUN
+      <p className="relative text-center text-[13px] text-fg-muted">
+        Örnek ürün sayfası — sekmelere dokunarak inceleyin
       </p>
     </div>
   );

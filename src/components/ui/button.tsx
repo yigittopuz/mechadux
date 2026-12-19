@@ -1,7 +1,8 @@
+import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "secondary-dark";
+type Variant = "primary" | "secondary" | "ghost" | "secondary-dark" | "light";
 type Size = "sm" | "md" | "lg";
 
 const VARIANT: Record<Variant, string> = {
@@ -9,6 +10,7 @@ const VARIANT: Record<Variant, string> = {
   secondary: "bg-surface text-fg border border-line hover:border-fg/40",
   "secondary-dark": "bg-transparent text-white border border-white/15 hover:border-white/40",
   ghost: "text-fg hover:bg-fg/[0.04] border border-transparent",
+  light: "bg-white text-fg border border-white hover:bg-white/90",
 };
 
 const SIZE: Record<Size, string> = {
@@ -19,7 +21,7 @@ const SIZE: Record<Size, string> = {
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
   return cn(
-    "inline-flex select-none items-center justify-center whitespace-nowrap rounded-md font-semibold",
+    "inline-flex select-none items-center justify-center whitespace-nowrap rounded-[5px] font-semibold",
     "transition-[background-color,border-color,color] duration-200 ease-[var(--ease-precise)]",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT[variant],
@@ -36,7 +38,13 @@ export function ButtonLink({
   className,
   ...rest
 }: Common & ComponentPropsWithoutRef<"a">) {
-  return <a className={buttonClass(variant, size, className)} {...rest} />;
+  const cls = buttonClass(variant, size, className);
+  // Site içi bağlantılar istemci tarafı gezinme için next/link ile
+  if (rest.href?.startsWith("/")) {
+    const { href, ...linkRest } = rest;
+    return <Link href={href} className={cls} {...linkRest} />;
+  }
+  return <a className={cls} {...rest} />;
 }
 
 export function Button({

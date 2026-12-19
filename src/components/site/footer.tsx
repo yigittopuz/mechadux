@@ -1,73 +1,89 @@
-import { NAV_LINKS } from "@/lib/site";
+import Link from "next/link";
+import { Container } from "@/components/layout/container";
+import { CORPORATE_LINKS, LEGAL_LINKS } from "@/content/nav";
+import { SECTORS, sectorHref } from "@/content/sectors";
+import { SOLUTIONS, solutionHref } from "@/content/solutions";
+import { COMPANY, isPlaceholder } from "@/lib/site";
 import { Logo } from "./logo";
 
-// TODO: Yasal sayfalar (KVKK, gizlilik, çerez) oluşturulunca href'ler güncellenecek.
-const LEGAL = [
-  { href: "#", label: "KVKK Aydınlatma Metni" },
-  { href: "#", label: "Gizlilik Politikası" },
-  { href: "#", label: "Çerez Politikası" },
-] as const;
+function Col({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+  return (
+    <div>
+      <p className="text-[14px] font-semibold text-white">{title}</p>
+      <ul className="mt-4 space-y-2.5">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="text-[14.5px] text-white/65 transition-colors duration-200 hover:text-white">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Contact({ label, value, href }: { label: string; value: string; href?: string }) {
+  return (
+    <div>
+      <dt className="text-[13px] text-white/50">{label}</dt>
+      <dd className="mt-0.5 text-[14.5px] text-white/80">
+        {href && !isPlaceholder(value) ? (
+          <a href={href} className="hover:text-white">
+            {value}
+          </a>
+        ) : (
+          value
+        )}
+      </dd>
+    </div>
+  );
+}
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-[1240px] gap-10 border-x border-ink-line px-5 py-14 md:grid-cols-12 md:px-8">
-        <div className="md:col-span-5">
+    <footer id="site-footer" className="bg-ink text-white">
+      <Container className="grid gap-12 py-16 lg:grid-cols-12">
+        <div className="lg:col-span-4">
           <Logo tone="dark" className="h-6" />
-          <p className="mt-5 max-w-[40ch] text-[14px] leading-relaxed text-white/55">
-            2023/1230/AB uyumlu dijital ürün pasaportu: kalıcı QR, çok dilli kılavuz, kaynaklı AI
-            teknik servis ve 1:1 WebAR.
+          <p className="mt-5 max-w-[34ch] text-[14.5px] leading-relaxed text-white/65">
+            Makine ve ekipman üreticileri için 2023/1230/AB uyumlu dijital kılavuz, kaynaklı servis asistanı ve 3D ürün
+            sunumu.
           </p>
-          <p className="label-mono mt-5 text-[10px] text-white/50">QR.MECHADUX.COM · AB SUNUCU · KVKK · GDPR</p>
+          <dl className="mt-8 space-y-4">
+            <Contact label="Adres" value={COMPANY.address} />
+            <Contact label="Telefon" value={COMPANY.phone} href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} />
+            <Contact label="E-posta" value={COMPANY.email} href={`mailto:${COMPANY.email}`} />
+          </dl>
         </div>
-
-        <nav aria-label="Alt menü" className="grid grid-cols-2 gap-8 md:col-span-7 md:grid-cols-3">
-          <div>
-            <p className="label-mono text-[10px] text-white/50">PLATFORM</p>
-            <ul className="mt-4 space-y-2.5">
-              {NAV_LINKS.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="text-[14px] text-white/70 transition-colors duration-200 hover:text-white">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="label-mono text-[10px] text-white/50">İLETİŞİM</p>
-            <ul className="mt-4 space-y-2.5">
-              <li>
-                <a href="#demo" className="text-[14px] text-white/70 transition-colors duration-200 hover:text-white">
-                  Demo İste
-                </a>
-              </li>
-              <li>
-                <a href="#demo" className="text-[14px] text-white/70 transition-colors duration-200 hover:text-white">
-                  Çözüm Ortaklığı
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="label-mono text-[10px] text-white/50">YASAL</p>
-            <ul className="mt-4 space-y-2.5">
-              {LEGAL.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="text-[14px] text-white/70 transition-colors duration-200 hover:text-white">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <nav aria-label="Alt menü" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
+          <Col title="Çözümler" links={SOLUTIONS.map((s) => ({ href: solutionHref(s.id), label: s.name }))} />
+          <Col title="Sektörler" links={SECTORS.map((s) => ({ href: sectorHref(s.slug), label: s.name }))} />
+          <Col
+            title="Kurumsal"
+            links={[
+              ...CORPORATE_LINKS.map((l) => ({ href: l.href, label: l.label })),
+              { href: "/mevzuat-2027", label: "2027 Mevzuat Rehberi" },
+              { href: "/paketler", label: "Paketler" },
+            ]}
+          />
         </nav>
-      </div>
+      </Container>
       <div className="border-t border-ink-line">
-        <div className="label-mono mx-auto flex max-w-[1240px] flex-col gap-2 border-x border-ink-line px-5 py-5 text-[10px] text-white/50 sm:flex-row sm:justify-between md:px-8">
-          <span>© 2026 MECHADUX · TÜM HAKLARI SAKLIDIR</span>
-          <span>MECHADUX.COM</span>
-        </div>
+        <Container className="flex flex-col gap-4 py-6 text-[13px] text-white/55 md:flex-row md:items-center md:justify-between">
+          <p>
+            © 2026 {COMPANY.legalName}. Tüm hakları saklıdır.
+          </p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
       </div>
     </footer>
   );

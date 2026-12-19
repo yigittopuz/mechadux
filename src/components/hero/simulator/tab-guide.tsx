@@ -27,7 +27,7 @@ export function TabGuide() {
 
   return (
     <div className="flex h-full flex-col">
-      <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto px-4 pt-3.5 pb-4">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-3.5 pb-4">
         {/* dil seçici */}
         <div className="flex items-center justify-between gap-2">
           <LayoutGroup id="guide-lang">

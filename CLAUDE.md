@@ -3,7 +3,8 @@
 ## Kimlik ve Estetik
 - Marka: Mechadux (mechadux.com | qr.mechadux.com)
 - Konumlandırma: Bir "web ajansı" değil; B2B sanayi, 2027 AB Makine Emniyeti Yönetmeliği (2023/1230/AB) uyumu, kaynaklı AI teknik servis ve 3D/WebAR ürün pasaportu sunan ciddi bir endüstriyel teknoloji platformu.
-- Tasarım Dili: "Industrial Precision" (İsviçre mühendislik kataloğu + Hadrian + Linear + Vercel).
+- Tasarım Dili: Kurumsal sanayi (Festo/Siemens tarzı sakin, okunur, çok sayfalı kurumsal site). Startup/AI-landing görünümünden uzak durulur.
+- Site yapısı: çok sayfalı. `/`, `/cozumler`, `/sektorler` + `/sektorler/[slug]`, `/mevzuat-2027`, `/paketler`, `/kurumsal`, `/cozum-ortakligi`, `/iletisim`, `/yasal/[slug]`.
 
 ## KATI ANTİ-AI-SLOP YASAKLARI (İhlal Edilemez)
 1. Varsayılan Inter/Roboto/Arial fontları YASAK.
@@ -13,14 +14,12 @@
 5. Stok fotoğraf veya el sıkışan yönetici görseli YASAK; tüm görseller interaktif arayüz simülasyonları, teknik CAD/SVG şemaları ve canlı veri kartları olacak.
 6. "Geleceği şekillendiriyoruz / Devrim niteliğinde / Kusursuz deneyim" gibi boş AI pazarlama klişeleri YASAK. Yalnızca somut sayılar, mevzuat kodları ve gerçek saha senaryoları yazılacak.
 
-## Renk Sistemi (60-30-10 Disiplini)
-- Ana Zemin (Light): #F7F8FA | Kart Yüzeyi: #FFFFFF | İnce Sınır: #E2E6EC
-- Teknik Kontrast Bölümleri (Dark): #0B111B | Kart: #121A26 | Sınır: rgba(255,255,255,0.09)
+## Renk Sistemi
+- Zemin: beyaz (#FFFFFF) ve açık gri bölümler (#F4F6F9) dönüşümlü | İnce sınır: #DDE3EA
+- Kurumsal lacivert (footer, mevzuat bandı, CTA bandı, üst bilgi şeridi): #0C1A2E | Kart: #13243C
 - Ana Metin: #0F172A | İkincil Metin: #475569
-- Birincil Vurgu (Logo Mavisi): #2563D9 (hover: #1F4FB0) — yalnızca birincil CTA ve kritik rozetler. Logo gradyanının başlangıcı #2F6FE0 açık zeminde AA kontrastı tutmadığı için bir ton koyusu.
-- Koyu zeminde vurgu (metin/çizgi): #6B95E0 (`accent-bright`)
-- Turuncu (#EA580C) artık kullanılmıyor.
-- Yasal Uyum / Başarı: #10B981 | Güvenlik Kalkanı Uyarısı: #DC2626
+- Birincil Vurgu (Logo Mavisi): #2563D9 (hover: #1F4FB0) — birincil CTA, bağlantılar, bölüm üst başlıkları. Koyu zeminde: #6B95E0 (`accent-bright`).
+- Başarı: #10B981 | Uyarı: #DC2626 (yalnızca anlamlı durumlar)
 
 ## Marka Logosu
 - Dosyalar: `public/brand/mechadux-logo-on-light.svg`, `mechadux-logo-on-dark.svg`, `mechadux-mark.svg`; favicon `src/app/icon.svg`.
@@ -30,24 +29,23 @@
 - Logo yeniden boyanmaz, gerilmez, gölge/efekt almaz.
 
 ## Tipografi
-- Başlıklar: Space Grotesk (font-semibold/bold, tracking: -0.03em, leading: 1.08)
-- Gövde: Plus Jakarta Sans (15px-16px, leading-relaxed)
-- Teknik Etiket / Mevzuat / Hata Kodu / URL: JetBrains Mono (11px-13px, uppercase, tracking: 0.06em)
+- Tek aile: IBM Plex Sans (başlıklar 600, tracking -0.018em, leading 1.15; gövde 16px, leading 1.6).
+- IBM Plex Mono yalnızca parça numarası, saat, kod gibi teknik değerlerde; büyük harfli mono etiketler bölüm başlığı olarak KULLANILMAZ.
+- Bölüm üst başlığı: `.eyebrow` (14px, 600, vurgu rengi, normal harf). "01/02" numaralandırması, köşe işaretleri, ızgara çerçeveleri kullanılmaz.
 
 ## Animasyon ve Performans
-- Yalnızca GPU dostu `transform` ve `opacity` kullan.
-- Zıplayan/yaylanan efektler yerine tok ve hızlı mühendislik eğrisi (`ease: [0.22, 1, 0.36, 1]`) kullan.
-- Sayfa genelinde Lenis smooth scroll aktif olsun; `prefers-reduced-motion` desteklensin.
+- Hareket azdır ve işlevseldir (menü, sekme, mobil iletişim çubuğu). Kaydırmayla beliren bölüm animasyonları kullanılmaz.
+- Yalnızca `transform` ve `opacity`; eğri `[0.22, 1, 0.36, 1]`; `prefers-reduced-motion` desteklenir.
+- Sayfalar varsayılan olarak server component; istemci JS'i yalnızca etkileşimli parçalarda (header, simülatör, form).
 
-## Kod Haritası (altyapı)
-- Tasarım tokenları: `src/app/globals.css` (`@theme` bloğu — Tailwind v4, ayrı `tailwind.config` yok).
-  Sınıf örnekleri: `bg-canvas`, `bg-surface`, `border-line`, `bg-ink`, `bg-ink-card`, `border-ink-line`,
-  `text-fg`, `text-fg-muted`, `bg-accent`, `hover:bg-accent-hover`, `text-accent-bright`, `text-ok`, `text-danger`,
-  `font-display`, `font-sans`, `font-mono`, `.label-mono`, `.h-display`.
-- Fontlar: `src/app/fonts.ts` (next/font/google, self-host).
-- Hareket sabitleri: `src/lib/motion.ts` (`EASE`, `DUR`, varsayılan transition).
-- Smooth scroll: `src/components/providers/lenis-provider.tsx`.
-- Swiss grid yardımcıları: `src/components/grid/` (`GridSection`, `CornerMarks`, `GridDivider`).
+## Kod Haritası
+- Tasarım tokenları: `src/app/globals.css` (`@theme` — Tailwind v4, ayrı config yok). Fontlar: `src/app/fonts.ts`.
+- Ortak düzen: `src/app/layout.tsx` (Header, Footer, MobileCta tüm sayfalarda).
+- Düzen bileşenleri: `src/components/layout/` (`Container`, `Section`, `SectionHeader`, `PageHeader`, `Breadcrumb`, `CtaBand`, `Faq`).
+- İçerik verisi: `src/content/` (`solutions`, `sectors`, `packages`, `regulation`, `nav`). Metin değişiklikleri buradan yapılır.
+- Şirket bilgileri ve WhatsApp numarası: `src/lib/site.ts` (`COMPANY`, `WHATSAPP_NUMBER`). Köşeli parantezli değerler yer tutucudur.
+- İletişim formu: `src/app/iletisim/actions.ts` — `CONTACT_WEBHOOK_URL` ortam değişkenine JSON gönderir.
+- Ürün simülatörü: `src/components/hero/simulator/`.
 
 ## Next.js sürüm notları
 @AGENTS.md

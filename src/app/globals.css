@@ -1,20 +1,19 @@
 @import "tailwindcss";
-@import "lenis/dist/lenis.css";
 
 /*
- * Mechadux — Industrial Precision tasarım tokenları (CLAUDE.md ile birebir).
+ * Mechadux — kurumsal tasarım tokenları (CLAUDE.md ile birebir).
  * Tailwind v4: tema burada tanımlanır, ayrı tailwind.config dosyası yoktur.
  */
 @theme {
   /* Light zemin (60) */
-  --color-canvas: #f7f8fa;
+  --color-canvas: #f4f6f9;
   --color-surface: #ffffff;
-  --color-line: #e2e6ec;
+  --color-line: #dde3ea;
 
-  /* Dark teknik kontrast bölümleri (30) */
-  --color-ink: #0b111b;
-  --color-ink-card: #121a26;
-  --color-ink-line: rgb(255 255 255 / 0.09);
+  /* Kurumsal lacivert (footer, mevzuat bandı, CTA bandı) */
+  --color-ink: #0c1a2e;
+  --color-ink-card: #13243c;
+  --color-ink-line: rgb(255 255 255 / 0.12);
 
   /* Metin */
   --color-fg: #0f172a;
@@ -30,14 +29,14 @@
   --color-ok: #10b981;
   --color-danger: #dc2626;
 
-  /* Tipografi — Inter/Roboto/Arial yok, fallback'ler de sistem dışı jenerik değil */
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+  /* Tipografi — tek aile (IBM Plex Sans); mono yalnızca kod/URL/parça no için */
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  --tracking-display: -0.03em;
-  --tracking-label: 0.06em;
-  --leading-display: 1.08;
+  --tracking-display: -0.018em;
+  --tracking-label: 0.04em;
+  --leading-display: 1.15;
 
   /* Mühendislik eğrisi: tok, yaylanmasız */
   --ease-precise: cubic-bezier(0.22, 1, 0.36, 1);
@@ -82,16 +81,10 @@
     background: var(--color-canvas);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-
-  @media (min-width: 768px) {
-    body {
-      font-size: 16px;
-    }
   }
 
   h1,
@@ -133,6 +126,29 @@
     }
   }
 
+  /* Bölüm üst başlığı: sakin, büyük harf değil */
+  .eyebrow {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-accent);
+  }
+
+  /* Yasal metin / uzun içerik */
+  .prose-corp h2 {
+    margin-top: 2.25rem;
+    font-size: 22px;
+  }
+  .prose-corp p,
+  .prose-corp ul {
+    margin-top: 0.9rem;
+    color: var(--color-fg-muted);
+  }
+  .prose-corp ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
   .h-display {
     font-family: var(--font-display);
     font-weight: 600;
@@ -141,11 +157,6 @@
   }
 }
 
-/* İç kaydırma alanları (simülatör paneli vb.): ince, sessiz kaydırma çubuğu */
-[data-lenis-prevent] {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-line) transparent;
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,

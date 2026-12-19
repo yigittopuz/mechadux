@@ -1,28 +1,29 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ButtonLink } from "@/components/ui/button";
 import { DUR, EASE } from "@/lib/motion";
 import { DEMO_MESSAGE, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
 /**
- * Mobil (< lg) yapışkan dönüşüm çubuğu.
- * Hero ekrandan çıkınca görünür; kapanış kartı (#demo) ekrana girince gizlenir.
+ * Mobil (< lg) alt iletişim çubuğu: ilk ekran geçilince görünür, footer'a yaklaşınca gizlenir.
+ * İletişim sayfasında gösterilmez.
  */
 export function MobileCta() {
+  const pathname = usePathname();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const hero = document.getElementById("top");
-      const demo = document.getElementById("demo");
-      if (!hero || !demo) return;
-      const heroGone = hero.getBoundingClientRect().bottom < 0;
-      const atEnd = demo.getBoundingClientRect().top < window.innerHeight;
-      setShow(heroGone && !atEnd);
+      const footer = document.getElementById("site-footer");
+      const pastFold = window.scrollY > window.innerHeight * 0.8;
+      const atFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
+      setShow(pastFold && !atFooter);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -37,6 +38,8 @@ export function MobileCta() {
     };
   }, []);
 
+  if (pathname === "/iletisim") return null;
+
   return (
     <AnimatePresence>
       {show && (
@@ -46,22 +49,22 @@ export function MobileCta() {
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
           transition={{ duration: DUR.base, ease: EASE }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-[6px] lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden"
         >
-          <div className="mx-auto flex max-w-[560px] items-center gap-3">
-            <p className="label-mono min-w-0 flex-1 text-[10px] leading-snug text-fg-muted">
-              PDF VEYA FOTOĞRAF GÖNDERİN
-              <span className="block text-fg">KENDİ ÜRÜNÜNÜZLE DEMO</span>
-            </p>
-            <a
+          <div className="mx-auto flex max-w-[560px] gap-2">
+            <ButtonLink href="/iletisim" className="flex-1">
+              Demo Talep Edin
+            </ButtonLink>
+            <ButtonLink
               href={whatsappLink(DEMO_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-accent px-4 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-accent-hover"
+              variant="secondary"
+              aria-label="WhatsApp ile yazın"
+              className="w-12 px-0"
             >
               <WhatsAppIcon />
-              Demo İste
-            </a>
+            </ButtonLink>
           </div>
         </motion.div>
       )}

@@ -1,26 +1,19 @@
-import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
-// latin-ext: Türkçe (ş, ğ, ı, İ) ve Almanca/Fransızca karakterler için zorunlu.
+// IBM Plex: mühendislik/kurumsal karakterli, sakin bir grotesk. latin-ext Türkçe için zorunlu.
 
-export const fontDisplay = Space_Grotesk({
+export const fontSans = IBM_Plex_Sans({
   subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
+  weight: "variable",
+  variable: "--font-plex-sans",
   display: "swap",
 });
 
-export const fontSans = Plus_Jakarta_Sans({
+export const fontMono = IBM_Plex_Mono({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
-export const fontMono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
-export const fontVariables = [fontDisplay.variable, fontSans.variable, fontMono.variable].join(" ");
+export const fontVariables = [fontSans.variable, fontMono.variable].join(" ");
