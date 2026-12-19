@@ -65,7 +65,7 @@ Tasarım kuralları ve kod haritası: [`CLAUDE.md`](CLAUDE.md).
 - [ ] Sektör senaryoları, paket özellikleri, Çözüm Ortaklığı koşulları ve kurucu pilot programı metinlerini gerçek tekliflerinizle karşılaştırın.
 - [ ] Gizlilik politikasındaki platform ifadelerini (anonim istatistik, AB barındırma, servis asistanı verisi) gerçek altyapıyla doğrulayın.
 - [ ] Paket fiyatları netleşince `src/content/packages.ts`'e ekleyin.
-- [ ] Simülatördeki Arapça kılavuz örneğini (`src/components/hero/simulator/data.ts` → `GUIDE.AR`) ana dili Arapça olan bir teknik çevirmene kontrol ettirin.
+- [ ] Simülatördeki Arapça kılavuz ve Almanca/Fransızca/Arapça servis sohbeti örneklerini (`src/components/hero/simulator/data.ts` → `GUIDE.AR`, `AI_CHAT.DE/FR/AR`) ana dili o dil olan teknik çevirmenlere kontrol ettirin.
 - [ ] İngilizce metinleri ana dili İngilizce olan biri veya hedef pazardaki bir iş ortağı gözden geçirsin; özellikle mevzuat ve yasal sayfalar.
 - [ ] İngilizce yasal metinler Türk hukukuna (KVKK) göre yazılmış taslakların çevirisidir. AB'deki ziyaretçiler için GDPR kapsamında ek bilgi gerekip gerekmediğini hukuk danışmanına sorun.
 

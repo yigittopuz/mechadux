@@ -1,18 +1,24 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { Check, Download, Globe, TriangleAlert } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, Download, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
-import type { Locale } from "@/i18n/config";
 import { GUIDE, RTL_LANGS, SIM, type GuideLang } from "./data";
-
-const LANGS: GuideLang[] = ["TR", "DE", "EN", "FR", "AR"];
+import { LangPicker } from "./lang-picker";
 type PdfState = "idle" | "loading" | "done";
 
-export function TabGuide({ locale }: { locale: Locale }) {
-  const [lang, setLang] = useState<GuideLang>(locale === "en" ? "EN" : "TR");
+export function TabGuide({
+  locale,
+  lang,
+  onLang,
+}: {
+  locale: Locale;
+  lang: GuideLang;
+  onLang: (l: GuideLang) => void;
+}) {
   const [pdf, setPdf] = useState<PdfState>("idle");
   const timer = useRef<number | undefined>(undefined);
   const g = GUIDE[lang];
@@ -30,42 +36,15 @@ export function TabGuide({ locale }: { locale: Locale }) {
   return (
     <div className="flex h-full flex-col">
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-3.5 pb-4">
-        {/* dil seçici */}
-        <div className="flex items-center justify-between gap-2">
-          <LayoutGroup id="guide-lang">
-            <div role="radiogroup" aria-label={SIM[locale].guideLang} className="flex rounded-md border border-line p-0.5">
-              {LANGS.map((l) => {
-                const active = l === lang;
-                return (
-                  <button
-                    key={l}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => {
-                      setLang(l);
-                      setPdf("idle");
-                    }}
-                    className={cn(
-                      "label-mono relative h-9 w-10 rounded-[4px] text-[10.5px] transition-colors duration-200",
-                      active ? "text-white" : "text-fg-muted hover:text-fg",
-                    )}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="guide-lang-pill"
-                        className="absolute inset-0 rounded-[4px] bg-fg"
-                        transition={{ duration: DUR.base, ease: EASE }}
-                      />
-                    )}
-                    <span className="relative">{l}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </LayoutGroup>
-          <Globe className="size-4 text-fg-muted" strokeWidth={1.5} aria-hidden />
-        </div>
+        <LangPicker
+          id="guide-lang"
+          lang={lang}
+          label={SIM[locale].phoneLang}
+          onChange={(l) => {
+            onLang(l);
+            setPdf("idle");
+          }}
+        />
 
         <AnimatePresence mode="wait" initial={false}>
           <motion.div

@@ -115,39 +115,126 @@ export const GUIDE: Record<
   },
 };
 
-const AI_CHAT_TR = {
-  question: "E-14 pnömatik basınç sensörü hatası alıyorum",
-  intro: "E-14, PS-01 basınç sensöründen 4,5 bar altı sinyal geldiğini gösterir. Sırasıyla:",
-  steps: [
-    "Ana şalteri 0 konumuna alın, hava girişini V-1 vanasıyla kapatın.",
-    "Manometrede hat basıncının 0 bar olduğunu doğrulayın (tahliye: V-3).",
-    "PS-01 konnektörünü kontrol edin; gevşekse yeniden oturtun.",
-    "Havayı açıp basıncı 6,0 ± 0,5 bar'a ayarlayın. Hata sürerse sensörü değiştirin (P/N 420-PS-01).",
-  ],
-  source: "Sayfa 14 — Bölüm 4.2",
-  shield: "Hava hattı basıncını sıfırlamadan sensöre müdahale etmeyin.",
-  handoff: "Türkçe Özetle Servise Aktar",
-  handoffChannel: "WhatsApp",
-  handoffDone: "Servise iletildi · Talep #SR-2417 · Türkçe özet + Sayfa 14 kaynağı eklendi",
+/** Servis asistanı sohbeti: operatör kendi dilinde sorar, yanıt aynı dilde ve kılavuz kaynaklı gelir. */
+export type Chat = {
+  question: string;
+  intro: string;
+  steps: string[];
+  source: string;
+  shield: string;
+  /** Sohbet ekranındaki ürün içi etiketler (yanıt diliyle aynı) */
+  searching: string;
+  head: string;
+  shieldLabel: string;
+  handoff: string;
+  handoffDone: string;
 };
 
-const AI_CHAT_EN: typeof AI_CHAT_TR = {
-  question: "I'm getting an E-14 pneumatic pressure sensor fault",
-  intro: "E-14 means pressure sensor PS-01 is reporting a signal below 4.5 bar. In order:",
-  steps: [
-    "Set the main switch to 0 and close the air supply with valve V-1.",
-    "Confirm on the gauge that line pressure is 0 bar (drain: V-3).",
-    "Check the PS-01 connector; reseat it if loose.",
-    "Open the air and set pressure to 6.0 ± 0.5 bar. If the fault persists, replace the sensor (P/N 420-PS-01).",
-  ],
-  source: "Page 14 — Section 4.2",
-  shield: "Do not work on the sensor before releasing air line pressure.",
-  handoff: "Forward to Service with Summary",
-  handoffChannel: "WhatsApp",
-  handoffDone: "Sent to service · Ticket #SR-2417 · Summary + Page 14 source attached",
+// TODO: DE, FR ve AR sohbet metinleri yayın öncesi ana dil konuşurlarına kontrol ettirilmeli.
+export const AI_CHAT: Record<GuideLang, Chat> = {
+  TR: {
+    question: "E-14 pnömatik basınç sensörü hatası alıyorum",
+    intro: "E-14, PS-01 basınç sensöründen 4,5 bar altı sinyal geldiğini gösterir. Sırasıyla:",
+    steps: [
+      "Ana şalteri 0 konumuna alın, hava girişini V-1 vanasıyla kapatın.",
+      "Manometrede hat basıncının 0 bar olduğunu doğrulayın (tahliye: V-3).",
+      "PS-01 konnektörünü kontrol edin; gevşekse yeniden oturtun.",
+      "Havayı açıp basıncı 6,0 ± 0,5 bar'a ayarlayın. Hata sürerse sensörü değiştirin (P/N 420-PS-01).",
+    ],
+    source: "Sayfa 14 — Bölüm 4.2",
+    shield: "Hava hattı basıncını sıfırlamadan sensöre müdahale etmeyin.",
+    searching: "KILAVUZDA ARANIYOR · 68 SAYFA",
+    head: "MECHADUX AI · K-420 KILAVUZU",
+    shieldLabel: "GÜVENLİK KALKANI",
+    handoff: "Özetle Servise Aktar",
+    handoffDone: "Servise iletildi · Talep #SR-2417 · Özet + Sayfa 14 kaynağı eklendi",
+  },
+  DE: {
+    question: "Ich bekomme den Fehler E-14 am pneumatischen Drucksensor",
+    intro: "E-14 bedeutet, dass der Drucksensor PS-01 ein Signal unter 4,5 bar meldet. Der Reihe nach:",
+    steps: [
+      "Hauptschalter auf 0 stellen und die Luftzufuhr mit Ventil V-1 schließen.",
+      "Am Manometer prüfen, dass der Leitungsdruck 0 bar beträgt (Entlüftung: V-3).",
+      "Stecker von PS-01 prüfen; bei Lockerung neu aufstecken.",
+      "Luft öffnen und Druck auf 6,0 ± 0,5 bar einstellen. Besteht der Fehler weiter, Sensor tauschen (P/N 420-PS-01).",
+    ],
+    source: "Seite 14 — Abschnitt 4.2",
+    shield: "Nicht am Sensor arbeiten, bevor der Druck in der Luftleitung abgelassen ist.",
+    searching: "ANLEITUNG WIRD DURCHSUCHT · 68 SEITEN",
+    head: "MECHADUX AI · K-420 ANLEITUNG",
+    shieldLabel: "SICHERHEITSHINWEIS",
+    handoff: "Mit Zusammenfassung an Service",
+    handoffDone: "An Service gesendet · Ticket #SR-2417 · Zusammenfassung + Quelle Seite 14 angehängt",
+  },
+  EN: {
+    question: "I'm getting an E-14 pneumatic pressure sensor fault",
+    intro: "E-14 means pressure sensor PS-01 is reporting a signal below 4.5 bar. In order:",
+    steps: [
+      "Set the main switch to 0 and close the air supply with valve V-1.",
+      "Confirm on the gauge that line pressure is 0 bar (drain: V-3).",
+      "Check the PS-01 connector; reseat it if loose.",
+      "Open the air and set pressure to 6.0 ± 0.5 bar. If the fault persists, replace the sensor (P/N 420-PS-01).",
+    ],
+    source: "Page 14 — Section 4.2",
+    shield: "Do not work on the sensor before releasing air line pressure.",
+    searching: "SEARCHING THE MANUAL · 68 PAGES",
+    head: "MECHADUX AI · K-420 MANUAL",
+    shieldLabel: "SAFETY SHIELD",
+    handoff: "Forward to Service with Summary",
+    handoffDone: "Sent to service · Ticket #SR-2417 · Summary + Page 14 source attached",
+  },
+  FR: {
+    question: "J’ai le défaut E-14 du capteur de pression pneumatique",
+    intro: "E-14 signifie que le capteur de pression PS-01 transmet un signal inférieur à 4,5 bar. Dans l’ordre :",
+    steps: [
+      "Placez l’interrupteur principal sur 0 et fermez l’arrivée d’air avec la vanne V-1.",
+      "Vérifiez sur le manomètre que la pression de ligne est de 0 bar (purge : V-3).",
+      "Contrôlez le connecteur de PS-01 ; rebranchez-le s’il est desserré.",
+      "Rouvrez l’air et réglez la pression à 6,0 ± 0,5 bar. Si le défaut persiste, remplacez le capteur (P/N 420-PS-01).",
+    ],
+    source: "Page 14 — Section 4.2",
+    shield: "N’intervenez pas sur le capteur avant d’avoir purgé la pression de la ligne d’air.",
+    searching: "RECHERCHE DANS LA NOTICE · 68 PAGES",
+    head: "MECHADUX AI · NOTICE K-420",
+    shieldLabel: "BOUCLIER SÉCURITÉ",
+    handoff: "Transmettre au SAV avec résumé",
+    handoffDone: "Transmis au SAV · Demande #SR-2417 · Résumé + source page 14 jointe",
+  },
+  AR: {
+    question: "يظهر لدي خطأ E-14 في حساس الضغط الهوائي",
+    intro: "يعني الخطأ E-14 أن حساس الضغط PS-01 يرسل إشارة أقل من 4.5 بار. اتبع الخطوات بالترتيب:",
+    steps: [
+      "اضبط المفتاح الرئيسي على الوضع 0 وأغلق مدخل الهواء بالصمام V-1.",
+      "تأكد من المانومتر أن ضغط الخط 0 بار (التصريف: V-3).",
+      "افحص موصل الحساس PS-01، وإذا كان مرتخيًا فأعد تركيبه.",
+      "افتح الهواء واضبط الضغط على 6.0 ± 0.5 بار. إذا استمر الخطأ فاستبدل الحساس (P/N 420-PS-01).",
+    ],
+    source: "الصفحة 14 — القسم 4.2",
+    shield: "لا تعمل على الحساس قبل تفريغ ضغط خط الهواء.",
+    searching: "جارٍ البحث في الدليل · 68 صفحة",
+    head: "MECHADUX AI · دليل K-420",
+    shieldLabel: "درع السلامة",
+    handoff: "إرسال إلى الصيانة مع ملخص",
+    handoffDone: "تم الإرسال إلى الصيانة · الطلب #SR-2417 · أُرفق الملخص ومصدر الصفحة 14",
+  },
 };
 
-export const AI_CHAT: Record<Locale, typeof AI_CHAT_TR> = { tr: AI_CHAT_TR, en: AI_CHAT_EN };
+/** Sitenin dilinde servis ekibine giden özet (sohbet başka bir dildeyse gösterilir). */
+export const HANDOFF_SUMMARY: Record<Locale, { title: string; text: (lang: GuideLang) => string }> = {
+  tr: {
+    title: "Servis ekibinize giden özet",
+    text: (lang) =>
+      `${{ TR: "Türkçe", DE: "Almanca", EN: "İngilizce", FR: "Fransızca", AR: "Arapça" }[lang]} soru · K-420 · E-14 basınç sensörü hatası. Kılavuz §4.2'deki 4 adım önerildi; sorun sürerse PS-01 sensörü (P/N 420-PS-01) değişimi gerekebilir.`,
+  },
+  en: {
+    title: "Summary sent to your service team",
+    text: (lang) =>
+      `Question in ${{ TR: "Turkish", DE: "German", EN: "English", FR: "French", AR: "Arabic" }[lang]} · K-420 · E-14 pressure sensor fault. The 4 steps in manual §4.2 were suggested; if the fault persists, sensor PS-01 (P/N 420-PS-01) may need replacing.`,
+  },
+};
+
+/** Sitenin dilindeki varsayılan telefon/kılavuz dili. */
+export const DEFAULT_LANG: Record<Locale, GuideLang> = { tr: "TR", en: "EN" };
 
 export type PartId = "sensor" | "panel" | "servo";
 
@@ -244,10 +331,7 @@ export const SIM = {
     scanned: "TARANDI",
     passport: "DİJİTAL ÜRÜN PASAPORTU",
     caption: "Örnek ürün sayfası — sekmelere dokunarak inceleyin",
-    guideLang: "Kılavuz dili",
-    searching: "KILAVUZDA ARANIYOR · 68 SAYFA",
-    aiHead: "MECHADUX AI · K-420 KILAVUZU",
-    shield: "GÜVENLİK KALKANI",
+    phoneLang: "Telefon dili",
     replay: "Simülasyonu yeniden oynat",
     iso: "İZOMETRİK",
     scale: "ÖLÇEK 1:20 · MM",
@@ -266,10 +350,7 @@ export const SIM = {
     scanned: "SCANNED",
     passport: "DIGITAL PRODUCT PASSPORT",
     caption: "Sample product page — tap the tabs to explore",
-    guideLang: "Manual language",
-    searching: "SEARCHING THE MANUAL · 68 PAGES",
-    aiHead: "MECHADUX AI · K-420 MANUAL",
-    shield: "SAFETY SHIELD",
+    phoneLang: "Phone language",
     replay: "Replay simulation",
     iso: "ISOMETRIC",
     scale: "SCALE 1:20 · MM",

@@ -53,6 +53,7 @@ const DATA: { key: SolutionKey; Icon: LucideIcon; tr: SolutionText; en: Solution
         "Operatörün sorusu kılavuzdaki ilgili bölüme dayanarak yanıtlanır ve kaynak sayfa gösterilir. Kılavuzda karşılığı olmayan sorular yanıtlanmaz; servis ekibinize Türkçe özetle aktarılır.",
       points: [
         "Her yanıtta kaynak sayfa ve bölüm numarası",
+        "Operatör kendi dilinde sorar, yanıt aynı dilde gelir: TR, DE, EN, FR, AR",
         "Kılavuz dışı yanıt üretmez; güvenlik uyarılarını öne çıkarır",
         "Çözülemeyen talepler Türkçe özetle servis ekibine iletilir",
         "Fotoğraftan arıza ve parça tanıma (AI Servis Pro)",
@@ -66,6 +67,7 @@ const DATA: { key: SolutionKey; Icon: LucideIcon; tr: SolutionText; en: Solution
         "The operator's question is answered from the relevant section of the manual, and the source page is shown. Questions with no answer in the manual are not answered; they are forwarded to your service team with a summary.",
       points: [
         "Source page and section number with every answer",
+        "Operators ask in their own language and get the answer in it: TR, DE, EN, FR, AR",
         "No answers outside the manual; safety warnings are highlighted",
         "Unresolved requests are forwarded to your service team with a summary",
         "Fault and part recognition from photos (AI Service Pro)",

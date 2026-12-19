@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, FileText, RotateCcw, ShieldAlert } from "lucide-react";
+import { Check, FileText, Languages, RotateCcw, ShieldAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { DUR, EASE } from "@/lib/motion";
 import type { Locale } from "@/i18n/config";
-import { AI_CHAT as CHATS, SIM } from "./data";
+import { AI_CHAT as CHATS, DEFAULT_LANG, HANDOFF_SUMMARY, RTL_LANGS, SIM, type GuideLang } from "./data";
+import { LangPicker } from "./lang-picker";
 
 /**
  * Aşamalar:
@@ -20,9 +21,21 @@ const item = {
   animate: { opacity: 1, y: 0, transition: { duration: DUR.base, ease: EASE } },
 };
 
-export function TabAi({ locale }: { locale: Locale }) {
-  const AI_CHAT = CHATS[locale];
+export function TabAi({
+  locale,
+  lang,
+  onLang,
+}: {
+  locale: Locale;
+  lang: GuideLang;
+  onLang: (l: GuideLang) => void;
+}) {
+  const AI_CHAT = CHATS[lang];
   const t = SIM[locale];
+  const dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
+  const code = lang.toLowerCase();
+  // Sohbet başka bir dildeyse servis ekibine giden özet sitenin dilinde gösterilir
+  const summary = lang !== DEFAULT_LANG[locale] ? HANDOFF_SUMMARY[locale] : null;
   const reduce = useReducedMotion();
   const [stage, setStage] = useState(0);
   const [run, setRun] = useState(0);
@@ -36,13 +49,20 @@ export function TabAi({ locale }: { locale: Locale }) {
     }
     const ids = TIMELINE.map((ms, i) => window.setTimeout(() => setStage(i), ms));
     return () => ids.forEach((id) => window.clearTimeout(id));
-  }, [run, reduce]);
+  }, [run, reduce, lang]);
 
   // Yeni içerik geldikçe sohbet alanını aşağı kaydır.
   useEffect(() => {
     const el = scroller.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduce ? "auto" : "smooth" });
   }, [stage, sent, reduce]);
+
+  const changeLang = (l: GuideLang) => {
+    if (l === lang) return;
+    setSent(false);
+    setStage(0);
+    onLang(l);
+  };
 
   const replay = () => {
     setSent(false);
@@ -54,15 +74,19 @@ export function TabAi({ locale }: { locale: Locale }) {
 
   return (
     <div className="flex h-full flex-col">
+      <div className="shrink-0 px-4 pt-3.5">
+        <LangPicker id="ai-lang" lang={lang} label={t.phoneLang} onChange={changeLang} />
+      </div>
       <div
         ref={scroller}
-       
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pt-3.5 pb-4"
+        lang={code}
+        dir={dir}
+        className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pt-3 pb-4"
         aria-live="polite"
       >
         {/* kullanıcı sorusu */}
         <div className="flex justify-end">
-          <p className="max-w-[85%] rounded-md rounded-br-[2px] bg-fg px-3 py-2 text-[12.5px] leading-snug text-white">
+          <p className="max-w-[85%] rounded-md rounded-ee-[2px] bg-fg px-3 py-2 text-[12.5px] leading-snug text-white">
             {AI_CHAT.question}
           </p>
         </div>
@@ -87,7 +111,7 @@ export function TabAi({ locale }: { locale: Locale }) {
                   />
                 ))}
               </span>
-              {t.searching}
+              {AI_CHAT.searching}
             </motion.div>
           )}
         </AnimatePresence>
@@ -95,7 +119,7 @@ export function TabAi({ locale }: { locale: Locale }) {
         {/* AI cevabı */}
         {stage >= 2 && (
           <motion.div {...item} className="rounded-md border border-line bg-canvas p-3">
-            <p className="label-mono text-[9.5px] text-fg-muted">{t.aiHead}</p>
+            <p className="label-mono text-[9.5px] text-fg-muted">{AI_CHAT.head}</p>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-fg">{AI_CHAT.intro}</p>
 
             <ol className="mt-2 space-y-1.5">
@@ -129,7 +153,7 @@ export function TabAi({ locale }: { locale: Locale }) {
           >
             <ShieldAlert className="mt-0.5 size-4 shrink-0 text-danger" strokeWidth={1.5} />
             <div>
-              <p className="label-mono text-[9.5px] text-danger">{t.shield}</p>
+              <p className="label-mono text-[9.5px] text-danger">{AI_CHAT.shieldLabel}</p>
               <p className="mt-1 text-[12px] font-medium leading-snug text-fg">{AI_CHAT.shield}</p>
             </div>
           </motion.div>
@@ -144,18 +168,35 @@ export function TabAi({ locale }: { locale: Locale }) {
             {AI_CHAT.handoffDone}
           </motion.p>
         )}
+
+        {sent && summary && (
+          <motion.div
+            {...item}
+            lang={locale}
+            dir="ltr"
+            className="rounded-md border border-line bg-surface p-3"
+          >
+            <p className="label-mono flex items-center gap-1.5 text-[9.5px] text-fg-muted">
+              <Languages className="size-3" strokeWidth={1.5} />
+              {summary.title}
+            </p>
+            <p className="mt-1.5 text-[11.5px] leading-snug text-fg">{summary.text(lang)}</p>
+          </motion.div>
+        )}
       </div>
 
       <div className="flex shrink-0 items-center gap-2 border-t border-line p-3">
         <button
           type="button"
+          lang={code}
+          dir={dir}
           disabled={stage < LAST || sent}
           onClick={() => setSent(true)}
           className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-md bg-fg px-3 text-[12px] font-semibold text-white transition-[background-color,opacity] duration-200 hover:bg-fg/90 disabled:opacity-40"
         >
           <WhatsAppIcon className="size-3.5" />
           <span className="truncate">{AI_CHAT.handoff}</span>
-          <span className="sr-only"> ({AI_CHAT.handoffChannel})</span>
+          <span className="sr-only"> (WhatsApp)</span>
         </button>
         <button
           type="button"

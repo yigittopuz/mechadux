@@ -6,7 +6,7 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
 import type { Locale } from "@/i18n/config";
-import { PRODUCT, SIM } from "./data";
+import { DEFAULT_LANG, PRODUCT, SIM, type GuideLang } from "./data";
 import { QrGlyph } from "./qr-glyph";
 import { TabGuide } from "./tab-guide";
 import { TabAi } from "./tab-ai";
@@ -24,6 +24,8 @@ const TABS: { id: TabId; Icon: typeof BookOpen }[] = [
 export function Simulator({ locale }: { locale: Locale }) {
   const t = SIM[locale];
   const [tab, setTab] = useState<TabId>("guide");
+  // Telefon dili: kılavuz ve servis asistanı sekmelerinde ortak
+  const [lang, setLang] = useState<GuideLang>(DEFAULT_LANG[locale]);
 
   return (
     <div className="relative flex h-full flex-col items-center gap-5 overflow-hidden px-4 py-8 sm:px-8 md:py-10">
@@ -124,8 +126,8 @@ export function Simulator({ locale }: { locale: Locale }) {
                 transition={{ duration: DUR.fast, ease: EASE }}
                 className="absolute inset-0"
               >
-                {tab === "guide" && <TabGuide locale={locale} />}
-                {tab === "ai" && <TabAi locale={locale} />}
+                {tab === "guide" && <TabGuide locale={locale} lang={lang} onLang={setLang} />}
+                {tab === "ai" && <TabAi locale={locale} lang={lang} onLang={setLang} />}
                 {tab === "3d" && <Tab3d locale={locale} />}
               </motion.div>
             </AnimatePresence>

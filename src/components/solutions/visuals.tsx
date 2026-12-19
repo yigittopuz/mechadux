@@ -1,5 +1,5 @@
 import { CircleAlert, FileText, Send } from "lucide-react";
-import { AI_CHAT, PARTS } from "@/components/hero/simulator/data";
+import { AI_CHAT, DEFAULT_LANG, PARTS } from "@/components/hero/simulator/data";
 import type { SolutionKey } from "@/content/solutions";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
@@ -154,7 +154,7 @@ export function GuideVisual({ locale }: { locale: Locale }) {
 
 export function AssistantVisual({ locale }: { locale: Locale }) {
   const t = T[locale];
-  const chat = AI_CHAT[locale];
+  const chat = AI_CHAT[DEFAULT_LANG[locale]];
   return (
     <Frame title={t.assistantTitle} note={t.sample}>
       <div className="space-y-4 p-5">
