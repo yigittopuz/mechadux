@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Sektörler",
   description:
     "Makine ve ekipman, pergola ve dış mekân, mobilya ve HORECA, medikal cihaz üreticileri için Mechadux uygulamaları.",
+  alternates: { canonical: "/sektorler" },
 };
 
 export default function SectorsPage() {

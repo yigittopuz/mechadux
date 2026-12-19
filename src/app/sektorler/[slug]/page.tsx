@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/sektorler/[slug]"
   const { slug } = await params;
   const s = getSector(slug);
   if (!s) return {};
-  return { title: s.name, description: s.summary };
+  return { title: s.name, description: s.summary, alternates: { canonical: sectorHref(s.slug) } };
 }
 
 export default async function SectorPage({ params }: PageProps<"/sektorler/[slug]">) {

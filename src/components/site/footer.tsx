@@ -3,7 +3,7 @@ import { Container } from "@/components/layout/container";
 import { CORPORATE_LINKS, LEGAL_LINKS } from "@/content/nav";
 import { SECTORS, sectorHref } from "@/content/sectors";
 import { SOLUTIONS, solutionHref } from "@/content/solutions";
-import { COMPANY, isPlaceholder } from "@/lib/site";
+import { COMPANY, DEMO_MESSAGE, isPlaceholder, whatsappLink } from "@/lib/site";
 import { Logo } from "./logo";
 
 function Col({ title, links }: { title: string; links: { href: string; label: string }[] }) {
@@ -54,6 +54,14 @@ export function Footer() {
             <Contact label="Adres" value={COMPANY.address} />
             <Contact label="Telefon" value={COMPANY.phone} href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} />
             <Contact label="E-posta" value={COMPANY.email} href={`mailto:${COMPANY.email}`} />
+            <div>
+              <dt className="text-[13px] text-white/50">WhatsApp</dt>
+              <dd className="mt-0.5 text-[14.5px] text-white/80">
+                <a href={whatsappLink(DEMO_MESSAGE)} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  WhatsApp ile yazın
+                </a>
+              </dd>
+            </div>
           </dl>
         </div>
         <nav aria-label="Alt menü" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">

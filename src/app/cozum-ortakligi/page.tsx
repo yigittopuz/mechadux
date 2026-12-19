@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Çözüm Ortaklığı Programı",
   description:
     "CE belgelendirme ve makine emniyeti danışmanları için Mechadux Çözüm Ortaklığı Programı: müşterilerinize 2023/1230/AB uyumlu dijital kılavuz sunun.",
+  alternates: { canonical: "/cozum-ortakligi" },
 };
 
 const PARTNER_MSG = "Merhaba, CE / makine emniyeti danışmanıyım. Mechadux Çözüm Ortaklığı Programı hakkında bilgi almak istiyorum.";

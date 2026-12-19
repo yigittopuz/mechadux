@@ -1,4 +1,5 @@
 import { ArrowRight, Check, CircleCheck, HardDriveDownload, ServerCog, UserCheck } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Simulator } from "@/components/hero/simulator/simulator";
 import { HeroReveal } from "@/components/hero/hero-reveal";
@@ -9,6 +10,23 @@ import { ButtonLink } from "@/components/ui/button";
 import { REQUIREMENTS } from "@/content/regulation";
 import { SECTORS, sectorHref } from "@/content/sectors";
 import { SOLUTIONS, solutionHref } from "@/content/solutions";
+import { COMPANY, SITE_URL, isPlaceholder } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+/** Arama motorları için kuruluş bilgisi; yer tutucu alanlar dahil edilmez. */
+const ORG_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: COMPANY.brand,
+  url: SITE_URL,
+  logo: `${SITE_URL}/brand/icon-512.png`,
+  ...(isPlaceholder(COMPANY.legalName) ? {} : { legalName: COMPANY.legalName }),
+  ...(isPlaceholder(COMPANY.email) ? {} : { email: COMPANY.email }),
+  ...(isPlaceholder(COMPANY.phone) ? {} : { telephone: COMPANY.phone }),
+};
 
 const FACTS = [
   { k: "10 yıl", v: "aynı adreste erişim güvencesi" },
@@ -45,6 +63,7 @@ const PRINCIPLES = [
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
       {/* Giriş */}
       <section className="bg-canvas">
         <Container className="grid gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-center lg:gap-16 lg:py-20">

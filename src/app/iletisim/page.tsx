@@ -11,6 +11,7 @@ import { COMPANY, DEMO_MESSAGE, isPlaceholder, whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "İletişim ve Demo Talebi",
   description: "Mechadux demo talebi, teklif ve genel sorularınız için iletişim formu, WhatsApp ve telefon.",
+  alternates: { canonical: "/iletisim" },
 };
 
 export default function ContactPage() {

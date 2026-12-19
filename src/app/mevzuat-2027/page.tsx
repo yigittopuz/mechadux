@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "2023/1230/AB Makine Yönetmeliği Rehberi",
   description:
     "20 Ocak 2027'de uygulanmaya başlayan 2023/1230/AB Makine Yönetmeliği'nin dijital kullanım talimatı şartları: 10 yıl erişim, indirilebilirlik, basılı kopya talebi.",
+  alternates: { canonical: "/mevzuat-2027" },
 };
 
 export default function RegulationPage() {

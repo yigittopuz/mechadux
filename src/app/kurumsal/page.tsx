@@ -8,6 +8,7 @@ import { COMPANY } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Kurumsal",
   description: "Mechadux hakkında: çalışma ilkelerimiz, veri güvenliği yaklaşımımız ve şirket bilgilerimiz.",
+  alternates: { canonical: "/kurumsal" },
 };
 
 const PRINCIPLES = [

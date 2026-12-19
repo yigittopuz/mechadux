@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Çözümler",
   description:
     "Dijital kullanım kılavuzu, kaynaklı servis asistanı, 3D parça seçici ve WebAR, saha analitiği: aynı QR kod üzerinde çalışan dört modül.",
+  alternates: { canonical: "/cozumler" },
 };
 
 export default function SolutionsPage() {

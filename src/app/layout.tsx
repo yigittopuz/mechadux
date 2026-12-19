@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "Makine ve ekipman üreticileri için kalıcı QR ile erişilen çok dilli dijital kılavuz, kaynaklı servis asistanı ve 3D/WebAR ürün sunumu. 2023/1230/AB Makine Yönetmeliği'ne hazır.",
   metadataBase: new URL(SITE_URL),
   openGraph: { type: "website", locale: "tr_TR", siteName: "Mechadux" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

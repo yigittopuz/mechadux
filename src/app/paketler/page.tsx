@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Paketler",
   description:
     "Tek seferlik kurulum ve 12 aylık abonelikten oluşan dört Mechadux paketi: 3D ve Satış Hızlandırıcı, Uyum ve AI Starter, AI Servis Pro, Tam Ürün Merkezi.",
+  alternates: { canonical: "/paketler" },
 };
 
 const PRICING_FAQ = [

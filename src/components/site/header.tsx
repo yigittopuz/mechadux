@@ -38,13 +38,7 @@ function UtilityBar() {
             </a>
           )}
           <span className="h-3.5 w-px bg-white/20" aria-hidden />
-          {/* TODO: EN sürümü hazır olduğunda /en rotasına bağlanacak */}
-          <span className="flex items-center gap-2" aria-label="Dil">
-            <span className="font-semibold text-white">TR</span>
-            <span className="text-white/40" title="İngilizce sürüm hazırlanıyor">
-              EN
-            </span>
-          </span>
+          <span>{COMPANY.hours}</span>
         </div>
       </Container>
     </div>

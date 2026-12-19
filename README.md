@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mechadux — Kurumsal Web Sitesi
 
-## Getting Started
+Makine ve ekipman üreticileri için 2023/1230/AB uyumlu dijital kullanım kılavuzu, kaynaklı servis asistanı ve 3D/WebAR ürün sunumu platformu Mechadux'un kurumsal web sitesi.
 
-First, run the development server:
+**Teknoloji:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4, Framer Motion, lucide-react.
+
+## Başlarken
+
+Gereksinim: Node.js 20.9 veya üzeri.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # CONTACT_WEBHOOK_URL değerini doldurun
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Komut | Açıklama |
+| --- | --- |
+| `npm run dev` | Geliştirme sunucusu |
+| `npm run build` | Üretim derlemesi (tüm sayfalar statik üretilir) |
+| `npm run start` | Derlenmiş siteyi çalıştırır |
+| `npm run lint` | ESLint |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Sayfalar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Yol | İçerik |
+| --- | --- |
+| `/` | Ana sayfa: giriş, ürün simülatörü, mevzuat özeti, çözümler, sektörler, süreç |
+| `/cozumler` | Dört modül: dijital kılavuz, servis asistanı, 3D parça seçici ve WebAR, saha analitiği |
+| `/sektorler`, `/sektorler/[slug]` | Sektör dizini ve 4 sektör sayfası |
+| `/mevzuat-2027` | 2023/1230/AB rehberi, karşılaştırma tablosu, SSS |
+| `/paketler` | Paketler, kapsam karşılaştırması, fiyatlandırma SSS |
+| `/kurumsal`, `/cozum-ortakligi` | Hakkımızda, veri güvenliği, şirket bilgileri; ortaklık programı |
+| `/iletisim` | Demo/teklif formu (`?paket=<id>` ile paket ön seçimi) |
+| `/yasal/kvkk`, `/yasal/gizlilik`, `/yasal/cerez` | Yasal metinler |
 
-## Learn More
+## İçerik nerede düzenlenir
 
-To learn more about Next.js, take a look at the following resources:
+Metinlerin çoğu bileşenlerden ayrı, veri dosyalarında tutulur:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Dosya | İçerik |
+| --- | --- |
+| `src/lib/site.ts` | Şirket bilgileri (`COMPANY`), WhatsApp numarası, mevzuat tarihi |
+| `src/content/solutions.ts` | Çözüm modülleri |
+| `src/content/sectors.ts` | Sektör sayfaları ve örnek senaryolar |
+| `src/content/packages.ts` | Paketler ve karşılaştırma tablosu |
+| `src/content/regulation.ts` | Mevzuat özeti, karşılaştırma, SSS |
+| `src/content/legal.ts` | KVKK, gizlilik ve çerez metinleri |
+| `src/content/nav.ts` | Menü ve footer bağlantıları |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Tasarım kuralları ve kod haritası: [`CLAUDE.md`](CLAUDE.md).
 
-## Deploy on Vercel
+## Yayın öncesi kontrol listesi
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [ ] `src/lib/site.ts` → `COMPANY` alanlarını doldurun (köşeli parantezli değerler yer tutucudur ve sitede öyle görünür).
+- [ ] `src/lib/site.ts` → `WHATSAPP_NUMBER` gerçek iş hattı olmalı (ör. `905xxxxxxxxx`). Şu an tüm WhatsApp bağlantıları yer tutucu numaraya gider.
+- [ ] `CONTACT_WEBHOOK_URL` ortam değişkenini barındırma ortamında tanımlayın; formu bir kez test edin.
+- [ ] `src/content/legal.ts` → metinleri hukuk danışmanına inceletin, `[...]` alanlarını doldurun, ardından `LEGAL_DRAFT = false` yapın (taslak uyarısı kalkar, sayfalar site haritasına eklenir).
+- [ ] `/kurumsal` → kuruluş hikâyesi alanını doldurun (`src/app/kurumsal/page.tsx`).
+- [ ] Mevzuat özetini (`src/content/regulation.ts`) ve sektör notlarını bir CE danışmanına teyit ettirin.
+- [ ] Sektör senaryoları, paket özellikleri, Çözüm Ortaklığı koşulları ve kurucu pilot programı metinlerini gerçek tekliflerinizle karşılaştırın.
+- [ ] Gizlilik politikasındaki platform ifadelerini (anonim istatistik, AB barındırma, servis asistanı verisi) gerçek altyapıyla doğrulayın.
+- [ ] Paket fiyatları netleşince `src/content/packages.ts`'e ekleyin.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Yayınlama
+
+Vercel'e bağlamak en kısa yoldur: depoyu içe aktarın, `CONTACT_WEBHOOK_URL` ortam değişkenini ekleyin, `mechadux.com` alan adını bağlayın. Güvenlik başlıkları `next.config.ts` içinde tanımlıdır.
+
+## Lisans
+
+Tüm hakları saklıdır. Kaynak kodu inceleme amacıyla herkese açıktır; izin alınmadan kopyalanamaz veya yeniden kullanılamaz. Mechadux adı ve logosu marka varlığıdır.
