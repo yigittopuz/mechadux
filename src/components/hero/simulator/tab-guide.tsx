@@ -5,13 +5,14 @@ import { Check, Download, Globe, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
-import { GUIDE, type GuideLang } from "./data";
+import type { Locale } from "@/i18n/config";
+import { GUIDE, SIM, type GuideLang } from "./data";
 
 const LANGS: GuideLang[] = ["TR", "DE", "EN", "FR"];
 type PdfState = "idle" | "loading" | "done";
 
-export function TabGuide() {
-  const [lang, setLang] = useState<GuideLang>("TR");
+export function TabGuide({ locale }: { locale: Locale }) {
+  const [lang, setLang] = useState<GuideLang>(locale === "en" ? "EN" : "TR");
   const [pdf, setPdf] = useState<PdfState>("idle");
   const timer = useRef<number | undefined>(undefined);
   const g = GUIDE[lang];
@@ -31,7 +32,7 @@ export function TabGuide() {
         {/* dil seçici */}
         <div className="flex items-center justify-between gap-2">
           <LayoutGroup id="guide-lang">
-            <div role="radiogroup" aria-label="Kılavuz dili" className="flex rounded-md border border-line p-0.5">
+            <div role="radiogroup" aria-label={SIM[locale].guideLang} className="flex rounded-md border border-line p-0.5">
               {LANGS.map((l) => {
                 const active = l === lang;
                 return (

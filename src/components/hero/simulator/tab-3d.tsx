@@ -5,12 +5,15 @@ import { FileText, PackageSearch, ScanLine, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
-import { PARTS, PRODUCT, type PartId } from "./data";
+import type { Locale } from "@/i18n/config";
+import { PARTS as ALL_PARTS, PRODUCT, SIM, type PartId } from "./data";
 import { MachineSvg } from "./machine-svg";
 
 const ORDER: PartId[] = ["sensor", "panel", "servo"];
 
-export function Tab3d() {
+export function Tab3d({ locale }: { locale: Locale }) {
+  const PARTS = ALL_PARTS[locale];
+  const t = SIM[locale];
   const [active, setActive] = useState<PartId | null>(null);
   const [arHint, setArHint] = useState(false);
   const part = active ? PARTS[active] : null;
@@ -20,11 +23,11 @@ export function Tab3d() {
       <div className="relative min-h-0 flex-1 overflow-hidden bg-ink">
         {/* başlık bloğu */}
         <div className="label-mono pointer-events-none absolute top-2.5 left-3 z-10 text-[9px] leading-relaxed text-white/55">
-          <p className="text-white/75">{PRODUCT.short} · İZOMETRİK</p>
-          <p>ÖLÇEK 1:20 · MM</p>
+          <p className="text-white/75">{PRODUCT.short} · {t.iso}</p>
+          <p>{t.scale}</p>
         </div>
         <p className="label-mono pointer-events-none absolute top-2.5 right-3 z-10 text-[9px] text-white/55">
-          {active ? "PARÇA SEÇİLDİ" : "PİNLERE DOKUNUN"}
+          {active ? t.selected : t.tapPins}
         </p>
 
         {/* çizim (pinler SVG içinde) */}
@@ -33,6 +36,7 @@ export function Tab3d() {
             active={active}
             onSelect={(id) => setActive((cur) => (cur === id ? null : id))}
             labels={PARTS}
+            title={t.drawing}
           />
         </div>
 
@@ -82,7 +86,7 @@ export function Tab3d() {
                 <button
                   type="button"
                   onClick={() => setActive(null)}
-                  aria-label="Parça kartını kapat"
+                  aria-label={t.closeCard}
                   className="-mt-2 -mr-2 grid size-10 place-items-center rounded-md text-white/60 hover:text-white"
                 >
                   <X className="size-4" strokeWidth={1.5} />
@@ -108,7 +112,7 @@ export function Tab3d() {
                 className="mt-3 flex h-9 w-full items-center justify-center gap-2 rounded-md border border-white/15 text-[11.5px] font-semibold transition-colors duration-200 hover:border-white/40"
               >
                 <PackageSearch className="size-3.5" strokeWidth={1.5} />
-                Yedek Parça Talebi
+                {t.spareRequest}
               </button>
             </motion.div>
           )}
@@ -131,7 +135,7 @@ export function Tab3d() {
             >
               <ScanLine className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
               <span className="text-[11px] leading-snug text-fg">
-                Gerçek cihazda kamera açılır, K-420 zemine 1:1 ölçekte yerleşir.
+                {t.arHint}
                 <span className="label-mono block text-[8.5px] text-fg-muted">
                   IOS QUICK LOOK · ANDROID SCENE VIEWER
                 </span>
@@ -149,7 +153,7 @@ export function Tab3d() {
               className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-fg text-[12.5px] font-semibold text-white transition-colors duration-200 hover:bg-fg/90"
             >
               <ScanLine className="size-4" strokeWidth={1.5} />
-              Mekânında Gör (1:1 AR)
+              {t.arCta}
             </motion.button>
           )}
         </AnimatePresence>

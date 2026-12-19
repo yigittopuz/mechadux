@@ -5,7 +5,8 @@ import { Check, FileText, RotateCcw, ShieldAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { DUR, EASE } from "@/lib/motion";
-import { AI_CHAT } from "./data";
+import type { Locale } from "@/i18n/config";
+import { AI_CHAT as CHATS, SIM } from "./data";
 
 /**
  * Aşamalar:
@@ -19,7 +20,9 @@ const item = {
   animate: { opacity: 1, y: 0, transition: { duration: DUR.base, ease: EASE } },
 };
 
-export function TabAi() {
+export function TabAi({ locale }: { locale: Locale }) {
+  const AI_CHAT = CHATS[locale];
+  const t = SIM[locale];
   const reduce = useReducedMotion();
   const [stage, setStage] = useState(0);
   const [run, setRun] = useState(0);
@@ -84,7 +87,7 @@ export function TabAi() {
                   />
                 ))}
               </span>
-              KILAVUZDA ARANIYOR · 68 SAYFA
+              {t.searching}
             </motion.div>
           )}
         </AnimatePresence>
@@ -92,7 +95,7 @@ export function TabAi() {
         {/* AI cevabı */}
         {stage >= 2 && (
           <motion.div {...item} className="rounded-md border border-line bg-canvas p-3">
-            <p className="label-mono text-[9.5px] text-fg-muted">MECHADUX AI · K-420 KILAVUZU</p>
+            <p className="label-mono text-[9.5px] text-fg-muted">{t.aiHead}</p>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-fg">{AI_CHAT.intro}</p>
 
             <ol className="mt-2 space-y-1.5">
@@ -126,7 +129,7 @@ export function TabAi() {
           >
             <ShieldAlert className="mt-0.5 size-4 shrink-0 text-danger" strokeWidth={1.5} />
             <div>
-              <p className="label-mono text-[9.5px] text-danger">GÜVENLİK KALKANI</p>
+              <p className="label-mono text-[9.5px] text-danger">{t.shield}</p>
               <p className="mt-1 text-[12px] font-medium leading-snug text-fg">{AI_CHAT.shield}</p>
             </div>
           </motion.div>
@@ -157,7 +160,7 @@ export function TabAi() {
         <button
           type="button"
           onClick={replay}
-          aria-label="Simülasyonu yeniden oynat"
+          aria-label={t.replay}
           className="grid size-11 shrink-0 place-items-center rounded-md border border-line text-fg-muted transition-colors duration-200 hover:text-fg"
         >
           <RotateCcw className="size-4" strokeWidth={1.5} />

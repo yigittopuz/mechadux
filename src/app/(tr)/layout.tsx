@@ -1,0 +1,11 @@
+import type { Metadata, Viewport } from "next";
+import { SiteShell } from "@/components/site/site-shell";
+import { rootMetadata } from "@/i18n/metadata";
+
+export const metadata: Metadata = rootMetadata("tr");
+
+export const viewport: Viewport = { themeColor: "#0C1A2E" };
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <SiteShell locale="tr">{children}</SiteShell>;
+}

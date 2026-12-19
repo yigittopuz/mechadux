@@ -5,7 +5,8 @@ import { BookOpen, Box, Lock, MessageSquareText, Signal, BatteryMedium } from "l
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
-import { PRODUCT } from "./data";
+import type { Locale } from "@/i18n/config";
+import { PRODUCT, SIM } from "./data";
 import { QrGlyph } from "./qr-glyph";
 import { TabGuide } from "./tab-guide";
 import { TabAi } from "./tab-ai";
@@ -13,14 +14,15 @@ import { Tab3d } from "./tab-3d";
 
 type TabId = "guide" | "ai" | "3d";
 
-const TABS: { id: TabId; label: string; Icon: typeof BookOpen }[] = [
-  { id: "guide", label: "Kılavuz", Icon: BookOpen },
-  { id: "ai", label: "AI Destek", Icon: MessageSquareText },
-  { id: "3d", label: "3D & AR", Icon: Box },
+const TABS: { id: TabId; Icon: typeof BookOpen }[] = [
+  { id: "guide", Icon: BookOpen },
+  { id: "ai", Icon: MessageSquareText },
+  { id: "3d", Icon: Box },
 ];
 
 /** Hero sağ kolonu: blueprint zemin + fiziksel QR etiketi + mobil ürün pasaportu. */
-export function Simulator() {
+export function Simulator({ locale }: { locale: Locale }) {
+  const t = SIM[locale];
   const [tab, setTab] = useState<TabId>("guide");
 
   return (
@@ -32,14 +34,14 @@ export function Simulator() {
         </div>
         <div className="min-w-0 flex-1">
           <p className="label-mono text-[10px] text-fg-muted">
-            MAKİNE ETİKETİ · {PRODUCT.serial} · CE
+            {t.label} · {PRODUCT.serial} · CE
           </p>
           <p className="label-mono mt-0.5 truncate text-[10.5px] normal-case tracking-[0.02em] text-fg">
             {PRODUCT.url}
           </p>
         </div>
         <span className="label-mono shrink-0 rounded-[4px] bg-fg px-1.5 py-1 text-[9.5px] text-white">
-          TARANDI
+          {t.scanned}
         </span>
       </div>
 
@@ -64,9 +66,9 @@ export function Simulator() {
           {/* ürün başlığı */}
           <div className="flex shrink-0 items-start justify-between gap-3 px-4 pt-3.5 pb-3">
             <div className="min-w-0">
-              <p className="label-mono text-[9.5px] text-fg-muted">DİJİTAL ÜRÜN PASAPORTU</p>
+              <p className="label-mono text-[9.5px] text-fg-muted">{t.passport}</p>
               <p className="mt-1 font-display text-[16px] font-semibold leading-tight tracking-[-0.02em] text-fg">
-                {PRODUCT.name}
+                {PRODUCT.name[locale]}
               </p>
             </div>
             <span className="label-mono mt-0.5 shrink-0 rounded-[4px] border border-accent/40 px-1.5 py-0.5 text-[9.5px] text-accent">
@@ -76,8 +78,8 @@ export function Simulator() {
 
           {/* sekmeler */}
           <LayoutGroup id="sim-tabs">
-            <div role="tablist" aria-label="Ürün merkezi" className="flex shrink-0 border-y border-line">
-              {TABS.map(({ id, label, Icon }) => {
+            <div role="tablist" aria-label={t.tablist} className="flex shrink-0 border-y border-line">
+              {TABS.map(({ id, Icon }) => {
                 const active = tab === id;
                 return (
                   <button
@@ -94,7 +96,7 @@ export function Simulator() {
                     )}
                   >
                     <Icon className="size-3.5" strokeWidth={1.5} />
-                    {label}
+                    {t.tabs[id]}
                     {active && (
                       <motion.span
                         layoutId="sim-tab-bar"
@@ -122,9 +124,9 @@ export function Simulator() {
                 transition={{ duration: DUR.fast, ease: EASE }}
                 className="absolute inset-0"
               >
-                {tab === "guide" && <TabGuide />}
-                {tab === "ai" && <TabAi />}
-                {tab === "3d" && <Tab3d />}
+                {tab === "guide" && <TabGuide locale={locale} />}
+                {tab === "ai" && <TabAi locale={locale} />}
+                {tab === "3d" && <Tab3d locale={locale} />}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -132,7 +134,7 @@ export function Simulator() {
       </div>
 
       <p className="relative text-center text-[13px] text-fg-muted">
-        Örnek ürün sayfası — sekmelere dokunarak inceleyin
+        {t.caption}
       </p>
     </div>
   );

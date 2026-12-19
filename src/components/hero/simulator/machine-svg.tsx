@@ -107,10 +107,12 @@ export function MachineSvg({
   active,
   onSelect,
   labels,
+  title,
 }: {
   active: PartId | null;
   onSelect: (id: PartId) => void;
   labels: Record<PartId, { no: string; name: string }>;
+  title: string;
 }) {
   const st = (id: PartId) => (active === id ? ACCENT_LINE : STROKE);
 
@@ -134,7 +136,7 @@ export function MachineSvg({
       className="size-full"
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label="K-420 Otomatik Paketleme Makinesi izometrik teknik çizimi"
+      aria-label={title}
       fill="none"
     >
       {/* zemin */}

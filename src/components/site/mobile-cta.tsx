@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { DUR, EASE } from "@/lib/motion";
+import { path, type Locale } from "@/i18n/config";
+import { UI } from "@/i18n/ui";
 import { DEMO_MESSAGE, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
@@ -12,7 +14,9 @@ import { WhatsAppIcon } from "./whatsapp-icon";
  * Mobil (< lg) alt iletişim çubuğu: ilk ekran geçilince görünür, footer'a yaklaşınca gizlenir.
  * İletişim sayfasında gösterilmez.
  */
-export function MobileCta() {
+export function MobileCta({ locale }: { locale: Locale }) {
+  const t = UI[locale];
+  const contactHref = path("contact", locale);
   const pathname = usePathname();
   const [show, setShow] = useState(false);
 
@@ -38,7 +42,7 @@ export function MobileCta() {
     };
   }, []);
 
-  if (pathname === "/iletisim") return null;
+  if (pathname === contactHref) return null;
 
   return (
     <AnimatePresence>
@@ -52,15 +56,15 @@ export function MobileCta() {
           className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden"
         >
           <div className="mx-auto flex max-w-[560px] gap-2">
-            <ButtonLink href="/iletisim" className="flex-1">
-              Demo Talep Edin
+            <ButtonLink href={contactHref} className="flex-1">
+              {t.demo}
             </ButtonLink>
             <ButtonLink
-              href={whatsappLink(DEMO_MESSAGE)}
+              href={whatsappLink(DEMO_MESSAGE[locale])}
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"
-              aria-label="WhatsApp ile yazın"
+              aria-label={t.whatsappWrite}
               className="w-12 px-0"
             >
               <WhatsAppIcon />

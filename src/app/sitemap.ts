@@ -1,21 +1,38 @@
 import type { MetadataRoute } from "next";
-import { LEGAL_DOCS, LEGAL_DRAFT } from "@/content/legal";
-import { SECTORS } from "@/content/sectors";
+import { LEGAL_DOCS, LEGAL_DRAFT, translateLegalSlug } from "@/content/legal";
+import { getSectors, translateSectorSlug } from "@/content/sectors";
+import { LOCALES, path, type Locale, type RouteKey } from "@/i18n/config";
 import { SITE_URL } from "@/lib/site";
 
+type Entry = { key: RouteKey; sub?: Record<Locale, string | undefined> };
+
+/** Her sayfa iki dildeki karşılığıyla (hreflang) birlikte listelenir. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    "",
-    "/cozumler",
-    "/sektorler",
-    ...SECTORS.map((s) => `/sektorler/${s.slug}`),
-    "/mevzuat-2027",
-    "/paketler",
-    "/kurumsal",
-    "/cozum-ortakligi",
-    "/iletisim",
+  const entries: Entry[] = [
+    { key: "home" },
+    { key: "solutions" },
+    { key: "industries" },
+    ...getSectors("tr").map((s) => ({
+      key: "industries" as const,
+      sub: { tr: s.slug, en: translateSectorSlug(s.slug, "tr", "en") },
+    })),
+    { key: "regulation" },
+    { key: "packages" },
+    { key: "company" },
+    { key: "partners" },
+    { key: "contact" },
     // Yasal metinler taslak olduğu sürece dizine eklenmez
-    ...(LEGAL_DRAFT ? [] : Object.keys(LEGAL_DOCS).map((k) => `/yasal/${k}`)),
+    ...(LEGAL_DRAFT
+      ? []
+      : LEGAL_DOCS.tr.map((d) => ({
+          key: "legal" as const,
+          sub: { tr: d.slug, en: translateLegalSlug(d.slug, "tr", "en") },
+        }))),
   ];
-  return paths.map((p) => ({ url: `${SITE_URL}${p}` }));
+
+  const url = (e: Entry, l: Locale) => `${SITE_URL}${path(e.key, l, e.sub?.[l])}`.replace(/\/$/, "");
+  return entries.flatMap((e) => {
+    const languages = Object.fromEntries(LOCALES.map((l) => [l, url(e, l)]));
+    return LOCALES.map((l) => ({ url: url(e, l), alternates: { languages } }));
+  });
 }

@@ -1,14 +1,16 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { path, type Locale } from "@/i18n/config";
+import { UI } from "@/i18n/ui";
 import { Container } from "./container";
 
 export type Crumb = { label: string; href?: string };
 
-export function Breadcrumb({ items }: { items: Crumb[] }) {
-  const all: Crumb[] = [{ label: "Ana Sayfa", href: "/" }, ...items];
+export function Breadcrumb({ items, locale }: { items: Crumb[]; locale: Locale }) {
+  const all: Crumb[] = [{ label: UI[locale].home, href: path("home", locale) }, ...items];
   return (
-    <nav aria-label="Konum">
+    <nav aria-label={UI[locale].breadcrumb}>
       <ol className="flex flex-wrap items-center gap-1.5 text-[13.5px] text-fg-muted">
         {all.map((c, i) => (
           <li key={c.label} className="flex items-center gap-1.5">
@@ -30,6 +32,7 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
 }
 
 export function PageHeader({
+  locale,
   crumbs,
   eyebrow,
   title,
@@ -37,6 +40,7 @@ export function PageHeader({
   actions,
   aside,
 }: {
+  locale: Locale;
   crumbs: Crumb[];
   eyebrow?: string;
   title: ReactNode;
@@ -47,7 +51,7 @@ export function PageHeader({
   return (
     <header className="border-b border-line bg-canvas">
       <Container className="py-10 md:py-16">
-        <Breadcrumb items={crumbs} />
+        <Breadcrumb items={crumbs} locale={locale} />
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className={aside ? "lg:col-span-7" : "lg:col-span-9"}>
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}

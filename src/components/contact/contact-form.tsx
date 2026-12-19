@@ -4,11 +4,62 @@ import { CircleAlert, CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
-import { submitContact, type ContactField, type ContactState } from "@/app/iletisim/actions";
 import { Button } from "@/components/ui/button";
-import { PACKAGES, getPackage } from "@/content/packages";
-import { SECTORS } from "@/content/sectors";
+import { legalHref } from "@/content/legal";
+import { getPackage, getPackages } from "@/content/packages";
+import { getSectors } from "@/content/sectors";
+import { PACKAGE_PARAM, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
+import { submitContact, type ContactField, type ContactState } from "@/lib/contact-action";
+
+const T = {
+  tr: {
+    optional: "(isteğe bağlı)",
+    successTitle: "Talebiniz alındı",
+    successText:
+      "Ekibimiz bir iş günü içinde sizinle iletişime geçecek. Kılavuz PDF'inizi veya ürün fotoğraflarınızı bu arada WhatsApp üzerinden de iletebilirsiniz.",
+    name: "Ad soyad",
+    company: "Firma",
+    email: "Kurumsal e-posta",
+    phone: "Telefon",
+    sector: "Sektör",
+    choose: "Seçin",
+    other: "Diğer",
+    package: "İlgilendiğiniz paket",
+    undecided: "Henüz karar vermedim",
+    message: "Mesajınız",
+    placeholder: "Ürün sayısı, hedef pazarlar, mevcut kılavuz formatı gibi bilgiler süreci hızlandırır.",
+    website: "Web sitesi",
+    consentBefore: "Kişisel verilerimin talebimin yanıtlanması amacıyla işlenmesine ilişkin ",
+    consentLink: "KVKK Aydınlatma Metni",
+    consentAfter: "'ni okudum.",
+    sending: "Gönderiliyor…",
+    submit: "Talebi gönderin",
+  },
+  en: {
+    optional: "(optional)",
+    successTitle: "Your request has been received",
+    successText:
+      "Our team will contact you within one business day. In the meantime, you can also send your manual PDF or product photos via WhatsApp.",
+    name: "Full name",
+    company: "Company",
+    email: "Business email",
+    phone: "Phone",
+    sector: "Industry",
+    choose: "Select",
+    other: "Other",
+    package: "Package of interest",
+    undecided: "Not decided yet",
+    message: "Your message",
+    placeholder: "Details such as number of products, target markets and current manual format help speed things up.",
+    website: "Website",
+    consentBefore: "I have read the ",
+    consentLink: "Personal Data Protection Notice",
+    consentAfter: " on the processing of my personal data to respond to my request.",
+    sending: "Sending…",
+    submit: "Send request",
+  },
+};
 
 const input =
   "mt-1.5 block w-full rounded-[5px] border border-line bg-surface px-3.5 py-2.5 text-[15.5px] text-fg outline-none transition-colors duration-200 placeholder:text-fg-muted/60 focus:border-accent focus-visible:outline-none aria-[invalid=true]:border-danger";
@@ -23,7 +74,7 @@ function Field({
 }: {
   id: ContactField;
   label: string;
-  optional?: boolean;
+  optional?: string;
   error?: string;
   children: React.ReactNode;
   className?: string;
@@ -32,7 +83,7 @@ function Field({
     <div className={className}>
       <label htmlFor={id} className="text-[14.5px] font-medium text-fg">
         {label}
-        {optional && <span className="font-normal text-fg-muted"> (isteğe bağlı)</span>}
+        {optional && <span className="font-normal text-fg-muted"> {optional}</span>}
       </label>
       {children}
       {error && (
@@ -44,7 +95,8 @@ function Field({
   );
 }
 
-export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
+export function ContactForm({ locale: l, defaultPackage }: { locale: Locale; defaultPackage?: string }) {
+  const t = T[l];
   const [state, action, pending] = useActionState<ContactState, FormData>(submitContact, { status: "idle" });
   const e = state.errors ?? {};
   const v = state.values ?? {};
@@ -55,10 +107,9 @@ export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
     return (
       <div role="status" className="rounded-lg border border-line bg-surface p-8">
         <CircleCheck className="size-7 text-ok" strokeWidth={1.5} />
-        <h2 className="mt-5 text-[24px]">Talebiniz alındı</h2>
+        <h2 className="mt-5 text-[24px]">{t.successTitle}</h2>
         <p className="mt-3 text-[16px] leading-relaxed text-fg-muted">
-          Ekibimiz bir iş günü içinde sizinle iletişime geçecek. Kılavuz PDF&apos;inizi veya ürün fotoğraflarınızı bu arada
-          WhatsApp üzerinden de iletebilirsiniz.
+          {t.successText}
         </p>
       </div>
     );
@@ -66,6 +117,7 @@ export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
 
   return (
     <form action={action} noValidate className="rounded-lg border border-line bg-surface p-6 md:p-8">
+      <input type="hidden" name="locale" value={l} />
       {state.status === "error" && state.message && (
         <p role="alert" className="mb-6 flex gap-3 rounded-md border border-danger/25 bg-danger/[0.05] p-4 text-[14.5px] text-[#b91c1c]">
           <CircleAlert className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} />
@@ -74,46 +126,46 @@ export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
       )}
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="name" label="Ad soyad" error={e.name}>
+        <Field id="name" label={t.name} error={e.name}>
           <input id="name" name="name" autoComplete="name" defaultValue={v.name} className={input} {...aria("name")} />
         </Field>
-        <Field id="company" label="Firma" error={e.company}>
+        <Field id="company" label={t.company} error={e.company}>
           <input id="company" name="company" autoComplete="organization" defaultValue={v.company} className={input} {...aria("company")} />
         </Field>
-        <Field id="email" label="Kurumsal e-posta" error={e.email}>
+        <Field id="email" label={t.email} error={e.email}>
           <input id="email" name="email" type="email" autoComplete="email" defaultValue={v.email} className={input} {...aria("email")} />
         </Field>
-        <Field id="phone" label="Telefon" optional>
+        <Field id="phone" label={t.phone} optional={t.optional}>
           <input id="phone" name="phone" type="tel" autoComplete="tel" defaultValue={v.phone} className={input} />
         </Field>
-        <Field id="sector" label="Sektör" optional>
+        <Field id="sector" label={t.sector} optional={t.optional}>
           <select id="sector" name="sector" defaultValue={v.sector ?? ""} className={input}>
-            <option value="">Seçin</option>
-            {SECTORS.map((s) => (
-              <option key={s.slug} value={s.name}>
+            <option value="">{t.choose}</option>
+            {getSectors(l).map((s) => (
+              <option key={s.key} value={s.name}>
                 {s.name}
               </option>
             ))}
-            <option value="Diğer">Diğer</option>
+            <option value={t.other}>{t.other}</option>
           </select>
         </Field>
-        <Field id="package" label="İlgilendiğiniz paket" optional>
+        <Field id="package" label={t.package} optional={t.optional}>
           <select id="package" name="package" defaultValue={v.package ?? defaultPackage ?? ""} className={input}>
-            <option value="">Henüz karar vermedim</option>
-            {PACKAGES.map((p) => (
+            <option value="">{t.undecided}</option>
+            {getPackages(l).map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
               </option>
             ))}
           </select>
         </Field>
-        <Field id="message" label="Mesajınız" optional className="sm:col-span-2">
+        <Field id="message" label={t.message} optional={t.optional} className="sm:col-span-2">
           <textarea
             id="message"
             name="message"
             rows={5}
             defaultValue={v.message}
-            placeholder="Ürün sayısı, hedef pazarlar, mevcut kılavuz formatı gibi bilgiler süreci hızlandırır."
+            placeholder={t.placeholder}
             className={cn(input, "resize-y")}
           />
         </Field>
@@ -121,7 +173,7 @@ export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
 
       {/* Bot tuzağı */}
       <div aria-hidden className="absolute -left-[9999px]">
-        <label htmlFor="website">Web sitesi</label>
+        <label htmlFor="website">{t.website}</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
@@ -134,11 +186,11 @@ export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
             {...(e.consent ? { "aria-invalid": true, "aria-describedby": "consent-error" } : {})}
           />
           <span>
-            Kişisel verilerimin talebimin yanıtlanması amacıyla işlenmesine ilişkin{" "}
-            <Link href="/yasal/kvkk" className="text-accent underline underline-offset-2">
-              KVKK Aydınlatma Metni
+            {t.consentBefore}
+            <Link href={legalHref(l, l === "en" ? "data-protection" : "kvkk")} className="text-accent underline underline-offset-2">
+              {t.consentLink}
             </Link>
-            &apos;ni okudum.
+            {t.consentAfter}
           </span>
         </label>
         {e.consent && (
@@ -149,14 +201,14 @@ export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
       </div>
 
       <Button type="submit" size="lg" disabled={pending} className="mt-7 w-full sm:w-auto">
-        {pending ? "Gönderiliyor…" : "Talebi gönderin"}
+        {pending ? t.sending : t.submit}
       </Button>
     </form>
   );
 }
 
-/** ?paket=... sorgu parametresiyle paket ön seçimi (Suspense içinde kullanılır). */
-export function ContactFormWithParams() {
-  const paket = useSearchParams().get("paket");
-  return <ContactForm defaultPackage={paket && getPackage(paket) ? paket : undefined} />;
+/** ?paket=... (EN: ?package=...) sorgu parametresiyle paket ön seçimi (Suspense içinde kullanılır). */
+export function ContactFormWithParams({ locale }: { locale: Locale }) {
+  const id = useSearchParams().get(PACKAGE_PARAM[locale]);
+  return <ContactForm locale={locale} defaultPackage={id && getPackage(locale, id) ? id : undefined} />;
 }

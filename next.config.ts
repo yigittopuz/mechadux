@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
     ];
   },
   cacheComponents: true,
+  // Her dilin kendi kök düzeni var; eşleşmeyen adresler için app/global-not-found.tsx
+  experimental: { globalNotFound: true },
   partialPrefetching: true,
   turbopack: {
     rules: {

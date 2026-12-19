@@ -1,32 +1,70 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/layout/container";
 import { ButtonLink } from "@/components/ui/button";
-import { NAV, type NavGroup } from "@/content/nav";
+import { getNav, type NavGroup } from "@/content/nav";
+import { path, type Locale } from "@/i18n/config";
+import { switchLocalePath } from "@/i18n/switch";
+import { UI } from "@/i18n/ui";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
 import { COMPANY, REGULATION, isPlaceholder } from "@/lib/site";
 import { Logo } from "./logo";
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function UtilityBar() {
+/** Diğer dile geçiş: aynı sayfanın karşılığına tam sayfa yüklemesiyle gider (her dilin kendi kök düzeni var). */
+function LangSwitch({
+  locale,
+  className,
+  onClick,
+  long,
+}: {
+  locale: Locale;
+  className?: string;
+  onClick?: () => void;
+  long?: boolean;
+}) {
+  const pathname = usePathname();
+  const to: Locale = locale === "tr" ? "en" : "tr";
+  const t = UI[locale];
+  return (
+    <a
+      href={switchLocalePath(pathname, locale, to)}
+      hrefLang={to}
+      lang={to}
+      onClick={onClick}
+      aria-label={`${t.languageLabel}: ${t.otherLanguage}`}
+      className={className}
+    >
+      <Globe className="size-3.5" strokeWidth={1.5} aria-hidden />
+      {long ? t.otherLanguage : t.otherLanguageShort}
+    </a>
+  );
+}
+
+function UtilityBar({ locale }: { locale: Locale }) {
+  const t = UI[locale];
   return (
     <div className="bg-ink text-[13px] text-white/75">
       <Container className="flex h-9 items-center justify-between gap-4">
         <p className="truncate">
-          <span className="text-white">{REGULATION.code}</span>
-          <span className="hidden sm:inline"> Makine Yönetmeliği {REGULATION.effectiveLabel}&apos;de uygulanmaya başlıyor.</span>
-          <span className="sm:hidden"> · {REGULATION.effectiveLabel}</span>{" "}
-          <Link href="/mevzuat-2027" className="text-white underline decoration-white/30 underline-offset-[3px] hover:decoration-white">
-            Mevzuat rehberi
+          <span className="hidden sm:inline">{t.regulationBar(REGULATION.code[locale], REGULATION.effectiveLabel[locale])}</span>
+          <span className="sm:hidden">
+            <span className="text-white">{REGULATION.code[locale]}</span> · {REGULATION.effectiveLabel[locale]}
+          </span>{" "}
+          <Link
+            href={path("regulation", locale)}
+            className="text-white underline decoration-white/30 underline-offset-[3px] hover:decoration-white"
+          >
+            {t.regulationGuide}
           </Link>
         </p>
         <div className="hidden shrink-0 items-center gap-5 md:flex">
@@ -37,15 +75,18 @@ function UtilityBar() {
               {COMPANY.phone}
             </a>
           )}
+          <span className="hidden h-3.5 w-px bg-white/20 xl:block" aria-hidden />
+          <span className="hidden xl:inline">{COMPANY.hours[locale]}</span>
           <span className="h-3.5 w-px bg-white/20" aria-hidden />
-          <span>{COMPANY.hours}</span>
+          <LangSwitch locale={locale} className="inline-flex items-center gap-1.5 text-white hover:text-white/80" />
         </div>
+        <LangSwitch locale={locale} className="inline-flex shrink-0 items-center gap-1.5 text-white md:hidden" />
       </Container>
     </div>
   );
 }
 
-function MegaPanel({ group, onNavigate }: { group: NavGroup; onNavigate: () => void }) {
+function MegaPanel({ group, onNavigate, locale }: { group: NavGroup; onNavigate: () => void; locale: Locale }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: -4 }}
@@ -78,7 +119,7 @@ function MegaPanel({ group, onNavigate }: { group: NavGroup; onNavigate: () => v
         </ul>
         {group.all && (
           <div className="border-line p-3 lg:border-l lg:pl-8">
-            <p className="text-[14px] text-fg-muted">Tüm başlıkları tek sayfada inceleyin.</p>
+            <p className="text-[14px] text-fg-muted">{UI[locale].allTopics}</p>
             <Link
               href={group.href}
               onClick={onNavigate}
@@ -94,8 +135,11 @@ function MegaPanel({ group, onNavigate }: { group: NavGroup; onNavigate: () => v
   );
 }
 
-export function Header() {
+export function Header({ locale }: { locale: Locale }) {
   const pathname = usePathname();
+  const t = UI[locale];
+  const NAV = getNav(locale);
+  const contactHref = path("contact", locale);
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const closeTimer = useRef<number | null>(null);
@@ -140,14 +184,14 @@ export function Header() {
 
   return (
     <>
-      <UtilityBar />
+      <UtilityBar locale={locale} />
       <header ref={navRef} className="sticky top-0 z-50 border-b border-line bg-surface" onPointerLeave={() => hoverOpen(null)}>
         <Container className="flex h-[68px] items-center justify-between gap-6">
-          <Link href="/" aria-label="Mechadux ana sayfa" onClick={close} className="shrink-0">
+          <Link href={path("home", locale)} aria-label={t.homeAria} onClick={close} className="shrink-0">
             <Logo className="h-[22px] md:h-6" />
           </Link>
 
-          <nav aria-label="Ana menü" className="hidden h-full lg:block">
+          <nav aria-label={t.mainNav} className="hidden h-full lg:block">
             <ul className="flex h-full items-center gap-1">
               {NAV.map((g) => {
                 const active = isActive(pathname, g.href);
@@ -186,18 +230,18 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/iletisim"
+              href={contactHref}
               className="hidden px-3 text-[15px] font-medium text-fg-muted transition-colors duration-200 hover:text-fg xl:block"
             >
-              İletişim
+              {t.contact}
             </Link>
-            <ButtonLink href="/iletisim" size="sm" className="hidden sm:inline-flex" onClick={close}>
-              Demo Talep Edin
+            <ButtonLink href={contactHref} size="sm" className="hidden sm:inline-flex" onClick={close}>
+              {t.demo}
             </ButtonLink>
             <button
               type="button"
               className="grid size-10 place-items-center rounded-md text-fg lg:hidden"
-              aria-label={mobile ? "Menüyü kapat" : "Menüyü aç"}
+              aria-label={mobile ? t.menuClose : t.menuOpen}
               aria-expanded={mobile}
               aria-controls="mobile-menu"
               onClick={() => setMobile((v) => !v)}
@@ -210,7 +254,7 @@ export function Header() {
         <AnimatePresence>
           {activeGroup && (
             <div id={`mega-${activeGroup.id}`} className="hidden lg:block">
-              <MegaPanel key={activeGroup.id} group={activeGroup} onNavigate={close} />
+              <MegaPanel key={activeGroup.id} group={activeGroup} onNavigate={close} locale={locale} />
             </div>
           )}
         </AnimatePresence>
@@ -246,9 +290,15 @@ export function Header() {
                     </li>
                   ))}
                 </ul>
-                <ButtonLink href="/iletisim" size="lg" className="mt-4 w-full" onClick={close}>
-                  Demo Talep Edin
+                <ButtonLink href={contactHref} size="lg" className="mt-4 w-full" onClick={close}>
+                  {t.demo}
                 </ButtonLink>
+                <LangSwitch
+                  locale={locale}
+                  long
+                  onClick={close}
+                  className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-[5px] border border-line text-[15px] font-medium text-fg"
+                />
               </Container>
             </motion.div>
           )}

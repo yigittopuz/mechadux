@@ -1,7 +1,8 @@
 /** Hero simülatörü demo verisi — K-420 Otomatik Paketleme Makinesi. */
+import type { Locale } from "@/i18n/config";
 
 export const PRODUCT = {
-  name: "K-420 Otomatik Paketleme Makinesi",
+  name: { tr: "K-420 Otomatik Paketleme Makinesi", en: "K-420 Automatic Packaging Machine" },
   short: "K-420",
   rev: "REV 2.4",
   url: "qr.mechadux.com/p/k-420-paketleme",
@@ -93,7 +94,7 @@ export const GUIDE: Record<
   },
 };
 
-export const AI_CHAT = {
+const AI_CHAT_TR = {
   question: "E-14 pnömatik basınç sensörü hatası alıyorum",
   intro: "E-14, PS-01 basınç sensöründen 4,5 bar altı sinyal geldiğini gösterir. Sırasıyla:",
   steps: [
@@ -107,25 +108,42 @@ export const AI_CHAT = {
   handoff: "Türkçe Özetle Servise Aktar",
   handoffChannel: "WhatsApp",
   handoffDone: "Servise iletildi · Talep #SR-2417 · Türkçe özet + Sayfa 14 kaynağı eklendi",
-} as const;
+};
+
+const AI_CHAT_EN: typeof AI_CHAT_TR = {
+  question: "I'm getting an E-14 pneumatic pressure sensor fault",
+  intro: "E-14 means pressure sensor PS-01 is reporting a signal below 4.5 bar. In order:",
+  steps: [
+    "Set the main switch to 0 and close the air supply with valve V-1.",
+    "Confirm on the gauge that line pressure is 0 bar (drain: V-3).",
+    "Check the PS-01 connector; reseat it if loose.",
+    "Open the air and set pressure to 6.0 ± 0.5 bar. If the fault persists, replace the sensor (P/N 420-PS-01).",
+  ],
+  source: "Page 14 — Section 4.2",
+  shield: "Do not work on the sensor before releasing air line pressure.",
+  handoff: "Forward to Service with Summary",
+  handoffChannel: "WhatsApp",
+  handoffDone: "Sent to service · Ticket #SR-2417 · Summary + Page 14 source attached",
+};
+
+export const AI_CHAT: Record<Locale, typeof AI_CHAT_TR> = { tr: AI_CHAT_TR, en: AI_CHAT_EN };
 
 export type PartId = "sensor" | "panel" | "servo";
 
-export const PARTS: Record<
-  PartId,
-  {
-    no: string;
-    name: string;
-    chip: string;
-    pn: string;
-    spec: string;
-    fault: string;
-    faultText: string;
-    ref: string;
-    stock: string;
-    stockOk: boolean;
-  }
-> = {
+type Part = {
+  no: string;
+  name: string;
+  chip: string;
+  pn: string;
+  spec: string;
+  fault: string;
+  faultText: string;
+  ref: string;
+  stock: string;
+  stockOk: boolean;
+};
+
+const PARTS_TR: Record<PartId, Part> = {
   sensor: {
     no: "01",
     name: "Basınç Sensörü",
@@ -163,3 +181,83 @@ export const PARTS: Record<
     stockOk: false,
   },
 };
+
+const PARTS_EN: Record<PartId, Part> = {
+  sensor: {
+    ...PARTS_TR.sensor,
+    name: "Pressure Sensor",
+    chip: "Sensor",
+    spec: "0–10 bar · nominal 6.0 bar · M12",
+    faultText: "Pressure signal low / missing",
+    ref: "Page 14 · §4.2",
+    stock: "In stock · 2 business days",
+  },
+  panel: {
+    ...PARTS_TR.panel,
+    name: "Control Panel",
+    chip: "Panel",
+    spec: '7" touch HMI · PROFINET',
+    faultText: "PLC communication timeout",
+    ref: "Page 9 · §3.1",
+    stock: "In stock · 3 business days",
+  },
+  servo: {
+    ...PARTS_TR.servo,
+    name: "Main Servo Motor",
+    chip: "Servo",
+    spec: "750 W · 3000 rpm · 2.39 Nm",
+    faultText: "Overcurrent / drive alarm",
+    ref: "Page 22 · §5.4",
+    stock: "Supplier · 5 business days",
+  },
+};
+
+export const PARTS: Record<Locale, Record<PartId, Part>> = { tr: PARTS_TR, en: PARTS_EN };
+
+/** Simülatör arayüz metinleri. */
+export const SIM = {
+  tr: {
+    tabs: { guide: "Kılavuz", ai: "AI Destek", "3d": "3D & AR" },
+    tablist: "Ürün merkezi",
+    label: "MAKİNE ETİKETİ",
+    scanned: "TARANDI",
+    passport: "DİJİTAL ÜRÜN PASAPORTU",
+    caption: "Örnek ürün sayfası — sekmelere dokunarak inceleyin",
+    guideLang: "Kılavuz dili",
+    searching: "KILAVUZDA ARANIYOR · 68 SAYFA",
+    aiHead: "MECHADUX AI · K-420 KILAVUZU",
+    shield: "GÜVENLİK KALKANI",
+    replay: "Simülasyonu yeniden oynat",
+    iso: "İZOMETRİK",
+    scale: "ÖLÇEK 1:20 · MM",
+    selected: "PARÇA SEÇİLDİ",
+    tapPins: "PİNLERE DOKUNUN",
+    closeCard: "Parça kartını kapat",
+    spareRequest: "Yedek Parça Talebi",
+    arHint: "Gerçek cihazda kamera açılır, K-420 zemine 1:1 ölçekte yerleşir.",
+    arCta: "Mekânında Gör (1:1 AR)",
+    drawing: "K-420 Otomatik Paketleme Makinesi izometrik teknik çizimi",
+  },
+  en: {
+    tabs: { guide: "Manual", ai: "AI Support", "3d": "3D & AR" },
+    tablist: "Product hub",
+    label: "MACHINE LABEL",
+    scanned: "SCANNED",
+    passport: "DIGITAL PRODUCT PASSPORT",
+    caption: "Sample product page — tap the tabs to explore",
+    guideLang: "Manual language",
+    searching: "SEARCHING THE MANUAL · 68 PAGES",
+    aiHead: "MECHADUX AI · K-420 MANUAL",
+    shield: "SAFETY SHIELD",
+    replay: "Replay simulation",
+    iso: "ISOMETRIC",
+    scale: "SCALE 1:20 · MM",
+    selected: "PART SELECTED",
+    tapPins: "TAP THE PINS",
+    closeCard: "Close part card",
+    spareRequest: "Request Spare Part",
+    arHint: "On a real device the camera opens and the K-420 is placed on the floor at 1:1 scale.",
+    arCta: "View in Your Space (1:1 AR)",
+    drawing: "Isometric technical drawing of the K-420 Automatic Packaging Machine",
+  },
+} as const satisfies Record<Locale, unknown>;

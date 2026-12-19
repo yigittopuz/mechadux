@@ -4,6 +4,8 @@ Makine ve ekipman üreticileri için 2023/1230/AB uyumlu dijital kullanım kıla
 
 **Teknoloji:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4, Framer Motion, lucide-react.
 
+**Diller:** Türkçe (varsayılan, öneksiz) ve İngilizce (`/en`). Her sayfa diğer dildeki karşılığına bağlanır; hreflang ve site haritası buna göre üretilir.
+
 ## Başlarken
 
 Gereksinim: Node.js 20.9 veya üzeri.
@@ -23,20 +25,20 @@ npm run dev                  # http://localhost:3000
 
 ## Sayfalar
 
-| Yol | İçerik |
-| --- | --- |
-| `/` | Ana sayfa: giriş, ürün simülatörü, mevzuat özeti, çözümler, sektörler, süreç |
-| `/cozumler` | Dört modül: dijital kılavuz, servis asistanı, 3D parça seçici ve WebAR, saha analitiği |
-| `/sektorler`, `/sektorler/[slug]` | Sektör dizini ve 4 sektör sayfası |
-| `/mevzuat-2027` | 2023/1230/AB rehberi, karşılaştırma tablosu, SSS |
-| `/paketler` | Paketler, kapsam karşılaştırması, fiyatlandırma SSS |
-| `/kurumsal`, `/cozum-ortakligi` | Hakkımızda, veri güvenliği, şirket bilgileri; ortaklık programı |
-| `/iletisim` | Demo/teklif formu (`?paket=<id>` ile paket ön seçimi) |
-| `/yasal/kvkk`, `/yasal/gizlilik`, `/yasal/cerez` | Yasal metinler |
+| Türkçe | İngilizce | İçerik |
+| --- | --- | --- |
+| `/` | `/en` | Ana sayfa: giriş, ürün simülatörü, mevzuat özeti, çözümler, sektörler, süreç |
+| `/cozumler` | `/en/solutions` | Dört modül: dijital kılavuz, servis asistanı, 3D parça seçici ve WebAR, saha analitiği |
+| `/sektorler/[slug]` | `/en/industries/[slug]` | Sektör dizini ve 4 sektör sayfası |
+| `/mevzuat-2027` | `/en/regulation-2027` | 2023/1230/AB rehberi, karşılaştırma tablosu, SSS |
+| `/paketler` | `/en/packages` | Paketler, kapsam karşılaştırması, fiyatlandırma SSS |
+| `/kurumsal`, `/cozum-ortakligi` | `/en/company`, `/en/partner-program` | Hakkımızda, veri güvenliği, şirket bilgileri; ortaklık programı |
+| `/iletisim?paket=<id>` | `/en/contact?package=<id>` | Demo/teklif formu, paket ön seçimi |
+| `/yasal/kvkk`, `/gizlilik`, `/cerez` | `/en/legal/data-protection`, `/privacy`, `/cookies` | Yasal metinler |
 
 ## İçerik nerede düzenlenir
 
-Metinlerin çoğu bileşenlerden ayrı, veri dosyalarında tutulur:
+Metinlerin çoğu bileşenlerden ayrı, veri dosyalarında tutulur. Her kayıt Türkçe (`tr`) ve İngilizce (`en`) sürümüyle birlikte yazılır:
 
 | Dosya | İçerik |
 | --- | --- |
@@ -47,6 +49,8 @@ Metinlerin çoğu bileşenlerden ayrı, veri dosyalarında tutulur:
 | `src/content/regulation.ts` | Mevzuat özeti, karşılaştırma, SSS |
 | `src/content/legal.ts` | KVKK, gizlilik ve çerez metinleri |
 | `src/content/nav.ts` | Menü ve footer bağlantıları |
+| `src/i18n/ui.ts` | Ortak arayüz metinleri (menü, butonlar, 404) |
+| `src/views/*.tsx` | Sayfa görünümleri; sayfaya özel metinler dosyanın başındaki `T` sözlüğünde |
 
 Tasarım kuralları ve kod haritası: [`CLAUDE.md`](CLAUDE.md).
 
@@ -61,6 +65,8 @@ Tasarım kuralları ve kod haritası: [`CLAUDE.md`](CLAUDE.md).
 - [ ] Sektör senaryoları, paket özellikleri, Çözüm Ortaklığı koşulları ve kurucu pilot programı metinlerini gerçek tekliflerinizle karşılaştırın.
 - [ ] Gizlilik politikasındaki platform ifadelerini (anonim istatistik, AB barındırma, servis asistanı verisi) gerçek altyapıyla doğrulayın.
 - [ ] Paket fiyatları netleşince `src/content/packages.ts`'e ekleyin.
+- [ ] İngilizce metinleri ana dili İngilizce olan biri veya hedef pazardaki bir iş ortağı gözden geçirsin; özellikle mevzuat ve yasal sayfalar.
+- [ ] İngilizce yasal metinler Türk hukukuna (KVKK) göre yazılmış taslakların çevirisidir. AB'deki ziyaretçiler için GDPR kapsamında ek bilgi gerekip gerekmediğini hukuk danışmanına sorun.
 
 ## Yayınlama
 

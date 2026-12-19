@@ -1,6 +1,87 @@
 import { CircleAlert, FileText, Send } from "lucide-react";
 import { AI_CHAT, PARTS } from "@/components/hero/simulator/data";
+import type { SolutionKey } from "@/content/solutions";
+import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
+
+const T = {
+  tr: {
+    sample: "Örnek veri",
+    guideTitle: "K-420 Kullanım Kılavuzu — revizyonlar",
+    version: "Sürüm",
+    change: "Değişiklik",
+    approvedBy: "Onaylayan",
+    inForce: "Yürürlükte",
+    pdfNote: "Çevrimdışı PDF ve güvenlik föyü her revizyonda yeniden oluşturulur.",
+    assistantTitle: "Servis asistanı — örnek yanıt",
+    source: "Kaynak",
+    manual: "K-420 Kılavuzu",
+    handoff: "Sorun sürerse talep, Türkçe özetle servis ekibinize iletilir.",
+    partsTitle: "K-420 — parça seçici",
+    part: "Parça",
+    partNo: "Parça no",
+    stock: "Stok",
+    partsNote: "Teknisyen 3D modelde parçaya dokunduğunda bu bilgilerle talep oluşturulur.",
+    analyticsTitle: "Aylık rapor — soru dağılımı",
+    analyticsNote: "Örnek rapor · Kasım 2026",
+    pct: (v: number) => `%${v}`,
+    kpis: [
+      ["1.284", "Görüntülenme"],
+      ["11", "Ülke"],
+      ["72", "Sahada çözülen soru"],
+    ],
+    revisions: [
+      { rev: "2.4", date: "12.11.2026", note: "E-14 tahliye adımı eklendi", by: "Teknik Müdür", current: true },
+      { rev: "2.3", date: "03.06.2026", note: "Almanca ve Fransızca çeviri onayı", by: "Teknik Müdür", current: false },
+      { rev: "2.2", date: "18.01.2026", note: "Servo bakım periyodu güncellendi", by: "Kalite Sorumlusu", current: false },
+    ],
+    distribution: [
+      { label: "4.2 Pnömatik sistem (E-14)", value: 34 },
+      { label: "3.1 Kontrol paneli", value: 22 },
+      { label: "5.4 Servo ayarı", value: 18 },
+      { label: "2.3 Kurulum", value: 14 },
+      { label: "Diğer", value: 12 },
+    ],
+  },
+  en: {
+    sample: "Sample data",
+    guideTitle: "K-420 Operating Manual — revisions",
+    version: "Version",
+    change: "Change",
+    approvedBy: "Approved by",
+    inForce: "In force",
+    pdfNote: "The offline PDF and safety sheet are regenerated with every revision.",
+    assistantTitle: "Service assistant — sample answer",
+    source: "Source",
+    manual: "K-420 Manual",
+    handoff: "If the problem persists, the request is forwarded to your service team with a summary.",
+    partsTitle: "K-420 — part selector",
+    part: "Part",
+    partNo: "Part no.",
+    stock: "Stock",
+    partsNote: "When a technician taps a part on the 3D model, a request is created with this information.",
+    analyticsTitle: "Monthly report — question distribution",
+    analyticsNote: "Sample report · November 2026",
+    pct: (v: number) => `${v}%`,
+    kpis: [
+      ["1,284", "Views"],
+      ["11", "Countries"],
+      ["72", "Questions resolved on site"],
+    ],
+    revisions: [
+      { rev: "2.4", date: "12.11.2026", note: "E-14 pressure release step added", by: "Technical Manager", current: true },
+      { rev: "2.3", date: "03.06.2026", note: "German and French translations approved", by: "Technical Manager", current: false },
+      { rev: "2.2", date: "18.01.2026", note: "Servo maintenance interval updated", by: "Quality Officer", current: false },
+    ],
+    distribution: [
+      { label: "4.2 Pneumatic system (E-14)", value: 34 },
+      { label: "3.1 Control panel", value: 22 },
+      { label: "5.4 Servo adjustment", value: 18 },
+      { label: "2.3 Installation", value: 14 },
+      { label: "Other", value: 12 },
+    ],
+  },
+};
 
 /* Çözüm sayfası görselleri: statik, örnek veriyle; yalnızca HTML/CSS. */
 
@@ -16,22 +97,18 @@ function Frame({ title, note, children }: { title: string; note?: string; childr
   );
 }
 
-const REVISIONS = [
-  { rev: "2.4", date: "12.11.2026", note: "E-14 tahliye adımı eklendi", by: "Teknik Müdür", current: true },
-  { rev: "2.3", date: "03.06.2026", note: "Almanca ve Fransızca çeviri onayı", by: "Teknik Müdür", current: false },
-  { rev: "2.2", date: "18.01.2026", note: "Servo bakım periyodu güncellendi", by: "Kalite Sorumlusu", current: false },
-];
 
-export function GuideVisual() {
+export function GuideVisual({ locale }: { locale: Locale }) {
+  const t = T[locale];
   return (
-    <Frame title="K-420 Kullanım Kılavuzu — revizyonlar" note="Örnek veri">
+    <Frame title={t.guideTitle} note={t.sample}>
       <div className="flex flex-wrap gap-2 border-b border-line px-5 py-4">
         {["Türkçe", "Deutsch", "English", "Français"].map((l, i) => (
           <span
             key={l}
             className={cn(
               "rounded-[4px] border px-2.5 py-1 text-[13px]",
-              i === 0 ? "border-fg bg-fg text-white" : "border-line text-fg-muted",
+              i === (locale === "en" ? 2 : 0) ? "border-fg bg-fg text-white" : "border-line text-fg-muted",
             )}
           >
             {l}
@@ -41,13 +118,13 @@ export function GuideVisual() {
       <table className="w-full text-left text-[14px]">
         <thead className="text-[12.5px] text-fg-muted">
           <tr className="border-b border-line">
-            <th className="px-5 py-2.5 font-medium">Sürüm</th>
-            <th className="px-2 py-2.5 font-medium">Değişiklik</th>
-            <th className="hidden px-5 py-2.5 font-medium sm:table-cell">Onaylayan</th>
+            <th className="px-5 py-2.5 font-medium">{t.version}</th>
+            <th className="px-2 py-2.5 font-medium">{t.change}</th>
+            <th className="hidden px-5 py-2.5 font-medium sm:table-cell">{t.approvedBy}</th>
           </tr>
         </thead>
         <tbody>
-          {REVISIONS.map((r) => (
+          {t.revisions.map((r) => (
             <tr key={r.rev} className="border-b border-line last:border-b-0">
               <td className="px-5 py-3 align-top">
                 <span className="font-semibold text-fg">Rev. {r.rev}</span>
@@ -57,7 +134,7 @@ export function GuideVisual() {
                 {r.note}
                 {r.current && (
                   <span className="mt-1 block w-fit rounded-[4px] bg-ok/10 px-1.5 py-0.5 text-[12px] font-medium text-[#047857]">
-                    Yürürlükte
+                    {t.inForce}
                   </span>
                 )}
               </td>
@@ -68,54 +145,57 @@ export function GuideVisual() {
       </table>
       <div className="flex items-center gap-2 border-t border-line px-5 py-3 text-[13px] text-fg-muted">
         <FileText className="size-4" strokeWidth={1.5} />
-        Çevrimdışı PDF ve güvenlik föyü her revizyonda yeniden oluşturulur.
+        {t.pdfNote}
       </div>
     </Frame>
   );
 }
 
-export function AssistantVisual() {
+export function AssistantVisual({ locale }: { locale: Locale }) {
+  const t = T[locale];
+  const chat = AI_CHAT[locale];
   return (
-    <Frame title="Servis asistanı — örnek yanıt" note="Örnek veri">
+    <Frame title={t.assistantTitle} note={t.sample}>
       <div className="space-y-4 p-5">
-        <p className="ml-auto w-fit max-w-[85%] rounded-md bg-canvas px-3.5 py-2.5 text-[14.5px] text-fg">{AI_CHAT.question}</p>
+        <p className="ml-auto w-fit max-w-[85%] rounded-md bg-canvas px-3.5 py-2.5 text-[14.5px] text-fg">{chat.question}</p>
         <div className="max-w-[92%] rounded-md border border-line px-4 py-3.5">
-          <p className="text-[14.5px] text-fg">{AI_CHAT.intro}</p>
+          <p className="text-[14.5px] text-fg">{chat.intro}</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-[14px] leading-relaxed text-fg-muted">
-            {AI_CHAT.steps.map((s) => (
+            {chat.steps.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ol>
           <p className="mt-3 flex items-start gap-2 rounded-[4px] bg-danger/[0.06] px-3 py-2 text-[13.5px] text-[#b91c1c]">
             <CircleAlert className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} />
-            {AI_CHAT.shield}
+            {chat.shield}
           </p>
           <p className="mt-3 text-[13px] text-fg-muted">
-            Kaynak: <span className="font-medium text-fg">K-420 Kılavuzu, {AI_CHAT.source}</span>
+            {t.source}: <span className="font-medium text-fg">{t.manual}, {chat.source}</span>
           </p>
         </div>
         <p className="flex items-center gap-2 text-[13.5px] text-fg-muted">
           <Send className="size-4" strokeWidth={1.5} />
-          Sorun sürerse talep, Türkçe özetle servis ekibinize iletilir.
+          {t.handoff}
         </p>
       </div>
     </Frame>
   );
 }
 
-export function PartsVisual() {
+export function PartsVisual({ locale }: { locale: Locale }) {
+  const t = T[locale];
   return (
-    <Frame title="K-420 — parça seçici" note="Örnek veri">
+    <Frame title={t.partsTitle} note={t.sample}>
       <table className="w-full text-left text-[14px]">
         <thead className="text-[12.5px] text-fg-muted">
           <tr className="border-b border-line">
-            <th className="px-5 py-2.5 font-medium">Parça</th>
-            <th className="px-2 py-2.5 font-medium">Parça no</th>
-            <th className="px-5 py-2.5 font-medium">Stok</th>
+            <th className="px-5 py-2.5 font-medium">{t.part}</th>
+            <th className="px-2 py-2.5 font-medium">{t.partNo}</th>
+            <th className="px-5 py-2.5 font-medium">{t.stock}</th>
           </tr>
         </thead>
         <tbody>
-          {Object.values(PARTS).map((p) => (
+          {Object.values(PARTS[locale]).map((p) => (
             <tr key={p.pn} className="border-b border-line last:border-b-0">
               <td className="px-5 py-3 align-top">
                 <span className="font-medium text-fg">{p.name}</span>
@@ -130,29 +210,23 @@ export function PartsVisual() {
         </tbody>
       </table>
       <p className="border-t border-line px-5 py-3 text-[13px] text-fg-muted">
-        Teknisyen 3D modelde parçaya dokunduğunda bu bilgilerle talep oluşturulur.
+        {t.partsNote}
       </p>
     </Frame>
   );
 }
 
-const DISTRIBUTION = [
-  { label: "4.2 Pnömatik sistem (E-14)", value: 34 },
-  { label: "3.1 Kontrol paneli", value: 22 },
-  { label: "5.4 Servo ayarı", value: 18 },
-  { label: "2.3 Kurulum", value: 14 },
-  { label: "Diğer", value: 12 },
-];
 
-export function AnalyticsVisual() {
+export function AnalyticsVisual({ locale }: { locale: Locale }) {
+  const t = T[locale];
   return (
-    <Frame title="Aylık rapor — soru dağılımı" note="Örnek rapor · Kasım 2026">
+    <Frame title={t.analyticsTitle} note={t.analyticsNote}>
       <ul className="space-y-4 p-5">
-        {DISTRIBUTION.map((d) => (
+        {t.distribution.map((d) => (
           <li key={d.label}>
             <div className="flex justify-between text-[14px]">
               <span className="text-fg">{d.label}</span>
-              <span className="font-medium text-fg">%{d.value}</span>
+              <span className="font-medium text-fg">{t.pct(d.value)}</span>
             </div>
             <div className="mt-1.5 h-2 rounded-full bg-canvas">
               <div className="h-full rounded-full bg-accent" style={{ width: `${d.value}%` }} />
@@ -161,11 +235,7 @@ export function AnalyticsVisual() {
         ))}
       </ul>
       <dl className="grid grid-cols-3 border-t border-line text-center">
-        {[
-          ["1.284", "Görüntülenme"],
-          ["11", "Ülke"],
-          ["72", "Sahada çözülen soru"],
-        ].map(([v, k]) => (
+        {t.kpis.map(([v, k]) => (
           <div key={k} className="border-r border-line px-2 py-4 last:border-r-0">
             <dt className="text-[12.5px] text-fg-muted">{k}</dt>
             <dd className="mt-1 text-[18px] font-semibold text-fg">{v}</dd>
@@ -176,9 +246,9 @@ export function AnalyticsVisual() {
   );
 }
 
-export const SOLUTION_VISUALS: Record<string, () => React.ReactNode> = {
-  "dijital-kilavuz": GuideVisual,
-  "servis-asistani": AssistantVisual,
-  "3d-webar": PartsVisual,
-  "saha-analitigi": AnalyticsVisual,
+export const SOLUTION_VISUALS: Record<SolutionKey, (p: { locale: Locale }) => React.ReactNode> = {
+  guide: GuideVisual,
+  assistant: AssistantVisual,
+  "3d": PartsVisual,
+  analytics: AnalyticsVisual,
 };
