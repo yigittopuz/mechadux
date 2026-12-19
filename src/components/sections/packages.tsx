@@ -86,7 +86,7 @@ function LayerPills({ layers, featured }: { layers: readonly boolean[]; featured
               ? featured
                 ? "border-accent bg-accent text-white"
                 : "border-fg bg-fg text-white"
-              : "border-line text-fg-muted/60",
+              : "border-line text-fg-muted/70",
           )}
           title={`${String(i + 1).padStart(2, "0")} ${LAYER_NAMES[i]}`}
         >

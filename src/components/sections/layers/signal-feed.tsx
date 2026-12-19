@@ -60,8 +60,8 @@ export function SignalFeed() {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="label-mono truncate text-[9.5px] text-white/45">{s.tag}</p>
-                  <p className="label-mono shrink-0 text-[9.5px] text-white/40">{s.time}</p>
+                  <p className="label-mono truncate text-[9.5px] text-white/55">{s.tag}</p>
+                  <p className="label-mono shrink-0 text-[9.5px] text-white/50">{s.time}</p>
                 </div>
                 <p className="mt-1 text-[13.5px] leading-snug text-white">
                   <span className="font-semibold">{s.title}</span>

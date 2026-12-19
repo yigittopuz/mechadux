@@ -6,6 +6,7 @@ import { Packages } from "@/components/sections/packages";
 import { Sectors } from "@/components/sections/sectors";
 import { Trust } from "@/components/sections/trust";
 import { Footer } from "@/components/site/footer";
+import { MobileCta } from "@/components/site/mobile-cta";
 import { Navbar } from "@/components/site/navbar";
 import { UrgencyBar } from "@/components/site/urgency-bar";
 
@@ -24,6 +25,7 @@ export default function Page() {
         <Closing />
       </main>
       <Footer />
+      <MobileCta />
     </>
   );
 }

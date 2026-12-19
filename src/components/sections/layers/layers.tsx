@@ -93,7 +93,7 @@ export function Layers() {
       </div>
 
       {/* bento */}
-      <div className="grid gap-3 border-t border-ink-line p-3 md:p-4 lg:grid-cols-12">
+      <div className="grid gap-3 border-t border-ink-line p-3 pb-16 md:p-4 md:pb-24 lg:grid-cols-12">
         {/* 01 */}
         <BentoCard
           no="01"
@@ -114,7 +114,7 @@ export function Layers() {
                   <span
                     className={cn(
                       "label-mono w-[58px] shrink-0 text-[10px]",
-                      r.current ? "text-accent-bright" : "text-white/45",
+                      r.current ? "text-accent-bright" : "text-white/55",
                     )}
                   >
                     {r.rev}
@@ -122,7 +122,7 @@ export function Layers() {
                   <span className={cn("min-w-0 flex-1 truncate text-[12.5px]", r.current ? "text-white" : "text-white/55")}>
                     {r.note}
                   </span>
-                  <span className="label-mono shrink-0 text-[9.5px] text-white/40">{r.date}</span>
+                  <span className="label-mono shrink-0 text-[9.5px] text-white/50">{r.date}</span>
                 </li>
               ))}
             </ol>
@@ -155,7 +155,7 @@ export function Layers() {
                 )}
                 <div className="rounded-md border border-ink-line bg-ink p-3">
                   <span className="text-white/60">{s.icon}</span>
-                  <p className="label-mono mt-2 text-[9.5px] text-white/45">{s.k}</p>
+                  <p className="label-mono mt-2 text-[9.5px] text-white/55">{s.k}</p>
                   <p className="mt-1 text-[13px] text-white">{s.v}</p>
                 </div>
               </div>
@@ -163,18 +163,18 @@ export function Layers() {
           </div>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             <div className="flex items-start gap-2.5 rounded-md border border-ink-line bg-ink p-3">
-              <CornerDownRight className="mt-0.5 size-4 shrink-0 text-white/40" strokeWidth={1.5} />
+              <CornerDownRight className="mt-0.5 size-4 shrink-0 text-white/50" strokeWidth={1.5} />
               <div>
-                <p className="label-mono text-[9.5px] text-white/45">KILAVUZDA YOK</p>
+                <p className="label-mono text-[9.5px] text-white/55">KILAVUZDA YOK</p>
                 <p className="mt-1 flex items-center gap-1.5 text-[13px] text-white">
                   <WhatsAppIcon className="size-3.5 text-ok" /> Türkçe özetle servise eskalasyon
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-2.5 rounded-md border border-ink-line bg-ink p-3">
-              <Camera className="mt-0.5 size-4 shrink-0 text-white/40" strokeWidth={1.5} />
+              <Camera className="mt-0.5 size-4 shrink-0 text-white/50" strokeWidth={1.5} />
               <div>
-                <p className="label-mono text-[9.5px] text-white/45">GÖRSEL ARIZA TANIMA</p>
+                <p className="label-mono text-[9.5px] text-white/55">GÖRSEL ARIZA TANIMA</p>
                 <p className="mt-1 text-[13px] text-white">Fotoğraf → parça + ilgili sayfa</p>
               </div>
             </div>

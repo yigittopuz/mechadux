@@ -18,12 +18,12 @@ export function Footer() {
             2023/1230/AB uyumlu dijital ürün pasaportu: kalıcı QR, çok dilli kılavuz, kaynaklı AI
             teknik servis ve 1:1 WebAR.
           </p>
-          <p className="label-mono mt-5 text-[10px] text-white/40">QR.MECHADUX.COM · AB SUNUCU · KVKK · GDPR</p>
+          <p className="label-mono mt-5 text-[10px] text-white/50">QR.MECHADUX.COM · AB SUNUCU · KVKK · GDPR</p>
         </div>
 
         <nav aria-label="Alt menü" className="grid grid-cols-2 gap-8 md:col-span-7 md:grid-cols-3">
           <div>
-            <p className="label-mono text-[10px] text-white/40">PLATFORM</p>
+            <p className="label-mono text-[10px] text-white/50">PLATFORM</p>
             <ul className="mt-4 space-y-2.5">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
@@ -35,7 +35,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="label-mono text-[10px] text-white/40">İLETİŞİM</p>
+            <p className="label-mono text-[10px] text-white/50">İLETİŞİM</p>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <a href="#demo" className="text-[14px] text-white/70 transition-colors duration-200 hover:text-white">
@@ -50,7 +50,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="label-mono text-[10px] text-white/40">YASAL</p>
+            <p className="label-mono text-[10px] text-white/50">YASAL</p>
             <ul className="mt-4 space-y-2.5">
               {LEGAL.map((l) => (
                 <li key={l.label}>
@@ -64,7 +64,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="border-t border-ink-line">
-        <div className="label-mono mx-auto flex max-w-[1240px] flex-col gap-2 border-x border-ink-line px-5 py-5 text-[10px] text-white/40 sm:flex-row sm:justify-between md:px-8">
+        <div className="label-mono mx-auto flex max-w-[1240px] flex-col gap-2 border-x border-ink-line px-5 py-5 text-[10px] text-white/50 sm:flex-row sm:justify-between md:px-8">
           <span>© 2026 MECHADUX · TÜM HAKLARI SAKLIDIR</span>
           <span>MECHADUX.COM</span>
         </div>

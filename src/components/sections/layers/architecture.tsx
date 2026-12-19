@@ -28,7 +28,7 @@ export function Architecture() {
     <div className="mx-auto w-full max-w-[880px]">
       {/* merkez düğüm */}
       <div className="flex flex-col items-center">
-        <p className="label-mono mb-3 flex items-center gap-2 text-[10px] text-white/45">
+        <p className="label-mono mb-3 flex items-center gap-2 text-[10px] text-white/55">
           <Lock className="size-3" strokeWidth={1.5} />
           FİZİKSEL ETİKET · DEĞİŞMEZ
         </p>
@@ -38,7 +38,7 @@ export function Architecture() {
           </span>
           <div>
             <p className="font-mono text-[13px] text-white md:text-[14px]">qr.mechadux.com/p/model-x</p>
-            <p className="label-mono mt-0.5 text-[9.5px] text-white/45">
+            <p className="label-mono mt-0.5 text-[9.5px] text-white/55">
               AKTİF KATMAN <span className="text-accent-bright tabular-nums">{count}/4</span> · QR AYNI
             </p>
           </div>
@@ -73,13 +73,13 @@ export function Architecture() {
                   )}
                 >
                   <span className="flex items-center justify-between">
-                    <span className={cn("label-mono text-[10px]", active ? "text-accent-bright" : "text-white/40")}>
+                    <span className={cn("label-mono text-[10px]", active ? "text-accent-bright" : "text-white/50")}>
                       {l.no}
                     </span>
                     <span
                       className={cn(
                         "label-mono text-[9px]",
-                        active ? "text-ok" : "text-white/40",
+                        active ? "text-ok" : "text-white/50",
                       )}
                     >
                       {i === 0 ? "TEMEL" : active ? "AÇIK" : "TEK TIKLA AÇ"}

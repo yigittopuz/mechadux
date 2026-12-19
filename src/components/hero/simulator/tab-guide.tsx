@@ -45,7 +45,7 @@ export function TabGuide() {
                       setPdf("idle");
                     }}
                     className={cn(
-                      "label-mono relative h-8 w-10 rounded-[4px] text-[10.5px] transition-colors duration-200",
+                      "label-mono relative h-9 w-11 rounded-[4px] text-[10.5px] transition-colors duration-200",
                       active ? "text-white" : "text-fg-muted hover:text-fg",
                     )}
                   >

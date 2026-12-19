@@ -19,11 +19,11 @@ export function Tab3d() {
     <div className="flex h-full flex-col">
       <div className="relative min-h-0 flex-1 overflow-hidden bg-ink">
         {/* başlık bloğu */}
-        <div className="label-mono pointer-events-none absolute top-2.5 left-3 z-10 text-[9px] leading-relaxed text-white/45">
+        <div className="label-mono pointer-events-none absolute top-2.5 left-3 z-10 text-[9px] leading-relaxed text-white/55">
           <p className="text-white/75">{PRODUCT.short} · İZOMETRİK</p>
           <p>ÖLÇEK 1:20 · MM</p>
         </div>
-        <p className="label-mono pointer-events-none absolute top-2.5 right-3 z-10 text-[9px] text-white/45">
+        <p className="label-mono pointer-events-none absolute top-2.5 right-3 z-10 text-[9px] text-white/55">
           {active ? "PARÇA SEÇİLDİ" : "PİNLERE DOKUNUN"}
         </p>
 
@@ -48,7 +48,7 @@ export function Tab3d() {
                 onClick={() => setActive(isActive ? null : id)}
                 aria-label={`${p.no} ${p.name}`}
                 className={cn(
-                  "label-mono h-8 truncate rounded-[4px] border px-1.5 text-[9px] transition-colors duration-200",
+                  "label-mono h-9 truncate rounded-[4px] border px-1.5 text-[9px] transition-colors duration-200",
                   isActive
                     ? "border-accent-bright bg-accent/25 text-white"
                     : "border-white/15 text-white/65 hover:border-white/35",
@@ -83,7 +83,7 @@ export function Tab3d() {
                   type="button"
                   onClick={() => setActive(null)}
                   aria-label="Parça kartını kapat"
-                  className="-mt-1 -mr-1 grid size-8 place-items-center rounded-md text-white/60 hover:text-white"
+                  className="-mt-2 -mr-2 grid size-10 place-items-center rounded-md text-white/60 hover:text-white"
                 >
                   <X className="size-4" strokeWidth={1.5} />
                 </button>

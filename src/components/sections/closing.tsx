@@ -65,10 +65,10 @@ export function Closing() {
             {/* sağ: teslim edilen test linki */}
             <div className="flex min-w-0 items-center justify-center border-t border-ink-line bg-ink-card/60 px-5 py-10 md:px-10 lg:col-span-5 lg:border-t-0 lg:border-l">
               <div className="w-full max-w-[348px] space-y-2.5">
-                <p className="label-mono text-center text-[9.5px] text-white/40">MESAJ · BUGÜN</p>
+                <p className="label-mono text-center text-[9.5px] text-white/50">MESAJ · BUGÜN</p>
                 <div className="ml-auto w-[82%] rounded-md rounded-br-[2px] bg-white/10 px-3 py-2 text-[13px] leading-snug">
                   K-420 kılavuzumuz ekte. Logo da ekte.
-                  <span className="label-mono mt-1 block text-right text-[9px] text-white/40">FİRMANIZ</span>
+                  <span className="label-mono mt-1 block text-right text-[9px] text-white/50">FİRMANIZ</span>
                 </div>
                 <div className="w-[90%] rounded-md rounded-bl-[2px] border border-ink-line bg-ink px-3 py-3">
                   <p className="text-[13px] leading-snug text-white/85">Demonuz hazır. QR&apos;ı telefonla okutun:</p>
@@ -80,12 +80,12 @@ export function Closing() {
                       <span className="block truncate font-mono text-[11.5px] text-accent-bright">
                         qr.mechadux.com/demo/firmaniz
                       </span>
-                      <span className="label-mono mt-0.5 block text-[9px] text-white/40">
+                      <span className="label-mono mt-0.5 block text-[9px] text-white/50">
                         KILAVUZ · AI · 3D/AR
                       </span>
                     </span>
                   </div>
-                  <span className="label-mono mt-2 flex items-center justify-end gap-1 text-[9px] text-white/40">
+                  <span className="label-mono mt-2 flex items-center justify-end gap-1 text-[9px] text-white/50">
                     MECHADUX <CheckCheck className="size-3 text-accent-bright" strokeWidth={1.5} />
                   </span>
                 </div>
