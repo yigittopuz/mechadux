@@ -58,6 +58,10 @@ export type PhoneText = {
   selected: string;
   tapPins: string;
   closeCard: string;
+  /** 3D çizimi döndürme: kısa ipucu, ekran okuyucu etiketi, sıfırlama düğmesi */
+  rotateHint: string;
+  rotateLabel: string;
+  resetView: string;
   spareRequest: string;
   spareDone: string;
   arHint: string;
@@ -78,6 +82,9 @@ export const PHONE: Record<GuideLang, PhoneText> = {
     selected: "PARÇA SEÇİLDİ",
     tapPins: "PİNLERE DOKUNUN",
     closeCard: "Parça kartını kapat",
+    rotateHint: "SÜRÜKLEYİN VEYA ← → ↑ ↓",
+    rotateLabel: "Çizimi döndür. Ok tuşlarıyla çevirin, Home ile sıfırlayın.",
+    resetView: "Görünümü sıfırla",
     spareRequest: "Yedek Parça Talebi",
     spareDone: "Talep oluşturuldu · #SP-0931",
     arHint: "Gerçek cihazda kamera açılır, K-420 zemine 1:1 ölçekte yerleşir.",
@@ -95,6 +102,9 @@ export const PHONE: Record<GuideLang, PhoneText> = {
     selected: "TEIL AUSGEWÄHLT",
     tapPins: "PINS ANTIPPEN",
     closeCard: "Teilekarte schließen",
+    rotateHint: "ZIEHEN ODER ← → ↑ ↓",
+    rotateLabel: "Zeichnung drehen. Mit den Pfeiltasten drehen, mit Pos1 zurücksetzen.",
+    resetView: "Ansicht zurücksetzen",
     spareRequest: "Ersatzteil anfragen",
     spareDone: "Anfrage erstellt · #SP-0931",
     arHint: "Auf einem echten Gerät öffnet sich die Kamera und die K-420 steht im Maßstab 1:1 auf dem Boden.",
@@ -112,6 +122,9 @@ export const PHONE: Record<GuideLang, PhoneText> = {
     selected: "PART SELECTED",
     tapPins: "TAP THE PINS",
     closeCard: "Close part card",
+    rotateHint: "DRAG OR ← → ↑ ↓",
+    rotateLabel: "Rotate drawing. Use the arrow keys to turn it, Home to reset.",
+    resetView: "Reset view",
     spareRequest: "Request Spare Part",
     spareDone: "Request created · #SP-0931",
     arHint: "On a real device the camera opens and the K-420 is placed on the floor at 1:1 scale.",
@@ -129,6 +142,9 @@ export const PHONE: Record<GuideLang, PhoneText> = {
     selected: "PIÈCE SÉLECTIONNÉE",
     tapPins: "TOUCHEZ LES REPÈRES",
     closeCard: "Fermer la fiche pièce",
+    rotateHint: "FAITES GLISSER OU ← → ↑ ↓",
+    rotateLabel: "Faire pivoter le dessin. Flèches pour tourner, Début pour réinitialiser.",
+    resetView: "Réinitialiser la vue",
     spareRequest: "Demander une pièce",
     spareDone: "Demande créée · #SP-0931",
     arHint: "Sur un appareil réel, la caméra s’ouvre et la K-420 est posée au sol à l’échelle 1:1.",
@@ -146,6 +162,9 @@ export const PHONE: Record<GuideLang, PhoneText> = {
     selected: "COMPONENTE SELEZIONATO",
     tapPins: "TOCCA I PUNTI",
     closeCard: "Chiudi scheda componente",
+    rotateHint: "TRASCINA O ← → ↑ ↓",
+    rotateLabel: "Ruota il disegno. Usa le frecce per girarlo, Home per ripristinare.",
+    resetView: "Ripristina vista",
     spareRequest: "Richiedi ricambio",
     spareDone: "Richiesta creata · #SP-0931",
     arHint: "Su un dispositivo reale si apre la fotocamera e la K-420 viene posizionata sul pavimento in scala 1:1.",
@@ -163,6 +182,9 @@ export const PHONE: Record<GuideLang, PhoneText> = {
     selected: "PIEZA SELECCIONADA",
     tapPins: "TOQUE LOS PUNTOS",
     closeCard: "Cerrar ficha de pieza",
+    rotateHint: "ARRASTRE O ← → ↑ ↓",
+    rotateLabel: "Girar el dibujo. Use las flechas para rotarlo e Inicio para restablecer.",
+    resetView: "Restablecer vista",
     spareRequest: "Solicitar repuesto",
     spareDone: "Solicitud creada · #SP-0931",
     arHint: "En un dispositivo real se abre la cámara y la K-420 se coloca en el suelo a escala 1:1.",
@@ -180,6 +202,9 @@ export const PHONE: Record<GuideLang, PhoneText> = {
     selected: "تم اختيار القطعة",
     tapPins: "المس النقاط",
     closeCard: "إغلاق بطاقة القطعة",
+    rotateHint: "اسحب أو ← → ↑ ↓",
+    rotateLabel: "تدوير الرسم. استخدم مفاتيح الأسهم للتدوير وHome لإعادة الضبط.",
+    resetView: "إعادة ضبط العرض",
     spareRequest: "طلب قطعة غيار",
     spareDone: "تم إنشاء الطلب SP-0931",
     arHint: "على جهاز حقيقي تُفتح الكاميرا وتُوضع K-420 على الأرض بمقياس 1:1.",

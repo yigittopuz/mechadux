@@ -1,5 +1,6 @@
 /**
- * K-420 izometrik CAD/blueprint çizimi — saf SVG, harici .glb yok.
+ * K-420 CAD/blueprint çizimi — saf SVG, harici .glb yok. Bakış açısı (yaw/pitch)
+ * dışarıdan verilir; ziyaretçi sürükleyerek veya ok tuşlarıyla döndürür.
  * Gerçek 3D model hazır olduğunda bu bileşen @google/model-viewer ile değiştirilecek;
  * PIN_ANCHORS (birim koordinat) model-viewer hotspot'larına taşınabilir.
  *
@@ -12,24 +13,49 @@ import type { PartId } from "./data";
 export const VB_W = 340;
 export const VB_H = 310;
 
-const S = 28; // px / birim
-const OX = 104;
-const OY = 120;
-const C = 0.8660254;
-
 type V3 = [number, number, number];
+type Seg = { x1: number; y1: number; x2: number; y2: number };
 
-function P([x, y, z]: V3): [number, number] {
-  return [OX + (x - y) * C * S, OY + (x + y) * 0.5 * S - z * S];
+/** Varsayılan bakış (izometriğe yakın) ve döndürme sınırları, derece. */
+export const VIEW_DEFAULT = { yaw: 45, pitch: 35 } as const;
+export const VIEW_LIMITS = { yaw: [12, 78], pitch: [18, 52] } as const;
+
+const K = 30; // px / birim: sınırlar içindeki her açıda makine çerçeveye sığar
+const CENTER: V3 = [4.75, 2, 2]; // dönme merkezi: makinenin ortası
+const AX = 170;
+const AY = 158;
+const rad = (d: number) => (d * Math.PI) / 180;
+const f = (n: number) => Math.round(n * 10) / 10;
+
+/**
+ * Ortografik izdüşüm: düşey eksen etrafında `yaw`, ufka göre `pitch` derece.
+ * Sınırlar içinde üst, x+ ve y+ yüzleri her zaman görünür kalır; böylece
+ * çizim sırası (ressam algoritması) değişmeden doğru kalır.
+ */
+function geometry(yaw: number, pitch: number) {
+  const cy = Math.cos(rad(yaw));
+  const sy = Math.sin(rad(yaw));
+  const sp = Math.sin(rad(pitch));
+  const cp = Math.cos(rad(pitch));
+  const P = ([x, y, z]: V3): [number, number] => {
+    const dx = x - CENTER[0];
+    const dy = y - CENTER[1];
+    const u = dx * cy - dy * sy;
+    const w = dx * sy + dy * cy;
+    return [AX + u * K, AY + (w * sp - (z - CENTER[2]) * cp) * K];
+  };
+  const pts = (vs: V3[]) => vs.map((v) => P(v).map(f).join(",")).join(" ");
+  const line = (a: V3, b: V3): Seg => {
+    const [x1, y1] = P(a);
+    const [x2, y2] = P(b);
+    return { x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2) };
+  };
+  /** Düşey silindirin ekrandaki silüet yönü (xy düzleminde, bakışa dik). */
+  const side: [number, number] = [cy, -sy];
+  return { P, pts, line, side };
 }
 
-const f = (n: number) => Math.round(n * 10) / 10;
-const pts = (vs: V3[]) => vs.map((v) => P(v).map(f).join(",")).join(" ");
-const line = (a: V3, b: V3) => {
-  const [x1, y1] = P(a);
-  const [x2, y2] = P(b);
-  return { x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2) };
-};
+type Geo = ReturnType<typeof geometry>;
 
 /** Çember noktaları: düzlem eksenine göre. */
 function circle(center: V3, r: number, plane: "xy" | "yz" | "xz", n = 28): V3[] {
@@ -50,14 +76,17 @@ const FAINT = "rgba(255,255,255,0.28)";
 const ACCENT_LINE = "#6B95E0"; // koyu zeminde çizgi/vurgu
 
 function Box({
+  g,
   a,
   b,
   stroke = STROKE,
 }: {
+  g: Geo;
   a: V3;
   b: V3;
   stroke?: string;
 }) {
+  const { pts } = g;
   const [x0, y0, z0] = a;
   const [x1, y1, z1] = b;
   return (
@@ -69,12 +98,26 @@ function Box({
   );
 }
 
-function VCylinder({ c, r, z0, z1, stroke = STROKE }: { c: [number, number]; r: number; z0: number; z1: number; stroke?: string }) {
+function VCylinder({
+  g,
+  c,
+  r,
+  z0,
+  z1,
+  stroke = STROKE,
+}: {
+  g: Geo;
+  c: [number, number];
+  r: number;
+  z0: number;
+  z1: number;
+  stroke?: string;
+}) {
+  const { pts, line } = g;
   const [cx, cy] = c;
-  // Ekran x'i (x - y) ile orantılı → silüet t = -π/4 ve 3π/4
-  const k = r * Math.SQRT1_2;
-  const right: [number, number] = [cx + k, cy - k];
-  const left: [number, number] = [cx - k, cy + k];
+  // Silüet: merkezden bakış yönüne dik iki nokta
+  const right: [number, number] = [cx + r * g.side[0], cy + r * g.side[1]];
+  const left: [number, number] = [cx - r * g.side[0], cy - r * g.side[1]];
   return (
     <g stroke={stroke} strokeWidth={0.8}>
       <polygon fill={FILL.right} points={pts(circle([cx, cy, z0], r, "xy"))} />
@@ -108,16 +151,22 @@ export function MachineSvg({
   onSelect,
   labels,
   title,
+  yaw = VIEW_DEFAULT.yaw,
+  pitch = VIEW_DEFAULT.pitch,
 }: {
+  yaw?: number;
+  pitch?: number;
   active: PartId | null;
   onSelect: (id: PartId) => void;
   labels: Record<PartId, { no: string; name: string }>;
   title: string;
 }) {
+  const g = geometry(yaw, pitch);
+  const { P, pts, line } = g;
   const st = (id: PartId) => (active === id ? ACCENT_LINE : STROKE);
 
   // Zemin ızgarası
-  const grid: { x1: number; y1: number; x2: number; y2: number }[] = [];
+  const grid: Seg[] = [];
   for (let x = -1; x <= 11; x++) grid.push(line([x, -1, 0], [x, 5, 0]));
   for (let y = -1; y <= 5; y++) grid.push(line([-1, y, 0], [11, y, 0]));
 
@@ -153,7 +202,7 @@ export function MachineSvg({
       />
 
       {/* kabin */}
-      <Box a={[0, 0, 0]} b={[5, 3, 2.6]} />
+      <Box g={g} a={[0, 0, 0]} b={[5, 3, 2.6]} />
       <g stroke={FAINT} strokeWidth={0.7}>
         <polygon points={pts([[0.3, 3, 0.3], [2.4, 3, 0.3], [2.4, 3, 2.3], [0.3, 3, 2.3]])} />
         <polygon points={pts([[2.6, 3, 0.3], [4.7, 3, 0.3], [4.7, 3, 2.3], [2.6, 3, 2.3]])} />
@@ -165,7 +214,7 @@ export function MachineSvg({
       </g>
 
       {/* kapak (hood) + cam */}
-      <Box a={[0.4, 0.4, 2.6]} b={[3.6, 2.6, 4.0]} />
+      <Box g={g} a={[0.4, 0.4, 2.6]} b={[3.6, 2.6, 4.0]} />
       <polygon
         fill={FILL.glass}
         stroke={FAINT}
@@ -178,8 +227,8 @@ export function MachineSvg({
       </g>
 
       {/* pnömatik silindir */}
-      <VCylinder c={[1.6, 1.5]} r={0.38} z0={4.0} z1={4.95} />
-      <VCylinder c={[1.6, 1.5]} r={0.12} z0={4.95} z1={5.25} />
+      <VCylinder g={g} c={[1.6, 1.5]} r={0.38} z0={4.0} z1={4.95} />
+      <VCylinder g={g} c={[1.6, 1.5]} r={0.12} z0={4.95} z1={5.25} />
 
       {/* basınç sensörü + hava hattı */}
       <path
@@ -188,7 +237,7 @@ export function MachineSvg({
         strokeWidth={1.4}
         strokeLinecap="round"
       />
-      <Box a={[2.55, 1.25, 4.0]} b={[3.15, 1.75, 4.5]} stroke={st("sensor")} />
+      <Box g={g} a={[2.55, 1.25, 4.0]} b={[3.15, 1.75, 4.5]} stroke={st("sensor")} />
       <polygon
         points={pts(circle([2.85, 1.5, 4.5], 0.14, "xy", 16))}
         fill={active === "sensor" ? ACCENT_LINE : "#2A3646"}
@@ -197,7 +246,7 @@ export function MachineSvg({
       />
 
       {/* servo motor */}
-      <Box a={[5, 1.0, 0.5]} b={[6.4, 2.0, 1.5]} stroke={st("servo")} />
+      <Box g={g} a={[5, 1.0, 0.5]} b={[6.4, 2.0, 1.5]} stroke={st("servo")} />
       <g stroke={active === "servo" ? ACCENT_LINE : FAINT} strokeWidth={0.6}>
         {fins.map((l, i) => (
           <line key={i} {...l} />
@@ -207,9 +256,9 @@ export function MachineSvg({
       <polygon points={pts(circle([6.4, 1.5, 1.0], 0.12, "yz", 16))} fill="#2A3646" stroke={st("servo")} strokeWidth={0.7} />
 
       {/* konveyör */}
-      <Box a={[9.05, 0.85, 0]} b={[9.25, 1.05, 2.0]} />
-      <Box a={[9.05, 1.95, 0]} b={[9.25, 2.15, 2.0]} />
-      <Box a={[5, 0.8, 2.0]} b={[9.5, 2.2, 2.35]} />
+      <Box g={g} a={[9.05, 0.85, 0]} b={[9.25, 1.05, 2.0]} />
+      <Box g={g} a={[9.05, 1.95, 0]} b={[9.25, 2.15, 2.0]} />
+      <Box g={g} a={[5, 0.8, 2.0]} b={[9.5, 2.2, 2.35]} />
       <g stroke={FAINT} strokeWidth={0.6}>
         {rollers.map((l, i) => (
           <line key={i} {...l} />
@@ -217,16 +266,16 @@ export function MachineSvg({
       </g>
 
       {/* paketler */}
-      <Box a={[6.1, 1.05, 2.35]} b={[7.0, 1.95, 2.95]} />
-      <Box a={[7.7, 1.05, 2.35]} b={[8.6, 1.95, 2.95]} />
+      <Box g={g} a={[6.1, 1.05, 2.35]} b={[7.0, 1.95, 2.95]} />
+      <Box g={g} a={[7.7, 1.05, 2.35]} b={[8.6, 1.95, 2.95]} />
       <g stroke={FAINT} strokeWidth={0.6}>
         <line {...line([6.55, 1.05, 2.95], [6.55, 1.95, 2.95])} />
         <line {...line([8.15, 1.05, 2.95], [8.15, 1.95, 2.95])} />
       </g>
 
       {/* kontrol paneli */}
-      <Box a={[1.05, 3.45, 0]} b={[1.35, 3.75, 2.6]} stroke={st("panel")} />
-      <Box a={[0.4, 3.4, 2.6]} b={[2.0, 3.8, 3.9]} stroke={st("panel")} />
+      <Box g={g} a={[1.05, 3.45, 0]} b={[1.35, 3.75, 2.6]} stroke={st("panel")} />
+      <Box g={g} a={[0.4, 3.4, 2.6]} b={[2.0, 3.8, 3.9]} stroke={st("panel")} />
       <polygon
         fill={FILL.glass}
         stroke={st("panel")}

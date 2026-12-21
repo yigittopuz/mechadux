@@ -1,14 +1,97 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, FileText, PackageSearch, ScanLine, X } from "lucide-react";
-import { useState } from "react";
+import { Check, FileText, PackageSearch, RotateCcw, ScanLine, X } from "lucide-react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
 import { PARTS as ALL_PARTS, PHONE, PRODUCT, type GuideLang, type PartId } from "./data";
-import { MachineSvg } from "./machine-svg";
+import { MachineSvg, VIEW_DEFAULT, VIEW_LIMITS } from "./machine-svg";
 
 const ORDER: PartId[] = ["sensor", "panel", "servo"];
+
+type View = { yaw: number; pitch: number };
+const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v));
+const fit = (v: View): View => ({ yaw: clamp(v.yaw, VIEW_LIMITS.yaw), pitch: clamp(v.pitch, VIEW_LIMITS.pitch) });
+const DRAG_SLOP = 4; // px: bundan kısa hareket pin dokunuşu sayılır
+const DEG_PER_PX = 0.45;
+const KEY_STEP = 6;
+
+/**
+ * Çizimi elle döndürme (otomatik dönüş yok): fare veya parmakla sürükleme,
+ * ok tuşları, Home ile sıfırlama. Dokunmatikte yalnızca yatay sürükleme
+ * döndürür; dikey kaydırma sayfayı kaydırmaya devam eder.
+ */
+function useRotate() {
+  const [view, setView] = useState<View>({ ...VIEW_DEFAULT });
+  const drag = useRef<{ id: number; x: number; y: number; start: View; moved: boolean } | null>(null);
+  // Sürükleme biter bitmez gelen click'in pini seçmesini engeller
+  const suppressClick = useRef(false);
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, start: view, moved: false };
+    suppressClick.current = false;
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.moved) {
+      if (Math.hypot(dx, dy) < DRAG_SLOP) return;
+      d.moved = true;
+      // Yakalama yalnızca gerçek sürüklemede: pin dokunuşlarının click'i bozulmaz
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    const pitchOn = e.pointerType !== "touch";
+    setView(fit({ yaw: d.start.yaw - dx * DEG_PER_PX, pitch: pitchOn ? d.start.pitch + dy * DEG_PER_PX : d.start.pitch }));
+  };
+  const end = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    suppressClick.current = d.moved;
+    drag.current = null;
+  };
+  const onClickCapture = (e: { stopPropagation: () => void; preventDefault: () => void }) => {
+    if (suppressClick.current) {
+      e.stopPropagation();
+      e.preventDefault();
+      suppressClick.current = false;
+    }
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return; // pinlerin kendi Enter/Space'i
+    const step = e.shiftKey ? KEY_STEP * 2 : KEY_STEP;
+    const next: Partial<Record<string, View>> = {
+      ArrowLeft: { ...view, yaw: view.yaw + step },
+      ArrowRight: { ...view, yaw: view.yaw - step },
+      ArrowUp: { ...view, pitch: view.pitch + step },
+      ArrowDown: { ...view, pitch: view.pitch - step },
+      Home: { ...VIEW_DEFAULT },
+    };
+    const v = next[e.key];
+    if (!v) return;
+    e.preventDefault();
+    setView(fit(v));
+  };
+  const reset = () => setView({ ...VIEW_DEFAULT });
+  const isDefault = view.yaw === VIEW_DEFAULT.yaw && view.pitch === VIEW_DEFAULT.pitch;
+
+  return {
+    view,
+    isDefault,
+    reset,
+    handlers: {
+      onPointerDown,
+      onPointerMove,
+      onPointerUp: end,
+      onPointerCancel: end,
+      onClickCapture,
+      onKeyDown,
+    },
+  };
+}
 
 export function Tab3d({ lang }: { lang: GuideLang }) {
   const PARTS = ALL_PARTS[lang];
@@ -18,6 +101,7 @@ export function Tab3d({ lang }: { lang: GuideLang }) {
   // Talebi oluşturulan parçalar (demo: gerçek üründe servis paneline düşer)
   const [requested, setRequested] = useState<PartId[]>([]);
   const part = active ? PARTS[active] : null;
+  const { view, isDefault, reset, handlers } = useRotate();
 
   return (
     <div className="flex h-full flex-col">
@@ -25,17 +109,43 @@ export function Tab3d({ lang }: { lang: GuideLang }) {
         {/* başlık bloğu */}
         <div className="label-mono pointer-events-none absolute start-3 top-2.5 z-10 text-[9px] leading-relaxed text-white/55">
           <p className="text-white/75">
-            <span dir="ltr">{PRODUCT.short}</span> · {t.iso}
+            <span dir="ltr">{PRODUCT.short}</span>
+            {isDefault && <> · {t.iso}</>}
           </p>
           <p>{t.scale}</p>
+          <p dir="ltr" className="tabular-nums">
+            AZ {Math.round(view.yaw)}° · EL {Math.round(view.pitch)}°
+          </p>
         </div>
-        <p className="label-mono pointer-events-none absolute end-3 top-2.5 z-10 text-[9px] text-white/55">
-          {active ? t.selected : t.tapPins}
-        </p>
+        <div className="absolute end-3 top-2.5 z-10 flex flex-col items-end gap-1">
+          <p className="label-mono pointer-events-none text-[9px] text-white/55">{active ? t.selected : t.tapPins}</p>
+          <p className="label-mono pointer-events-none text-[9px] text-white/40">{t.rotateHint}</p>
+          {!isDefault && (
+            <button
+              type="button"
+              onClick={reset}
+              aria-label={t.resetView}
+              title={t.resetView}
+              className="-me-2 grid size-8 place-items-center rounded-md text-white/60 transition-colors duration-200 hover:text-white"
+            >
+              <RotateCcw className="size-3.5" strokeWidth={1.5} />
+            </button>
+          )}
+        </div>
 
         {/* çizim (pinler SVG içinde); çizim yönü dile göre aynalanmaz */}
-        <div dir="ltr" className="absolute inset-x-1 top-9 bottom-12">
+        <div
+          dir="ltr"
+          tabIndex={0}
+          role="group"
+          aria-roledescription="3D"
+          aria-label={t.rotateLabel}
+          {...handlers}
+          className="absolute inset-x-1 top-9 bottom-12 cursor-grab touch-pan-y select-none rounded-md outline-none focus-visible:ring-1 focus-visible:ring-accent-bright active:cursor-grabbing"
+        >
           <MachineSvg
+            yaw={view.yaw}
+            pitch={view.pitch}
             active={active}
             onSelect={(id) => setActive((cur) => (cur === id ? null : id))}
             labels={PARTS}

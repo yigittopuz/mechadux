@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { BookOpen, Box, Lock, MessageSquareText } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -32,13 +32,24 @@ export function Simulator({ locale }: { locale: Locale }) {
   const p = PHONE[lang];
   const code = lang.toLowerCase();
   const dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
+  // Sayfa açılınca etiket bir kez taranır; "hareketi azalt" açıksa doğrudan sonuç gösterilir.
+  const still = useReducedMotion();
 
   return (
     <div className="relative flex h-full flex-col items-center gap-5 overflow-hidden px-4 py-8 sm:px-8 md:py-10">
       {/* Fiziksel etiket -> URL akışı */}
       <div className="relative flex w-full max-w-[372px] items-center gap-3 rounded-md border border-line bg-surface p-2.5">
-        <div className="grid size-11 shrink-0 place-items-center rounded-[4px] border border-line bg-canvas">
+        <div className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-[4px] border border-line bg-canvas">
           <QrGlyph className="size-8 text-fg" />
+          {!still && (
+            <motion.span
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-[2px] bg-accent"
+              initial={{ y: 0, opacity: 0 }}
+              animate={{ y: [2, 40, 2, 40], opacity: [0, 1, 1, 0] }}
+              transition={{ duration: 1.6, delay: 0.35, ease: "easeInOut", times: [0, 0.4, 0.75, 1] }}
+            />
+          )}
         </div>
         <div className="min-w-0 flex-1">
           <p className="label-mono text-[10px] text-fg-muted">
@@ -48,9 +59,14 @@ export function Simulator({ locale }: { locale: Locale }) {
             {PRODUCT.url}
           </p>
         </div>
-        <span className="label-mono shrink-0 rounded-[4px] bg-fg px-1.5 py-1 text-[9.5px] text-white">
+        <motion.span
+          className="label-mono shrink-0 rounded-[4px] bg-fg px-1.5 py-1 text-[9.5px] text-white"
+          initial={still ? false : { opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: DUR.base, delay: still ? 0 : 1.9, ease: EASE }}
+        >
           {t.scanned}
-        </span>
+        </motion.span>
       </div>
 
       {/* Telefon: ince ve eşit kenarlı, ada çentikli büyük ekran (Pro Max oranları, ~19.5:9) */}
