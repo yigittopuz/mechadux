@@ -90,7 +90,168 @@ const EN: typeof TR = {
   ctaText: "Share your client profile and how you work; we will agree on the right partnership model together.",
 };
 
-const T = { tr: TR, en: EN };
+// TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+const DE: typeof TR = {
+  title: "Partnerprogramm",
+  description:
+    "Das Mechadux-Partnerprogramm für Berater in CE-Kennzeichnung und Maschinen­sicherheit: Bieten Sie Ihren Kunden digitale Betriebs­anleitungen gemäß Verordnung (EU) 2023/1230.",
+  crumb: "Partnerprogramm",
+  h1: "Partnerschaft für CE-Berater und Experten für Maschinen­sicherheit",
+  lead: "Ihre Kunden müssen beim Übergang zur Verordnung (EU) 2023/1230 die Anforderungen an digitale Betriebs­anleitungen erfüllen. Sie steuern den Konformitätsprozess, wir bauen die Infrastruktur für die digitale Betriebs­anleitung auf.",
+  msg: "Guten Tag, ich bin Berater für CE-Kennzeichnung / Maschinen­sicherheit und möchte mich über das Mechadux-Partnerprogramm informieren.",
+  talk: "Programm besprechen",
+  whoEyebrow: "Zielgruppe",
+  whoTitle: "Für wen das Programm gedacht ist",
+  who: [
+    "Berater für CE-Kennzeichnung",
+    "Experten für Maschinen­sicherheit und Risikobeurteilung",
+    "Dienstleister für technische Dokumentation und Übersetzung",
+    "Software- und Automatisierungsintegratoren für die Industrie",
+  ],
+  benEyebrow: "Vorteile",
+  benTitle: "Was wir unseren Partnern bieten",
+  benefits: [
+    "Eine konkrete Lösung für digitale Betriebs­anleitungen für Ihre Kunden vor 2027",
+    "Einrichtung und technischer Support durch das Mechadux-Team",
+    "Bevorzugte Terminplanung für gemeinsame Kundenprojekte",
+    "Revisions- und Sprachnachweise zur Aufnahme in die technischen Unterlagen",
+  ],
+  procEyebrow: "Ablauf",
+  procTitle: "So starten wir",
+  step: "Schritt",
+  steps: [
+    { title: "Kennenlern­gespräch", text: "Wir besprechen Ihr Kundenprofil und Ihre Arbeitsweise." },
+    { title: "Partner­vereinbarung", text: "Wir einigen uns auf ein Empfehlungs- oder gemeinsames Vertriebsmodell; die Konditionen werden schriftlich festgehalten." },
+    {
+      title: "Gemeinsames Kundenprojekt",
+      text: "Während die technischen Unterlagen erstellt werden, übernehmen wir die Einrichtung der digitalen Betriebs­anleitung; Sie konzentrieren sich auf die Konformität.",
+    },
+  ],
+  ctaTitle: "Sprechen wir über die Partner­konditionen",
+  ctaText: "Schildern Sie uns Ihr Kundenprofil und Ihre Arbeitsweise; gemeinsam legen wir das passende Partnermodell fest.",
+};
+
+const FR: typeof TR = {
+  title: "Programme partenaires",
+  description:
+    "Le programme partenaires Mechadux pour les consultants en marquage CE et en sécurité des machines : proposez à vos clients des notices numériques conformes au règlement (UE) 2023/1230.",
+  crumb: "Programme partenaires",
+  h1: "Un partenariat pour les consultants CE et les experts en sécurité des machines",
+  lead: "Avec le passage au règlement (UE) 2023/1230, vos clients doivent satisfaire aux exigences relatives aux notices numériques. Vous pilotez la démarche de conformité ; nous mettons en place l’infrastructure de notice numérique.",
+  msg: "Bonjour, je suis consultant en marquage CE / sécurité des machines. Je souhaiterais des informations sur le programme partenaires Mechadux.",
+  talk: "Échanger sur le programme",
+  whoEyebrow: "Pour qui",
+  whoTitle: "À qui s’adresse le programme",
+  who: [
+    "Consultants en marquage CE",
+    "Experts en sécurité des machines et en appréciation des risques",
+    "Sociétés de documentation technique et de traduction",
+    "Intégrateurs de logiciels industriels et d’automatisation",
+  ],
+  benEyebrow: "Avantages",
+  benTitle: "Ce que nous offrons à nos partenaires",
+  benefits: [
+    "Une solution concrète de notice numérique pour vos clients avant 2027",
+    "Mise en place et support technique assurés par l’équipe Mechadux",
+    "Planification prioritaire pour les projets clients communs",
+    "Historique des révisions et des langues à joindre au dossier technique",
+  ],
+  procEyebrow: "Démarche",
+  procTitle: "Comment nous démarrons",
+  step: "Étape",
+  steps: [
+    { title: "Premier échange", text: "Nous faisons le point sur votre profil de clientèle et votre mode de travail." },
+    { title: "Accord de partenariat", text: "Nous convenons d’un modèle de recommandation ou de vente conjointe ; les conditions sont fixées par écrit." },
+    {
+      title: "Projet client commun",
+      text: "Pendant la préparation du dossier technique, nous prenons en charge la mise en place de la notice numérique ; vous vous concentrez sur la conformité.",
+    },
+  ],
+  ctaTitle: "Parlons des conditions de partenariat",
+  ctaText: "Présentez-nous votre clientèle et votre façon de travailler ; nous définirons ensemble le modèle de partenariat adapté.",
+};
+
+const IT: typeof TR = {
+  title: "Programma partner",
+  description:
+    "Il programma partner Mechadux per consulenti di marcatura CE e sicurezza delle macchine: offrite ai vostri clienti istruzioni digitali conformi al regolamento (UE) 2023/1230.",
+  crumb: "Programma partner",
+  h1: "Una partnership per consulenti CE ed esperti di sicurezza delle macchine",
+  lead: "Con il passaggio al regolamento (UE) 2023/1230 i vostri clienti devono soddisfare i requisiti sulle istruzioni digitali. Voi gestite il percorso di conformità, noi realizziamo l’infrastruttura per le istruzioni digitali.",
+  msg: "Buongiorno, sono un consulente di marcatura CE / sicurezza delle macchine. Vorrei ricevere informazioni sul programma partner Mechadux.",
+  talk: "Parliamo del programma",
+  whoEyebrow: "A chi si rivolge",
+  whoTitle: "Per chi è pensato il programma",
+  who: [
+    "Consulenti di marcatura CE",
+    "Esperti di sicurezza delle macchine e valutazione dei rischi",
+    "Società di documentazione tecnica e traduzione",
+    "Integratori di software industriale e automazione",
+  ],
+  benEyebrow: "Vantaggi",
+  benTitle: "Cosa offriamo ai nostri partner",
+  benefits: [
+    "Una soluzione concreta di istruzioni digitali per i vostri clienti prima del 2027",
+    "Configurazione e supporto tecnico a cura del team Mechadux",
+    "Pianificazione prioritaria per i progetti con clienti comuni",
+    "Registri di revisione e lingue da inserire nel fascicolo tecnico",
+  ],
+  procEyebrow: "Percorso",
+  procTitle: "Come iniziamo",
+  step: "Fase",
+  steps: [
+    { title: "Colloquio conoscitivo", text: "Parliamo del profilo dei vostri clienti e del vostro modo di lavorare." },
+    { title: "Accordo di partnership", text: "Concordiamo un modello di segnalazione o di vendita congiunta; le condizioni vengono definite per iscritto." },
+    {
+      title: "Progetto con cliente comune",
+      text: "Durante la preparazione del fascicolo tecnico ci occupiamo della configurazione delle istruzioni digitali; voi vi concentrate sulla conformità.",
+    },
+  ],
+  ctaTitle: "Parliamo delle condizioni di partnership",
+  ctaText: "Raccontateci il profilo dei vostri clienti e come lavorate; definiremo insieme il modello di partnership più adatto.",
+};
+
+const ES: typeof TR = {
+  title: "Programa de socios",
+  description:
+    "El programa de socios de Mechadux para consultores de marcado CE y seguridad de máquinas: ofrezca a sus clientes instrucciones digitales conformes al Reglamento (UE) 2023/1230.",
+  crumb: "Programa de socios",
+  h1: "Una colaboración para consultores CE y expertos en seguridad de máquinas",
+  lead: "Con la transición al Reglamento (UE) 2023/1230, sus clientes deben cumplir los requisitos de las instrucciones digitales. Usted gestiona el proceso de conformidad; nosotros implantamos la infraestructura de instrucciones digitales.",
+  msg: "Hola, soy consultor de marcado CE / seguridad de máquinas. Me gustaría recibir información sobre el programa de socios de Mechadux.",
+  talk: "Hablemos del programa",
+  whoEyebrow: "A quién se dirige",
+  whoTitle: "Para quién es el programa",
+  who: [
+    "Consultores de marcado CE",
+    "Expertos en seguridad de máquinas y evaluación de riesgos",
+    "Empresas de documentación técnica y traducción",
+    "Integradores de software industrial y automatización",
+  ],
+  benEyebrow: "Ventajas",
+  benTitle: "Lo que ofrecemos a nuestros socios",
+  benefits: [
+    "Una solución concreta de instrucciones digitales para sus clientes antes de 2027",
+    "Puesta en marcha y soporte técnico a cargo del equipo de Mechadux",
+    "Planificación prioritaria para proyectos con clientes comunes",
+    "Registros de revisiones e idiomas listos para incorporar al expediente técnico",
+  ],
+  procEyebrow: "Proceso",
+  procTitle: "Cómo empezamos",
+  step: "Paso",
+  steps: [
+    { title: "Reunión inicial", text: "Hablamos del perfil de sus clientes y de su forma de trabajar." },
+    { title: "Acuerdo de colaboración", text: "Acordamos un modelo de recomendación o de venta conjunta; las condiciones se fijan por escrito." },
+    {
+      title: "Proyecto con cliente común",
+      text: "Mientras se prepara el expediente técnico, nos encargamos de la puesta en marcha de las instrucciones digitales; usted se centra en la conformidad.",
+    },
+  ],
+  ctaTitle: "Hablemos de las condiciones de colaboración",
+  ctaText: "Cuéntenos el perfil de sus clientes y cómo trabaja; definiremos juntos el modelo de colaboración adecuado.",
+};
+
+const T: Record<Locale, typeof TR> = { tr: TR, en: EN, de: DE, fr: FR, it: IT, es: ES };
 
 export const partnersMetadata = (l: Locale): Metadata =>
   pageMetadata(l, "partners", { title: T[l].title, description: T[l].description });

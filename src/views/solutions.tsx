@@ -35,7 +35,52 @@ const T = {
     module: "Module",
     scope: "Scope",
   },
-};
+  // TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+  de: {
+    title: "Lösungen",
+    description:
+      "Digitale Betriebs­anleitung, Service­assistent mit Quellenangabe, 3D-Teileauswahl mit WebAR und Feldanalyse: vier Module auf demselben QR-Code.",
+    h1: "Ein QR-Code, vier Module",
+    lead: "Alle Module arbeiten gemeinsam unter der dauerhaften Adresse Ihres Produkts. Beginnen Sie mit der verordnungskonformen digitalen Betriebs­anleitung und ergänzen Sie Service- und Vertriebsmodule nach Bedarf.",
+    compare: "Pakete vergleichen",
+    modules: "Lösungsmodule",
+    module: "Modul",
+    scope: "Umfang",
+  },
+  fr: {
+    title: "Solutions",
+    description:
+      "Notice d’instructions numérique, assistant SAV avec sources, sélecteur de pièces 3D avec WebAR et analyse terrain : quatre modules sur le même QR code.",
+    h1: "Un QR code, quatre modules",
+    lead: "Tous les modules fonctionnent ensemble à l’adresse permanente de votre produit. Commencez par la notice numérique axée sur la réglementation, puis ajoutez les modules SAV et vente selon vos besoins.",
+    compare: "Comparer les offres",
+    modules: "Modules de la solution",
+    module: "Module",
+    scope: "Périmètre",
+  },
+  it: {
+    title: "Soluzioni",
+    description:
+      "Istruzioni per l’uso digitali, assistente di servizio con fonti, selettore ricambi 3D con WebAR e analisi sul campo: quattro moduli sullo stesso QR code.",
+    h1: "Un QR code, quattro moduli",
+    lead: "Tutti i moduli lavorano insieme all’indirizzo permanente del vostro prodotto. Iniziate con le istruzioni digitali orientate al regolamento e aggiungete i moduli di assistenza e vendita in base alle esigenze.",
+    compare: "Confrontate i pacchetti",
+    modules: "Moduli della soluzione",
+    module: "Modulo",
+    scope: "Contenuto",
+  },
+  es: {
+    title: "Soluciones",
+    description:
+      "Instrucciones digitales, asistente de servicio con fuentes, selector de piezas 3D con WebAR y analítica de campo: cuatro módulos sobre el mismo código QR.",
+    h1: "Un código QR, cuatro módulos",
+    lead: "Todos los módulos funcionan juntos en la dirección permanente de su producto. Empiece con las instrucciones digitales orientadas a la normativa y añada los módulos de servicio y ventas según los necesite.",
+    compare: "Comparar paquetes",
+    modules: "Módulos de la solución",
+    module: "Módulo",
+    scope: "Alcance",
+  },
+} satisfies Record<Locale, unknown>;
 
 export const solutionsMetadata = (l: Locale): Metadata =>
   pageMetadata(l, "solutions", { title: T[l].title, description: T[l].description });

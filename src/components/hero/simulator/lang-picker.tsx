@@ -20,9 +20,9 @@ export function LangPicker({
   onChange: (l: GuideLang) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-2">
+    <div className="flex items-center gap-2">
       <LayoutGroup id={id}>
-        <div role="radiogroup" aria-label={label} className="flex rounded-md border border-line p-0.5">
+        <div role="radiogroup" aria-label={label} className="flex min-w-0 flex-1 rounded-md border border-line p-0.5">
           {LANGS.map((l) => {
             const active = l === lang;
             return (
@@ -35,7 +35,7 @@ export function LangPicker({
                 onClick={() => onChange(l)}
                 onKeyDown={(e) => radioKeyDown(e, LANGS, lang, onChange)}
                 className={cn(
-                  "label-mono relative h-9 w-10 rounded-[4px] text-[10.5px] transition-colors duration-200",
+                  "label-mono relative h-9 min-w-0 flex-1 rounded-[4px] text-[10.5px] transition-colors duration-200",
                   active ? "text-white" : "text-fg-muted hover:text-fg",
                 )}
               >
@@ -52,7 +52,7 @@ export function LangPicker({
           })}
         </div>
       </LayoutGroup>
-      <Globe className="size-4 text-fg-muted" strokeWidth={1.5} aria-hidden />
+      <Globe className="size-4 shrink-0 text-fg-muted" strokeWidth={1.5} aria-hidden />
     </div>
   );
 }

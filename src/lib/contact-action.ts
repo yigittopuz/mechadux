@@ -7,6 +7,8 @@
  * TODO: Yayın öncesi CONTACT_WEBHOOK_URL tanımlanmalı.
  */
 
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/config";
+
 export type ContactField = "name" | "company" | "email" | "phone" | "sector" | "package" | "message" | "consent";
 
 export type ContactState = {
@@ -37,7 +39,44 @@ const MSG = {
     offline: "The form is currently offline. Please contact us via WhatsApp or by phone.",
     failed: "Your message could not be sent. Please try again in a few minutes or message us on WhatsApp.",
   },
-};
+  // TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+  de: {
+    name: "Bitte geben Sie Ihren Vor- und Nachnamen ein.",
+    company: "Bitte geben Sie Ihren Firmennamen ein.",
+    email: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    consent: "Bitte bestätigen Sie, dass Sie den Datenschutz­hinweis gelesen haben.",
+    check: "Bitte prüfen Sie die markierten Felder.",
+    offline: "Das Formular ist derzeit nicht verfügbar. Bitte kontaktieren Sie uns per WhatsApp oder telefonisch.",
+    failed: "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es in einigen Minuten erneut oder schreiben Sie uns per WhatsApp.",
+  },
+  fr: {
+    name: "Saisissez vos nom et prénom.",
+    company: "Saisissez le nom de votre entreprise.",
+    email: "Saisissez une adresse e-mail valide.",
+    consent: "Pour continuer, veuillez confirmer avoir lu la notice d’information sur la protection des données.",
+    check: "Veuillez vérifier les champs signalés.",
+    offline: "Le formulaire est actuellement indisponible. Veuillez nous contacter par WhatsApp ou par téléphone.",
+    failed: "Votre message n’a pas pu être envoyé. Veuillez réessayer dans quelques minutes ou nous écrire sur WhatsApp.",
+  },
+  it: {
+    name: "Inserite nome e cognome.",
+    company: "Inserite il nome dell’azienda.",
+    email: "Inserite un indirizzo e-mail valido.",
+    consent: "Per continuare, confermate di aver letto l’informativa sulla protezione dei dati.",
+    check: "Controllate i campi evidenziati.",
+    offline: "Il modulo non è al momento disponibile. Vi preghiamo di contattarci via WhatsApp o per telefono.",
+    failed: "Non è stato possibile inviare il messaggio. Riprovate tra qualche minuto o scriveteci su WhatsApp.",
+  },
+  es: {
+    name: "Introduzca su nombre y apellidos.",
+    company: "Introduzca el nombre de su empresa.",
+    email: "Introduzca una dirección de correo electrónico válida.",
+    consent: "Para continuar, confirme que ha leído el aviso de protección de datos.",
+    check: "Revise los campos señalados.",
+    offline: "El formulario no está disponible en este momento. Contáctenos por WhatsApp o por teléfono.",
+    failed: "No se ha podido enviar su mensaje. Inténtelo de nuevo en unos minutos o escríbanos por WhatsApp.",
+  },
+} satisfies Record<Locale, Record<string, string>>;
 
 export async function submitContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const get = (k: ContactField) => String(formData.get(k) ?? "").trim().slice(0, 2000);
@@ -51,7 +90,8 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     message: get("message"),
   };
 
-  const locale = formData.get("locale") === "en" ? "en" : "tr";
+  const rawLocale = formData.get("locale");
+  const locale: Locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const m = MSG[locale];
 
   // Bot tuzağı: görünmez alan doluysa sessizce başarılı say

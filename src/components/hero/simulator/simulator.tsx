@@ -2,11 +2,11 @@
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { BookOpen, Box, Lock, MessageSquareText } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { DUR, EASE } from "@/lib/motion";
 import type { Locale } from "@/i18n/config";
-import { DEFAULT_LANG, PHONE, PRODUCT, RTL_LANGS, SIM, detectLang, type GuideLang } from "./data";
+import { DEFAULT_LANG, PHONE, PRODUCT, RTL_LANGS, SIM, type GuideLang } from "./data";
 import { LangPicker } from "./lang-picker";
 import { QrGlyph } from "./qr-glyph";
 import { TabGuide } from "./tab-guide";
@@ -21,20 +21,14 @@ const TABS: { id: TabId; Icon: typeof BookOpen }[] = [
   { id: "3d", Icon: Box },
 ];
 
-// Tarayıcının dil listesi oturum boyunca değişmez; abonelik gerekmez.
-const noSubscribe = () => () => {};
-const browserLang = () => detectLang(navigator.languages ?? [navigator.language]);
-const serverLang = () => null;
-
 /** Hero sağ kolonu: blueprint zemin + fiziksel QR etiketi + mobil ürün pasaportu. */
 export function Simulator({ locale }: { locale: Locale }) {
   const t = SIM[locale];
   const [tab, setTab] = useState<TabId>("guide");
-  // Telefon dili, ürünün gerçek davranışı gibi ziyaretçinin tarayıcı dilinden gelir;
-  // desteklenmiyorsa sitenin dili. Ziyaretçi elle değiştirirse o geçerli olur.
-  const detected = useSyncExternalStore(noSubscribe, browserLang, serverLang);
+  // Telefon, ziyaretçinin seçtiği site dilinde açılır (TR→TR, DE→DE ...).
+  // Ziyaretçi telefondan başka bir dil seçerse o geçerli olur.
   const [chosen, setChosen] = useState<GuideLang | null>(null);
-  const lang = chosen ?? detected ?? DEFAULT_LANG[locale];
+  const lang = chosen ?? DEFAULT_LANG[locale];
   const p = PHONE[lang];
   const code = lang.toLowerCase();
   const dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";

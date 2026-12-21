@@ -4,9 +4,13 @@ import { getSectors, translateSectorSlug } from "@/content/sectors";
 import { LOCALES, path, type Locale, type RouteKey } from "@/i18n/config";
 import { SITE_URL } from "@/lib/site";
 
-type Entry = { key: RouteKey; sub?: Record<Locale, string | undefined> };
+type Entry = { key: RouteKey; sub?: Partial<Record<Locale, string>> };
 
-/** Her sayfa iki dildeki karşılığıyla (hreflang) birlikte listelenir. */
+/** Türkçe slug'ın her dildeki karşılığı. */
+const subs = (translate: (slug: string, from: Locale, to: Locale) => string | undefined, slug: string) =>
+  Object.fromEntries(LOCALES.map((l) => [l, l === "tr" ? slug : translate(slug, "tr", l)])) as Partial<Record<Locale, string>>;
+
+/** Her sayfa tüm dillerdeki karşılığıyla (hreflang) birlikte listelenir. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: Entry[] = [
     { key: "home" },
@@ -14,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { key: "industries" },
     ...getSectors("tr").map((s) => ({
       key: "industries" as const,
-      sub: { tr: s.slug, en: translateSectorSlug(s.slug, "tr", "en") },
+      sub: subs(translateSectorSlug, s.slug),
     })),
     { key: "regulation" },
     { key: "packages" },
@@ -26,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? []
       : LEGAL_DOCS.tr.map((d) => ({
           key: "legal" as const,
-          sub: { tr: d.slug, en: translateLegalSlug(d.slug, "tr", "en") },
+          sub: subs(translateLegalSlug, d.slug),
         }))),
   ];
 

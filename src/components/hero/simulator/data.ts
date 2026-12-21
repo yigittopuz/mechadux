@@ -8,23 +8,36 @@ export const PRODUCT = {
   serial: "SN 24-0117",
 } as const;
 
-export type GuideLang = "TR" | "DE" | "EN" | "FR" | "AR";
+export type GuideLang = "TR" | "EN" | "DE" | "FR" | "IT" | "ES" | "AR";
 
 /** Sağdan sola yazılan kılavuz dilleri. */
 export const RTL_LANGS: GuideLang[] = ["AR"];
 
-export const LANGS: GuideLang[] = ["TR", "DE", "EN", "FR", "AR"];
+export const LANGS: GuideLang[] = ["TR", "EN", "DE", "FR", "IT", "ES", "AR"];
 
 /** Dillerin kendi dilindeki adı (dil seçicilerde). */
 export const LANG_NATIVE: Record<GuideLang, string> = {
   TR: "Türkçe",
-  DE: "Deutsch",
   EN: "English",
+  DE: "Deutsch",
   FR: "Français",
+  IT: "Italiano",
+  ES: "Español",
   AR: "العربية",
 };
 
-/** Tarayıcı dil listesinden desteklenen ilk telefon dilini bulur (ör. "de-AT" → "DE"). */
+// TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+/** Telefon dillerinin sitenin dilindeki adı (servis özeti, revizyon notları). */
+export const LANG_NAME: Record<Locale, Record<GuideLang, string>> = {
+  tr: { TR: "Türkçe", EN: "İngilizce", DE: "Almanca", FR: "Fransızca", IT: "İtalyanca", ES: "İspanyolca", AR: "Arapça" },
+  en: { TR: "Turkish", EN: "English", DE: "German", FR: "French", IT: "Italian", ES: "Spanish", AR: "Arabic" },
+  de: { TR: "Türkisch", EN: "Englisch", DE: "Deutsch", FR: "Französisch", IT: "Italienisch", ES: "Spanisch", AR: "Arabisch" },
+  fr: { TR: "turc", EN: "anglais", DE: "allemand", FR: "français", IT: "italien", ES: "espagnol", AR: "arabe" },
+  it: { TR: "turco", EN: "inglese", DE: "tedesco", FR: "francese", IT: "italiano", ES: "spagnolo", AR: "arabo" },
+  es: { TR: "turco", EN: "inglés", DE: "alemán", FR: "francés", IT: "italiano", ES: "español", AR: "árabe" },
+};
+
+/** Tarayıcı dil listesinden desteklenen ilk telefon dilini bulur (ör. "de-AT" → "DE", "it-CH" → "IT", "es-MX" → "ES"). */
 export function detectLang(languages: readonly string[]): GuideLang | null {
   for (const l of languages) {
     const code = l.slice(0, 2).toUpperCase() as GuideLang;
@@ -52,7 +65,7 @@ export type PhoneText = {
   drawing: string;
 };
 
-// TODO: DE, FR ve AR arayüz metinleri yayın öncesi ana dil konuşurlarına kontrol ettirilmeli.
+// TODO: DE, FR, IT, ES ve AR arayüz metinleri yayın öncesi ana dil konuşurlarına kontrol ettirilmeli.
 export const PHONE: Record<GuideLang, PhoneText> = {
   TR: {
     product: "K-420 Otomatik Paketleme Makinesi",
@@ -122,6 +135,40 @@ export const PHONE: Record<GuideLang, PhoneText> = {
     arCta: "Voir chez vous (RA 1:1)",
     drawing: "Dessin technique isométrique de la machine d’emballage automatique K-420",
   },
+  IT: {
+    product: "Confezionatrice automatica K-420",
+    passport: "PASSAPORTO DIGITALE DEL PRODOTTO",
+    tabs: { guide: "Manuale", ai: "Supporto IA", "3d": "3D & AR" },
+    tablist: "Centro prodotto",
+    manual: "Lingua scelta manualmente: italiano",
+    iso: "ISOMETRIA",
+    scale: "SCALA 1:20 · MM",
+    selected: "COMPONENTE SELEZIONATO",
+    tapPins: "TOCCA I PUNTI",
+    closeCard: "Chiudi scheda componente",
+    spareRequest: "Richiedi ricambio",
+    spareDone: "Richiesta creata · #SP-0931",
+    arHint: "Su un dispositivo reale si apre la fotocamera e la K-420 viene posizionata sul pavimento in scala 1:1.",
+    arCta: "Vedila nel tuo spazio (AR 1:1)",
+    drawing: "Disegno tecnico isometrico della confezionatrice automatica K-420",
+  },
+  ES: {
+    product: "Máquina de embalaje automática K-420",
+    passport: "PASAPORTE DIGITAL DE PRODUCTO",
+    tabs: { guide: "Manual", ai: "Soporte IA", "3d": "3D y RA" },
+    tablist: "Centro de producto",
+    manual: "Idioma elegido manualmente: español",
+    iso: "ISOMÉTRICO",
+    scale: "ESCALA 1:20 · MM",
+    selected: "PIEZA SELECCIONADA",
+    tapPins: "TOQUE LOS PUNTOS",
+    closeCard: "Cerrar ficha de pieza",
+    spareRequest: "Solicitar repuesto",
+    spareDone: "Solicitud creada · #SP-0931",
+    arHint: "En un dispositivo real se abre la cámara y la K-420 se coloca en el suelo a escala 1:1.",
+    arCta: "Ver en su espacio (RA 1:1)",
+    drawing: "Dibujo técnico isométrico de la máquina de embalaje automática K-420",
+  },
   AR: {
     product: "آلة التغليف الأوتوماتيكية K-420",
     passport: "جواز المنتج الرقمي",
@@ -172,7 +219,7 @@ export const GUIDE: Record<
     pdfDone: "Cihaza kaydedildi",
   },
   DE: {
-    title: "K-420 Automatische Verpackungsmaschine — Betriebsanleitung",
+    title: "K-420 Automatische Verpackungsmaschine — Betriebs­anleitung",
     detected: "Telefonsprache erkannt: Deutsch",
     safetyHead: "4.1 Sicherheitshinweis",
     safety:
@@ -222,6 +269,40 @@ export const GUIDE: Record<
     pdfMeta: "PDF · 68 PAGES · 4,2 MO",
     pdfDone: "Enregistré sur l’appareil",
   },
+  IT: {
+    title: "Confezionatrice automatica K-420 — Manuale d’uso",
+    detected: "Lingua del telefono rilevata: italiano",
+    safetyHead: "4.1 Istruzione di sicurezza",
+    safety:
+      "Prima di manutenzione o pulizia, portare l’interruttore generale su 0 e bloccarlo (LOTO). Scaricare la pressione residua della linea pneumatica tramite la valvola di scarico V-3.",
+    toc: [
+      ["1  Informazioni generali", "3"],
+      ["2  Installazione e collegamento", "6"],
+      ["3  Funzionamento", "9"],
+      ["4  Manutenzione e sicurezza", "13"],
+      ["5  Codici di errore", "18"],
+    ],
+    pdf: "Scarica PDF offline",
+    pdfMeta: "PDF · 68 PAGINE · 4,2 MB",
+    pdfDone: "Salvato sul dispositivo",
+  },
+  ES: {
+    title: "Máquina de embalaje automática K-420 — Manual de instrucciones",
+    detected: "Idioma del teléfono detectado: español",
+    safetyHead: "4.1 Instrucción de seguridad",
+    safety:
+      "Antes del mantenimiento o la limpieza, sitúe el interruptor principal en 0 y bloquéelo (LOTO). Libere la presión residual de la línea neumática mediante la válvula de purga V-3.",
+    toc: [
+      ["1  Información general", "3"],
+      ["2  Instalación y conexión", "6"],
+      ["3  Funcionamiento", "9"],
+      ["4  Mantenimiento y seguridad", "13"],
+      ["5  Códigos de fallo", "18"],
+    ],
+    pdf: "Descargar PDF sin conexión",
+    pdfMeta: "PDF · 68 PÁGINAS · 4,2 MB",
+    pdfDone: "Guardado en el dispositivo",
+  },
   // TODO: Arapça metin, yayın öncesi ana dili Arapça olan bir teknik çevirmene kontrol ettirilmeli.
   AR: {
     title: "آلة التغليف الأوتوماتيكية K-420 — دليل التشغيل",
@@ -257,7 +338,7 @@ export type Chat = {
   handoffDone: string;
 };
 
-// TODO: DE, FR ve AR sohbet metinleri yayın öncesi ana dil konuşurlarına kontrol ettirilmeli.
+// TODO: DE, FR, IT, ES ve AR sohbet metinleri yayın öncesi ana dil konuşurlarına kontrol ettirilmeli.
 export const AI_CHAT: Record<GuideLang, Chat> = {
   TR: {
     question: "E-14 pnömatik basınç sensörü hatası alıyorum",
@@ -327,6 +408,40 @@ export const AI_CHAT: Record<GuideLang, Chat> = {
     handoff: "Transmettre au SAV avec résumé",
     handoffDone: "Transmis au SAV · Demande #SR-2417 · Résumé + source page 14 jointe",
   },
+  IT: {
+    question: "Ho un errore E-14 del sensore di pressione pneumatica",
+    intro: "E-14 indica che il sensore di pressione PS-01 invia un segnale inferiore a 4,5 bar. Nell’ordine:",
+    steps: [
+      "Portare l’interruttore generale su 0 e chiudere l’alimentazione dell’aria con la valvola V-1.",
+      "Verificare sul manometro che la pressione di linea sia 0 bar (scarico: V-3).",
+      "Controllare il connettore di PS-01; se allentato, reinserirlo.",
+      "Riaprire l’aria e regolare la pressione a 6,0 ± 0,5 bar. Se l’errore persiste, sostituire il sensore (P/N 420-PS-01).",
+    ],
+    source: "Pagina 14 — Sezione 4.2",
+    shield: "Non intervenire sul sensore prima di aver scaricato la pressione della linea dell’aria.",
+    searching: "RICERCA NEL MANUALE · 68 PAGINE",
+    head: "MECHADUX AI · MANUALE K-420",
+    shieldLabel: "AVVISO DI SICUREZZA",
+    handoff: "Inoltra all’assistenza con riepilogo",
+    handoffDone: "Inviato all’assistenza · Ticket #SR-2417 · Riepilogo + fonte pagina 14 allegati",
+  },
+  ES: {
+    question: "Me aparece el fallo E-14 del sensor de presión neumática",
+    intro: "E-14 significa que el sensor de presión PS-01 envía una señal inferior a 4,5 bar. En este orden:",
+    steps: [
+      "Sitúe el interruptor principal en 0 y cierre la entrada de aire con la válvula V-1.",
+      "Compruebe en el manómetro que la presión de línea es de 0 bar (purga: V-3).",
+      "Revise el conector de PS-01; si está flojo, vuelva a conectarlo.",
+      "Abra el aire y ajuste la presión a 6,0 ± 0,5 bar. Si el fallo persiste, sustituya el sensor (P/N 420-PS-01).",
+    ],
+    source: "Página 14 — Sección 4.2",
+    shield: "No manipule el sensor antes de liberar la presión de la línea de aire.",
+    searching: "BUSCANDO EN EL MANUAL · 68 PÁGINAS",
+    head: "MECHADUX AI · MANUAL K-420",
+    shieldLabel: "AVISO DE SEGURIDAD",
+    handoff: "Enviar al servicio técnico con resumen",
+    handoffDone: "Enviado al servicio técnico · Ticket #SR-2417 · Resumen + fuente página 14 adjuntos",
+  },
   AR: {
     question: "يظهر لدي خطأ E-14 في حساس الضغط الهوائي",
     intro: "يعني الخطأ E-14 أن حساس الضغط PS-01 يرسل إشارة أقل من 4.5 بار. اتبع الخطوات بالترتيب:",
@@ -347,21 +462,42 @@ export const AI_CHAT: Record<GuideLang, Chat> = {
 };
 
 /** Sitenin dilinde servis ekibine giden özet (sohbet başka bir dildeyse gösterilir). */
+// TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
 export const HANDOFF_SUMMARY: Record<Locale, { title: string; text: (lang: GuideLang) => string }> = {
   tr: {
     title: "Servis ekibinize giden özet",
     text: (lang) =>
-      `${{ TR: "Türkçe", DE: "Almanca", EN: "İngilizce", FR: "Fransızca", AR: "Arapça" }[lang]} soru · K-420 · E-14 basınç sensörü hatası. Kılavuz §4.2'deki 4 adım önerildi; sorun sürerse PS-01 sensörü (P/N 420-PS-01) değişimi gerekebilir.`,
+      `${LANG_NAME.tr[lang]} soru · K-420 · E-14 basınç sensörü hatası. Kılavuz §4.2'deki 4 adım önerildi; sorun sürerse PS-01 sensörü (P/N 420-PS-01) değişimi gerekebilir.`,
   },
   en: {
     title: "Summary sent to your service team",
     text: (lang) =>
-      `Question in ${{ TR: "Turkish", DE: "German", EN: "English", FR: "French", AR: "Arabic" }[lang]} · K-420 · E-14 pressure sensor fault. The 4 steps in manual §4.2 were suggested; if the fault persists, sensor PS-01 (P/N 420-PS-01) may need replacing.`,
+      `Question in ${LANG_NAME.en[lang]} · K-420 · E-14 pressure sensor fault. The 4 steps in manual §4.2 were suggested; if the fault persists, sensor PS-01 (P/N 420-PS-01) may need replacing.`,
+  },
+  de: {
+    title: "Zusammenfassung an Ihr Serviceteam",
+    text: (lang) =>
+      `Frage auf ${LANG_NAME.de[lang]} · K-420 · Fehler E-14 am Drucksensor. Die 4 Schritte aus Anleitung §4.2 wurden vorgeschlagen; besteht der Fehler weiter, muss ggf. der Sensor PS-01 (P/N 420-PS-01) getauscht werden.`,
+  },
+  fr: {
+    title: "Résumé transmis à votre équipe SAV",
+    text: (lang) =>
+      `Question en ${LANG_NAME.fr[lang]} · K-420 · défaut E-14 du capteur de pression. Les 4 étapes de la notice §4.2 ont été proposées ; si le défaut persiste, le capteur PS-01 (P/N 420-PS-01) devra peut-être être remplacé.`,
+  },
+  it: {
+    title: "Riepilogo inviato al vostro team di assistenza",
+    text: (lang) =>
+      `Domanda in ${LANG_NAME.it[lang]} · K-420 · errore E-14 del sensore di pressione. Sono stati proposti i 4 passaggi del manuale §4.2; se l’errore persiste, potrebbe essere necessario sostituire il sensore PS-01 (P/N 420-PS-01).`,
+  },
+  es: {
+    title: "Resumen enviado a su equipo de servicio técnico",
+    text: (lang) =>
+      `Pregunta en ${LANG_NAME.es[lang]} · K-420 · fallo E-14 del sensor de presión. Se propusieron los 4 pasos del manual §4.2; si el fallo persiste, puede ser necesario sustituir el sensor PS-01 (P/N 420-PS-01).`,
   },
 };
 
-/** Sitenin dilindeki varsayılan telefon/kılavuz dili. */
-export const DEFAULT_LANG: Record<Locale, GuideLang> = { tr: "TR", en: "EN" };
+/** Sitenin dilindeki varsayılan telefon/kılavuz dili (telefon sitenin dilinde açılır). */
+export const DEFAULT_LANG: Record<Locale, GuideLang> = { tr: "TR", en: "EN", de: "DE", fr: "FR", it: "IT", es: "ES" };
 
 export type PartId = "sensor" | "panel" | "servo";
 
@@ -509,6 +645,66 @@ const PARTS_FR: Record<PartId, Part> = {
   },
 };
 
+const PARTS_IT: Record<PartId, Part> = {
+  sensor: {
+    ...PARTS_TR.sensor,
+    name: "Sensore di pressione",
+    chip: "Sensore",
+    spec: "0–10 bar · nominale 6,0 bar · M12",
+    faultText: "Segnale di pressione basso / assente",
+    ref: "Pagina 14 · §4.2",
+    stock: "Disponibile · 2 giorni lavorativi",
+  },
+  panel: {
+    ...PARTS_TR.panel,
+    name: "Pannello di controllo",
+    chip: "Pannello",
+    spec: 'HMI touch 7" · PROFINET',
+    faultText: "Timeout comunicazione PLC",
+    ref: "Pagina 9 · §3.1",
+    stock: "Disponibile · 3 giorni lavorativi",
+  },
+  servo: {
+    ...PARTS_TR.servo,
+    name: "Servomotore principale",
+    chip: "Servo",
+    spec: "750 W · 3000 giri/min · 2,39 Nm",
+    faultText: "Sovracorrente / allarme azionamento",
+    ref: "Pagina 22 · §5.4",
+    stock: "Fornitore · 5 giorni lavorativi",
+  },
+};
+
+const PARTS_ES: Record<PartId, Part> = {
+  sensor: {
+    ...PARTS_TR.sensor,
+    name: "Sensor de presión",
+    chip: "Sensor",
+    spec: "0–10 bar · nominal 6,0 bar · M12",
+    faultText: "Señal de presión baja / ausente",
+    ref: "Página 14 · §4.2",
+    stock: "En stock · 2 días hábiles",
+  },
+  panel: {
+    ...PARTS_TR.panel,
+    name: "Panel de control",
+    chip: "Panel",
+    spec: 'HMI táctil de 7" · PROFINET',
+    faultText: "Tiempo de espera de comunicación PLC agotado",
+    ref: "Página 9 · §3.1",
+    stock: "En stock · 3 días hábiles",
+  },
+  servo: {
+    ...PARTS_TR.servo,
+    name: "Servomotor principal",
+    chip: "Servo",
+    spec: "750 W · 3000 rpm · 2,39 Nm",
+    faultText: "Sobrecorriente / alarma del variador",
+    ref: "Página 22 · §5.4",
+    stock: "Proveedor · 5 días hábiles",
+  },
+};
+
 const PARTS_AR: Record<PartId, Part> = {
   sensor: {
     ...PARTS_TR.sensor,
@@ -541,9 +737,11 @@ const PARTS_AR: Record<PartId, Part> = {
 
 export const PARTS: Record<GuideLang, Record<PartId, Part>> = {
   TR: PARTS_TR,
-  DE: PARTS_DE,
   EN: PARTS_EN,
+  DE: PARTS_DE,
   FR: PARTS_FR,
+  IT: PARTS_IT,
+  ES: PARTS_ES,
   AR: PARTS_AR,
 };
 
@@ -562,5 +760,34 @@ export const SIM = {
     caption: "Sample product page — switch the language and tap the tabs to explore",
     phoneLang: "Phone language",
     replay: "Replay simulation",
+  },
+  // TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+  de: {
+    label: "MASCHINENSCHILD",
+    scanned: "GESCANNT",
+    caption: "Beispiel-Produktseite — Sprache wechseln und Reiter antippen",
+    phoneLang: "Telefonsprache",
+    replay: "Simulation erneut abspielen",
+  },
+  fr: {
+    label: "PLAQUE MACHINE",
+    scanned: "SCANNÉ",
+    caption: "Exemple de page produit — changez de langue et touchez les onglets pour l’explorer",
+    phoneLang: "Langue du téléphone",
+    replay: "Rejouer la simulation",
+  },
+  it: {
+    label: "TARGHETTA MACCHINA",
+    scanned: "SCANSIONATO",
+    caption: "Pagina prodotto di esempio — cambiate lingua e toccate le schede per esplorarla",
+    phoneLang: "Lingua del telefono",
+    replay: "Riproducete di nuovo la simulazione",
+  },
+  es: {
+    label: "PLACA DE LA MÁQUINA",
+    scanned: "ESCANEADO",
+    caption: "Página de producto de ejemplo — cambie el idioma y toque las pestañas para explorarla",
+    phoneLang: "Idioma del teléfono",
+    replay: "Repetir la simulación",
   },
 } as const satisfies Record<Locale, unknown>;

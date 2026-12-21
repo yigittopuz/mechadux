@@ -6,6 +6,7 @@ import {
   AI_CHAT,
   DEFAULT_LANG,
   GUIDE,
+  LANG_NAME,
   LANG_NATIVE,
   LANGS,
   PARTS,
@@ -19,15 +20,76 @@ import type { SolutionKey } from "@/content/solutions";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
-/** Dil adları sitenin dilinde (revizyon notlarında). */
-const LANG_NAME: Record<Locale, Record<GuideLang, string>> = {
-  tr: { TR: "Türkçe", DE: "Almanca", EN: "İngilizce", FR: "Fransızca", AR: "Arapça" },
-  en: { TR: "Turkish", DE: "German", EN: "English", FR: "French", AR: "Arabic" },
-};
-
 type Revision = { rev: string; date: string; note: string; by: string; current: boolean };
 
-const T = {
+/** Kılavuzun kaynak dili: üretici kılavuzu Türkçe yazar, diğer diller çeviridir. */
+const SOURCE_LANG: GuideLang = "TR";
+
+/** Revizyon tablosunun dile bağlı metinleri. */
+type RevText = {
+  /** Tarih ayırıcısı (ör. "12.11.2026" / "12/11/2026") */
+  sep: string;
+  added: string;
+  translationsApproved: string;
+  translated: (name: string) => string;
+  approved: (name: string) => string;
+  rtlChecked: string;
+  servo: string;
+  techManager: string;
+  quality: string;
+};
+
+function buildRevisions(locale: Locale, r: RevText, l: GuideLang): Revision[] {
+  const name = LANG_NAME[locale][l];
+  const d = (day: string, month: string) => [day, month, "2026"].join(r.sep);
+  const last = { rev: "2.2", date: d("18", "01"), note: r.servo, by: r.quality, current: false };
+  return l === SOURCE_LANG
+    ? [
+        { rev: "2.4", date: d("12", "11"), note: r.added, by: r.techManager, current: true },
+        { rev: "2.3", date: d("03", "06"), note: r.translationsApproved, by: r.techManager, current: false },
+        last,
+      ]
+    : [
+        { rev: "2.4", date: d("14", "11"), note: r.translated(name), by: r.techManager, current: true },
+        {
+          rev: "2.3",
+          date: d("03", "06"),
+          note: `${r.approved(name)}${RTL_LANGS.includes(l) ? r.rtlChecked : ""}`,
+          by: r.techManager,
+          current: false,
+        },
+        last,
+      ];
+}
+
+type Dict = {
+  sample: string;
+  guideTitle: string;
+  langGroup: string;
+  opensAs: string;
+  version: string;
+  change: string;
+  approvedBy: string;
+  inForce: string;
+  pdfNote: string;
+  assistantTitle: string;
+  askedIn: string;
+  handoff: string;
+  partsTitle: string;
+  part: string;
+  partNo: string;
+  fault: string;
+  manualRef: string;
+  partsNote: string;
+  analyticsTitle: string;
+  analyticsNote: string;
+  pct: (v: number) => string;
+  kpis: [string, string][];
+  rev: RevText;
+  distribution: { label: string; value: number }[];
+};
+
+const T: Record<Locale, Dict> = {
   tr: {
     sample: "Örnek veri",
     guideTitle: "K-420 Kullanım Kılavuzu — revizyonlar",
@@ -49,31 +111,22 @@ const T = {
     partsNote: "Bir parça seçin: teknisyen 3D modelde parçaya dokunduğunda bu bilgilerle talep oluşturur.",
     analyticsTitle: "Aylık rapor — soru dağılımı",
     analyticsNote: "Örnek rapor · Kasım 2026",
-    pct: (v: number) => `%${v}`,
+    pct: (v) => `%${v}`,
     kpis: [
       ["1.284", "Görüntülenme"],
       ["11", "Ülke"],
       ["72", "Sahada çözülen soru"],
     ],
-    revisions: (l: GuideLang): Revision[] => {
-      const name = LANG_NAME.tr[l];
-      return l === "TR"
-        ? [
-            { rev: "2.4", date: "12.11.2026", note: "E-14 tahliye adımı eklendi", by: "Teknik Müdür", current: true },
-            { rev: "2.3", date: "03.06.2026", note: "Almanca ve Fransızca çeviri onayı", by: "Teknik Müdür", current: false },
-            { rev: "2.2", date: "18.01.2026", note: "Servo bakım periyodu güncellendi", by: "Kalite Sorumlusu", current: false },
-          ]
-        : [
-            { rev: "2.4", date: "14.11.2026", note: `E-14 tahliye adımı ${name} sürüme işlendi`, by: "Teknik Müdür", current: true },
-            {
-              rev: "2.3",
-              date: "03.06.2026",
-              note: `${name} çeviri onayı${l === "AR" ? " · sağdan sola düzen kontrol edildi" : ""}`,
-              by: "Teknik Müdür",
-              current: false,
-            },
-            { rev: "2.2", date: "18.01.2026", note: "Servo bakım periyodu güncellendi", by: "Kalite Sorumlusu", current: false },
-          ];
+    rev: {
+      sep: ".",
+      added: "E-14 tahliye adımı eklendi",
+      translationsApproved: "Çeviri onayları (6 dil)",
+      translated: (name) => `E-14 tahliye adımı ${name} sürüme işlendi`,
+      approved: (name) => `${name} çeviri onayı`,
+      rtlChecked: " · sağdan sola düzen kontrol edildi",
+      servo: "Servo bakım periyodu güncellendi",
+      techManager: "Teknik Müdür",
+      quality: "Kalite Sorumlusu",
     },
     distribution: [
       { label: "4.2 Pnömatik sistem (E-14)", value: 34 },
@@ -95,7 +148,7 @@ const T = {
     pdfNote: "The offline PDF and safety sheet are regenerated for every language with every revision.",
     assistantTitle: "Service assistant — sample answer",
     askedIn: "Operator's language",
-    handoff: "If the problem persists, the request is forwarded to your service team with a summary.",
+    handoff: "If the problem persists, the request is forwarded to your service team with a summary in English.",
     partsTitle: "K-420 — part selector",
     part: "Part",
     partNo: "Part no.",
@@ -104,31 +157,22 @@ const T = {
     partsNote: "Select a part: when a technician taps it on the 3D model, a request is created with this information.",
     analyticsTitle: "Monthly report — question distribution",
     analyticsNote: "Sample report · November 2026",
-    pct: (v: number) => `${v}%`,
+    pct: (v) => `${v}%`,
     kpis: [
       ["1,284", "Views"],
       ["11", "Countries"],
       ["72", "Questions resolved on site"],
     ],
-    revisions: (l: GuideLang): Revision[] => {
-      const name = LANG_NAME.en[l];
-      return l === "TR"
-        ? [
-            { rev: "2.4", date: "12.11.2026", note: "E-14 pressure release step added", by: "Technical Manager", current: true },
-            { rev: "2.3", date: "03.06.2026", note: "German and French translations approved", by: "Technical Manager", current: false },
-            { rev: "2.2", date: "18.01.2026", note: "Servo maintenance interval updated", by: "Quality Officer", current: false },
-          ]
-        : [
-            { rev: "2.4", date: "14.11.2026", note: `E-14 pressure release step added to the ${name} version`, by: "Technical Manager", current: true },
-            {
-              rev: "2.3",
-              date: "03.06.2026",
-              note: `${name} translation approved${l === "AR" ? " · right-to-left layout checked" : ""}`,
-              by: "Technical Manager",
-              current: false,
-            },
-            { rev: "2.2", date: "18.01.2026", note: "Servo maintenance interval updated", by: "Quality Officer", current: false },
-          ];
+    rev: {
+      sep: ".",
+      added: "E-14 pressure release step added",
+      translationsApproved: "Translations approved (6 languages)",
+      translated: (name) => `E-14 pressure release step added to the ${name} version`,
+      approved: (name) => `${name} translation approved`,
+      rtlChecked: " · right-to-left layout checked",
+      servo: "Servo maintenance interval updated",
+      techManager: "Technical Manager",
+      quality: "Quality Officer",
     },
     distribution: [
       { label: "4.2 Pneumatic system (E-14)", value: 34 },
@@ -136,6 +180,191 @@ const T = {
       { label: "5.4 Servo adjustment", value: 18 },
       { label: "2.3 Installation", value: 14 },
       { label: "Other", value: 12 },
+    ],
+  },
+  // TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+  de: {
+    sample: "Beispieldaten",
+    guideTitle: "K-420 Betriebs­anleitung — Revisionen",
+    langGroup: "Sprache der Anleitung",
+    opensAs: "Titel auf dem Telefon",
+    version: "Version",
+    change: "Änderung",
+    approvedBy: "Freigegeben von",
+    inForce: "Gültig",
+    pdfNote: "Offline-PDF und Sicherheitsblatt werden bei jeder Revision für jede Sprache neu erstellt.",
+    assistantTitle: "Service­assistent — Beispielantwort",
+    askedIn: "Sprache des Bedieners",
+    handoff: "Besteht das Problem weiter, geht die Anfrage mit einer Zusammenfassung auf Deutsch an Ihr Serviceteam.",
+    partsTitle: "K-420 — Teileauswahl",
+    part: "Teil",
+    partNo: "Teile-Nr.",
+    fault: "Fehlercode",
+    manualRef: "Anleitung",
+    partsNote: "Teil auswählen: Tippt ein Techniker es im 3D-Modell an, wird mit diesen Angaben eine Anfrage erstellt.",
+    analyticsTitle: "Monatsbericht — Verteilung der Fragen",
+    analyticsNote: "Beispielbericht · November 2026",
+    pct: (v) => `${v} %`,
+    kpis: [
+      ["1.284", "Aufrufe"],
+      ["11", "Länder"],
+      ["72", "Vor Ort gelöste Fragen"],
+    ],
+    rev: {
+      sep: ".",
+      added: "Entlüftungsschritt zu E-14 ergänzt",
+      translationsApproved: "Übersetzungen freigegeben (6 Sprachen)",
+      translated: (name) => `Entlüftungsschritt zu E-14 in Sprachfassung ${name} übernommen`,
+      approved: (name) => `Übersetzung ${name} freigegeben`,
+      rtlChecked: " · Layout von rechts nach links geprüft",
+      servo: "Wartungsintervall Servo aktualisiert",
+      techManager: "Technischer Leiter",
+      quality: "Qualitätsbeauftragter",
+    },
+    distribution: [
+      { label: "4.2 Pneumatiksystem (E-14)", value: 34 },
+      { label: "3.1 Bedienpanel", value: 22 },
+      { label: "5.4 Servoeinstellung", value: 18 },
+      { label: "2.3 Aufstellung", value: 14 },
+      { label: "Sonstige", value: 12 },
+    ],
+  },
+  fr: {
+    sample: "Données d’exemple",
+    guideTitle: "Notice d’utilisation K-420 — révisions",
+    langGroup: "Langue de la notice",
+    opensAs: "Titre affiché sur le téléphone",
+    version: "Version",
+    change: "Modification",
+    approvedBy: "Approuvé par",
+    inForce: "En vigueur",
+    pdfNote: "Le PDF hors ligne et la fiche de sécurité sont régénérés pour chaque langue à chaque révision.",
+    assistantTitle: "Assistant SAV — exemple de réponse",
+    askedIn: "Langue de l’opérateur",
+    handoff: "Si le problème persiste, la demande est transmise à votre équipe SAV avec un résumé en français.",
+    partsTitle: "K-420 — sélecteur de pièces",
+    part: "Pièce",
+    partNo: "Réf. pièce",
+    fault: "Code défaut",
+    manualRef: "Notice",
+    partsNote: "Sélectionnez une pièce : lorsqu’un technicien la touche sur le modèle 3D, une demande est créée avec ces informations.",
+    analyticsTitle: "Rapport mensuel — répartition des questions",
+    analyticsNote: "Exemple de rapport · novembre 2026",
+    pct: (v) => `${v}\u202f%`,
+    kpis: [
+      ["1\u202f284", "Consultations"],
+      ["11", "Pays"],
+      ["72", "Questions résolues sur site"],
+    ],
+    rev: {
+      sep: "/",
+      added: "Étape de purge E-14 ajoutée",
+      translationsApproved: "Traductions approuvées (6 langues)",
+      translated: (name) => `Étape de purge E-14 intégrée à la version ${name}`,
+      approved: (name) => `Traduction ${name} approuvée`,
+      rtlChecked: " · mise en page de droite à gauche vérifiée",
+      servo: "Intervalle de maintenance du servo mis à jour",
+      techManager: "Directeur technique",
+      quality: "Responsable qualité",
+    },
+    distribution: [
+      { label: "4.2 Système pneumatique (E-14)", value: 34 },
+      { label: "3.1 Pupitre de commande", value: 22 },
+      { label: "5.4 Réglage du servo", value: 18 },
+      { label: "2.3 Installation", value: 14 },
+      { label: "Autres", value: 12 },
+    ],
+  },
+  it: {
+    sample: "Dati di esempio",
+    guideTitle: "Manuale d’uso K-420 — revisioni",
+    langGroup: "Lingua del manuale",
+    opensAs: "Titolo mostrato sul telefono",
+    version: "Versione",
+    change: "Modifica",
+    approvedBy: "Approvato da",
+    inForce: "In vigore",
+    pdfNote: "Il PDF offline e la scheda di sicurezza vengono rigenerati per ogni lingua a ogni revisione.",
+    assistantTitle: "Assistente di servizio — risposta di esempio",
+    askedIn: "Lingua dell’operatore",
+    handoff: "Se il problema persiste, la richiesta viene inoltrata al vostro team di assistenza con un riepilogo in italiano.",
+    partsTitle: "K-420 — selettore componenti",
+    part: "Componente",
+    partNo: "Codice",
+    fault: "Codice errore",
+    manualRef: "Manuale",
+    partsNote: "Selezionate un componente: quando un tecnico lo tocca sul modello 3D, viene creata una richiesta con queste informazioni.",
+    analyticsTitle: "Report mensile — distribuzione delle domande",
+    analyticsNote: "Report di esempio · novembre 2026",
+    pct: (v) => `${v}%`,
+    kpis: [
+      ["1.284", "Visualizzazioni"],
+      ["11", "Paesi"],
+      ["72", "Domande risolte sul posto"],
+    ],
+    rev: {
+      sep: "/",
+      added: "Aggiunto il passaggio di scarico per E-14",
+      translationsApproved: "Traduzioni approvate (6 lingue)",
+      translated: (name) => `Passaggio di scarico E-14 inserito nella versione in ${name}`,
+      approved: (name) => `Traduzione in ${name} approvata`,
+      rtlChecked: " · layout da destra a sinistra verificato",
+      servo: "Aggiornato l’intervallo di manutenzione del servo",
+      techManager: "Direttore tecnico",
+      quality: "Responsabile qualità",
+    },
+    distribution: [
+      { label: "4.2 Sistema pneumatico (E-14)", value: 34 },
+      { label: "3.1 Pannello di controllo", value: 22 },
+      { label: "5.4 Regolazione servo", value: 18 },
+      { label: "2.3 Installazione", value: 14 },
+      { label: "Altro", value: 12 },
+    ],
+  },
+  es: {
+    sample: "Datos de ejemplo",
+    guideTitle: "Manual de instrucciones K-420 — revisiones",
+    langGroup: "Idioma del manual",
+    opensAs: "Título mostrado en el teléfono",
+    version: "Versión",
+    change: "Cambio",
+    approvedBy: "Aprobado por",
+    inForce: "En vigor",
+    pdfNote: "El PDF sin conexión y la ficha de seguridad se regeneran para cada idioma en cada revisión.",
+    assistantTitle: "Asistente de servicio — respuesta de ejemplo",
+    askedIn: "Idioma del operario",
+    handoff: "Si el problema persiste, la solicitud se envía a su equipo de servicio técnico con un resumen en español.",
+    partsTitle: "K-420 — selector de piezas",
+    part: "Pieza",
+    partNo: "N.º de pieza",
+    fault: "Código de fallo",
+    manualRef: "Manual",
+    partsNote: "Seleccione una pieza: cuando un técnico la toca en el modelo 3D, se crea una solicitud con estos datos.",
+    analyticsTitle: "Informe mensual — distribución de consultas",
+    analyticsNote: "Informe de ejemplo · noviembre 2026",
+    pct: (v) => `${v} %`,
+    kpis: [
+      ["1284", "Visualizaciones"],
+      ["11", "Países"],
+      ["72", "Consultas resueltas in situ"],
+    ],
+    rev: {
+      sep: "/",
+      added: "Añadido el paso de purga para E-14",
+      translationsApproved: "Traducciones aprobadas (6 idiomas)",
+      translated: (name) => `Paso de purga E-14 incorporado a la versión en ${name}`,
+      approved: (name) => `Traducción al ${name} aprobada`,
+      rtlChecked: " · maquetación de derecha a izquierda verificada",
+      servo: "Actualizado el intervalo de mantenimiento del servo",
+      techManager: "Director técnico",
+      quality: "Responsable de calidad",
+    },
+    distribution: [
+      { label: "4.2 Sistema neumático (E-14)", value: 34 },
+      { label: "3.1 Panel de control", value: 22 },
+      { label: "5.4 Ajuste del servo", value: 18 },
+      { label: "2.3 Instalación", value: 14 },
+      { label: "Otros", value: 12 },
     ],
   },
 };
@@ -206,7 +435,7 @@ export function GuideVisual({ locale }: { locale: Locale }) {
           </tr>
         </thead>
         <tbody>
-          {t.revisions(lang).map((r) => (
+          {buildRevisions(locale, t.rev, lang).map((r) => (
             <tr key={r.rev} className="border-b border-line last:border-b-0">
               <td className="px-5 py-3 align-top">
                 <span className="font-semibold text-fg">Rev. {r.rev}</span>

@@ -25,7 +25,40 @@ const T = {
     lead: "For a machinery manufacturer the priority is regulatory compliance and service load; for a pergola or furniture manufacturer it is removing pre-sale hesitation. Mechadux is set up with a different combination of modules in each industry.",
     go: "Go to industry page",
   },
-};
+  // TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+  de: {
+    title: "Branchen",
+    description:
+      "Mechadux-Anwendungen für Hersteller von Maschinen und Anlagen, Pergolen und Outdoor-Systemen, Möbeln und HORECA-Aus­stattung sowie Medizin­produkten.",
+    h1: "Dieselbe Plattform, unterschiedliche Prioritäten je Branche",
+    lead: "Für Maschinenhersteller stehen Konformität mit den Vorschriften und die Entlastung des Service im Vordergrund; für Hersteller von Pergolen oder Möbeln geht es darum, Unsicherheiten vor dem Kauf auszuräumen. Mechadux wird in jeder Branche mit einer anderen Kombination von Modulen eingerichtet.",
+    go: "Zur Branchenseite",
+  },
+  fr: {
+    title: "Secteurs",
+    description:
+      "Applications Mechadux pour les fabricants de machines et d’équipements, de pergolas et de systèmes extérieurs, de mobilier et d’équipements HORECA, et de dispositifs médicaux.",
+    h1: "La même plateforme, des priorités différentes selon le secteur",
+    lead: "Pour un fabricant de machines, la priorité est la conformité réglementaire et la charge du service après-vente ; pour un fabricant de pergolas ou de mobilier, il s’agit de lever les hésitations avant l’achat. Mechadux est mis en place avec une combinaison de modules différente dans chaque secteur.",
+    go: "Voir la page du secteur",
+  },
+  it: {
+    title: "Settori",
+    description:
+      "Applicazioni Mechadux per costruttori di macchine e attrezzature, produttori di pergole e sistemi per esterni, di arredo e attrezzature HORECA e di dispositivi medici.",
+    h1: "La stessa piattaforma, priorità diverse per ogni settore",
+    lead: "Per un costruttore di macchine la priorità è la conformità normativa e il carico di assistenza; per un produttore di pergole o di arredo è eliminare le esitazioni prima dell’acquisto. Mechadux viene configurato con una diversa combinazione di moduli in ciascun settore.",
+    go: "Andate alla pagina del settore",
+  },
+  es: {
+    title: "Sectores",
+    description:
+      "Aplicaciones de Mechadux para fabricantes de maquinaria y equipos, pérgolas y sistemas de exterior, mobiliario y equipamiento HORECA, y productos sanitarios.",
+    h1: "La misma plataforma, prioridades distintas según el sector",
+    lead: "Para un fabricante de maquinaria, la prioridad es el cumplimiento normativo y la carga de servicio técnico; para un fabricante de pérgolas o mobiliario, es despejar las dudas antes de la compra. Mechadux se configura con una combinación de módulos distinta en cada sector.",
+    go: "Ir a la página del sector",
+  },
+} satisfies Record<Locale, { title: string; description: string; h1: string; lead: string; go: string }>;
 
 export const industriesMetadata = (l: Locale): Metadata =>
   pageMetadata(l, "industries", { title: T[l].title, description: T[l].description });

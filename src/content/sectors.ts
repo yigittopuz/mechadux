@@ -22,14 +22,13 @@ export type Sector = SectorText & {
   solutions: SolutionKey[];
 };
 
-const DATA: {
+// TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+const DATA: ({
   key: string;
   Icon: LucideIcon;
   packages: string[];
   solutions: SolutionKey[];
-  tr: SectorText;
-  en: SectorText;
-}[] = [
+} & Record<Locale, SectorText>)[] = [
   {
     key: "machinery",
     Icon: Factory,
@@ -92,6 +91,122 @@ const DATA: {
         ],
       },
       whatsapp: "Hello, we are a machinery manufacturer exporting to the EU. We would like a Mechadux demo for 2023/1230 compliance.",
+    },
+    de: {
+      slug: "maschinen-anlagenbau",
+      name: "Maschinen- und Anlagen­hersteller",
+      summary: "Konformität mit der Verordnung (EU) 2023/1230 und weniger Serviceaufwand im Ausland für Hersteller, die in die EU exportieren.",
+      title: "Dauerhaft verfügbare digitale Betriebs­anleitungen und Service­unter­stützung für Hersteller, die Maschinen in der EU vertreiben",
+      intro:
+        "Die Maschinen­verordnung (EU) 2023/1230 gilt ab dem 20. Januar 2027. Veröffentlichen Sie Ihre Betriebs­anleitung gemäß den Anforderungen an digitale Anleitungen und sorgen Sie dafür, dass wiederkehrende Servicefragen aus dem Ausland direkt vor Ort gelöst werden.",
+      challenges: [
+        "Digitale Betriebs­anleitungen müssen mindestens 10 Jahre unter derselben Adresse abrufbar bleiben.",
+        "Bediener im Ausland finden die Anleitung nicht in ihrer Sprache; einfache Störungen werden zu Serviceeinsätzen.",
+        "Revisionen erreichen die Anwender nicht; niemand weiß, welche Version im Einsatz ist.",
+      ],
+      outcomes: [
+        { title: "Konformität mit den Vorschriften", text: "Digitale Anleitung, 10-jährige Verfügbarkeit und Anforderung einer Papierfassung werden über einen einzigen QR-Code abgedeckt." },
+        { title: "Weniger Serviceeinsätze", text: "Wiederkehrende Fragen werden vor Ort mit Antworten aus der Betriebs­anleitung gelöst." },
+        { title: "Geordnete technische Unterlagen", text: "Revisionsverlauf und Sprachfassungen werden so geführt, dass sie den technischen Unterlagen beigefügt werden können." },
+        { title: "Das richtige Ersatzteil", text: "Techniker tippen im 3D-Modell auf das Bauteil und fordern es mit der korrekten Teilenummer an." },
+      ],
+      scenario: {
+        place: "Lyon, Frankreich — Verpackungs­linie",
+        steps: [
+          ["02:14", "In der Nachtschicht stoppte die Linie K-420 mit dem Fehlercode E-14."],
+          ["02:15", "Der Bediener scannte den QR-Code an der Maschine; die Anleitung öffnete sich auf Französisch."],
+          ["02:17", "Der Service­assistent gab auf Grundlage von Abschnitt 4.2 der Anleitung eine Prüfung in vier Schritten vor."],
+          ["02:26", "Der Steckverbinder wurde neu gesteckt, die Linie lief wieder an. Ein Serviceeinsatz war nicht nötig."],
+        ],
+      },
+      whatsapp: "Guten Tag, wir sind ein Maschinenhersteller mit Export in die EU. Wir möchten eine Mechadux-Demo zur Konformität mit der Verordnung (EU) 2023/1230.",
+    },
+    fr: {
+      slug: "machines-equipements",
+      name: "Fabricants de machines et d’équipements",
+      summary: "Conformité au règlement (UE) 2023/1230 et allègement du service après-vente à l’étranger pour les fabricants qui exportent vers l’UE.",
+      title: "Notices numériques pérennes et assistance technique pour les fabricants qui vendent des machines dans l’UE",
+      intro:
+        "Le règlement Machines (UE) 2023/1230 s’applique à partir du 20 janvier 2027. Publiez votre notice conformément à ses exigences relatives aux instructions numériques, et permettez de résoudre sur place les questions de service récurrentes venant de l’étranger.",
+      challenges: [
+        "Les notices numériques doivent rester accessibles à la même adresse pendant au moins 10 ans.",
+        "À l’étranger, les opérateurs ne trouvent pas la notice dans leur langue ; de simples pannes se transforment en interventions.",
+        "Les révisions n’arrivent pas jusqu’au terrain ; personne ne sait quelle version est utilisée.",
+      ],
+      outcomes: [
+        { title: "Conformité réglementaire", text: "Notice numérique, accès pendant 10 ans et demandes de version papier sont gérés via un seul QR code." },
+        { title: "Moins d’interventions", text: "Les questions récurrentes sont résolues sur place grâce à des réponses tirées de la notice." },
+        { title: "Dossier technique ordonné", text: "L’historique des révisions et les versions linguistiques sont tenus prêts à être intégrés au dossier technique." },
+        { title: "La bonne pièce de rechange", text: "Le technicien touche la pièce sur le modèle 3D et la commande avec la bonne référence." },
+      ],
+      scenario: {
+        place: "Lyon, France — ligne de conditionnement",
+        steps: [
+          ["02:14", "Pendant l’équipe de nuit, la ligne K-420 s’est arrêtée avec le code de défaut E-14."],
+          ["02:15", "L’opérateur a scanné le QR code sur la machine ; la notice s’est ouverte en français."],
+          ["02:17", "L’assistant de service a indiqué un contrôle en quatre étapes, fondé sur la section 4.2 de la notice."],
+          ["02:26", "Le connecteur a été rebranché et la ligne a redémarré. Aucune intervention n’a été demandée."],
+        ],
+      },
+      whatsapp: "Bonjour, nous sommes un fabricant de machines exportant vers l’UE. Nous souhaitons une démonstration de Mechadux pour la conformité au règlement (UE) 2023/1230.",
+    },
+    it: {
+      slug: "macchine-attrezzature",
+      name: "Costruttori di macchine e attrezzature",
+      summary: "Conformità al regolamento (UE) 2023/1230 e minore carico di assistenza all’estero per i costruttori che esportano nell’UE.",
+      title: "Istruzioni digitali sempre disponibili e supporto all’assistenza per chi vende macchine nell’UE",
+      intro:
+        "Il regolamento Macchine (UE) 2023/1230 si applica dal 20 gennaio 2027. Pubblicate il vostro manuale secondo i requisiti sulle istruzioni digitali e fate in modo che le richieste di assistenza ricorrenti dall’estero vengano risolte sul posto.",
+      challenges: [
+        "Le istruzioni digitali devono restare accessibili allo stesso indirizzo per almeno 10 anni.",
+        "All’estero l’operatore non trova il manuale nella propria lingua; guasti semplici diventano chiamate di assistenza.",
+        "Le revisioni non arrivano sul campo; nessuno sa quale versione sia in uso.",
+      ],
+      outcomes: [
+        { title: "Conformità normativa", text: "Istruzioni digitali, accesso per 10 anni e richieste di copia cartacea sono gestiti tramite un unico QR code." },
+        { title: "Meno chiamate di assistenza", text: "Le domande ricorrenti vengono risolte sul posto con risposte tratte dal manuale." },
+        { title: "Fascicolo tecnico in ordine", text: "Storico delle revisioni e versioni linguistiche sono pronti per essere inseriti nel fascicolo tecnico." },
+        { title: "Il ricambio giusto", text: "Il tecnico tocca il componente sul modello 3D e lo richiede con il codice ricambio corretto." },
+      ],
+      scenario: {
+        place: "Lione, Francia — linea di confezionamento",
+        steps: [
+          ["02:14", "Durante il turno di notte, la linea K-420 si è fermata con il codice di errore E-14."],
+          ["02:15", "L’operatore ha scansionato il QR code sulla macchina; il manuale si è aperto in francese."],
+          ["02:17", "L’assistente di servizio ha indicato un controllo in quattro passaggi, basato sulla sezione 4.2 del manuale."],
+          ["02:26", "Il connettore è stato reinserito e la linea è ripartita. Nessuna chiamata di assistenza è stata aperta."],
+        ],
+      },
+      whatsapp: "Buongiorno, siamo un costruttore di macchine che esporta nell’UE. Vorremmo una demo di Mechadux per la conformità al regolamento (UE) 2023/1230.",
+    },
+    es: {
+      slug: "maquinaria-equipos",
+      name: "Fabricantes de maquinaria y equipos",
+      summary: "Cumplimiento del Reglamento (UE) 2023/1230 y menos carga de servicio técnico en el extranjero para fabricantes que exportan a la UE.",
+      title: "Instrucciones digitales permanentes y soporte técnico para fabricantes que venden maquinaria en la UE",
+      intro:
+        "El Reglamento de Máquinas (UE) 2023/1230 se aplica a partir del 20 de enero de 2027. Publique su manual conforme a los requisitos sobre instrucciones digitales y consiga que las consultas de servicio recurrentes desde el extranjero se resuelvan in situ.",
+      challenges: [
+        "Las instrucciones digitales deben seguir accesibles en la misma dirección durante al menos 10 años.",
+        "Los operarios en el extranjero no encuentran el manual en su idioma; averías sencillas acaban en avisos de servicio técnico.",
+        "Las revisiones no llegan a planta; nadie sabe qué versión se está usando.",
+      ],
+      outcomes: [
+        { title: "Cumplimiento normativo", text: "Instrucciones digitales, acceso durante 10 años y solicitudes de copia en papel se gestionan con un único código QR." },
+        { title: "Menos avisos de servicio técnico", text: "Las consultas recurrentes se resuelven in situ con respuestas extraídas del manual." },
+        { title: "Expediente técnico ordenado", text: "El historial de revisiones y las versiones lingüísticas se mantienen listos para incorporarse al expediente técnico." },
+        { title: "El recambio correcto", text: "El técnico toca la pieza en el modelo 3D y la solicita con la referencia correcta." },
+      ],
+      scenario: {
+        place: "Lyon, Francia — línea de envasado",
+        steps: [
+          ["02:14", "Durante el turno de noche, la línea K-420 se detuvo con el código de fallo E-14."],
+          ["02:15", "El operario escaneó el código QR de la máquina; el manual se abrió en francés."],
+          ["02:17", "El asistente de servicio indicó una comprobación en cuatro pasos basada en la sección 4.2 del manual."],
+          ["02:26", "Se volvió a conectar el conector y la línea arrancó de nuevo. No fue necesario abrir un aviso de servicio técnico."],
+        ],
+      },
+      whatsapp: "Hola, somos un fabricante de maquinaria que exporta a la UE. Nos gustaría una demostración de Mechadux para el cumplimiento del Reglamento (UE) 2023/1230.",
     },
   },
   {
@@ -156,6 +271,122 @@ const DATA: {
         ],
       },
       whatsapp: "Hello, we would like a 1:1 WebAR and Mechadux demo for our pergola/outdoor products.",
+    },
+    de: {
+      slug: "pergolen-outdoor",
+      name: "Pergolen und Outdoor-Systeme",
+      summary: "Kunden sehen das Produkt in Originalgröße am eigenen Standort — dazu Montageanleitungen und Vertriebsunterstützung für Händler.",
+      title: "Weniger Zögern vor dem Kauf bei Pergolen und Outdoor-Systemen",
+      intro:
+        "Die häufigste Kundenfrage lautet, ob das Produkt passt. Lassen Sie Kunden es über einen einzigen Link im Maßstab 1:1 auf ihrer Terrasse platzieren, und stellen Sie Montage- und Wartungs­informationen über denselben QR-Code bereit.",
+      challenges: [
+        "Unsicherheit bei Maßen und Aussehen verlängert den Verkaufsprozess.",
+        "In den Ausstellungsräumen der Händler sind nicht alle Modelle und Farbvarianten zu sehen.",
+        "Montage- und Wartungs­informationen bleiben auf Papier und erreichen den Endkunden nicht.",
+      ],
+      outcomes: [
+        { title: "WebAR im Maßstab 1:1", text: "Über einen per WhatsApp erhaltenen Link platziert der Kunde das Produkt in Originalgröße an seinem eigenen Standort." },
+        { title: "Virtuelles Sortiment", text: "Händler zeigen Modelle, die nicht in der Ausstellung stehen, auf dem Tablet oder dem Smartphone des Kunden." },
+        { title: "Lead-Benachrichtigung", text: "Öffnet ein Kunde den Link und betrachtet das Produkt in AR, wird das Vertriebsteam benachrichtigt." },
+        { title: "Montageanleitung", text: "Montage- und Wartungsschritte sind über den QR-Code am Produkt in mehreren Sprachen verfügbar." },
+      ],
+      scenario: {
+        place: "Izmir, Türkei — Verkaufs­gespräch beim Händler",
+        steps: [
+          ["14:02", "Der Händler schickte per WhatsApp einen Link zu einer bioklimatischen Pergola mit 4 × 3 m."],
+          ["14:09", "Der Kunde öffnete die AR-Ansicht auf seiner Terrasse und platzierte das Produkt im Maßstab 1:1."],
+          ["14:11", "Nach der dritten Ansicht ging beim Händler eine Lead-Benachrichtigung ein."],
+          ["14:20", "Der Händler rief den Kunden an; ein Vor-Ort-Termin wurde noch für denselben Tag vereinbart."],
+        ],
+      },
+      whatsapp: "Guten Tag, wir möchten eine Demo von Mechadux und WebAR im Maßstab 1:1 für unsere Pergolen bzw. Outdoor-Produkte.",
+    },
+    fr: {
+      slug: "pergolas-exterieur",
+      name: "Pergolas et aménagements extérieurs",
+      summary: "Le client voit le produit à l’échelle réelle chez lui, avec notices de montage et appui commercial pour les revendeurs.",
+      title: "Réduire les hésitations avant l’achat pour les pergolas et aménagements extérieurs",
+      intro:
+        "La question la plus fréquente des clients : le produit va-t-il trouver sa place ? Permettez-leur de le positionner sur leur terrasse à l’échelle 1:1 à partir d’un seul lien, et mettez à disposition les informations de montage et d’entretien via le même QR code.",
+      challenges: [
+        "Les doutes sur les dimensions et l’aspect allongent le cycle de vente.",
+        "Les showrooms des revendeurs ne peuvent pas présenter tous les modèles et coloris.",
+        "Les informations de montage et d’entretien restent sur papier et n’atteignent pas l’utilisateur final.",
+      ],
+      outcomes: [
+        { title: "WebAR à l’échelle 1:1", text: "À partir d’un lien reçu sur WhatsApp, le client place le produit chez lui à l’échelle réelle." },
+        { title: "Catalogue étendu", text: "Le revendeur présente sur tablette ou sur le téléphone du client des modèles absents du showroom." },
+        { title: "Alertes prospects", text: "Lorsqu’un client ouvre le lien et consulte le produit en AR, l’équipe commerciale est prévenue." },
+        { title: "Notice de montage", text: "Les étapes de montage et d’entretien sont disponibles en plusieurs langues via le QR code apposé sur le produit." },
+      ],
+      scenario: {
+        place: "Izmir, Turquie — rendez-vous commercial chez un revendeur",
+        steps: [
+          ["14:02", "Le revendeur a envoyé via WhatsApp le lien d’une pergola bioclimatique de 4 × 3 m."],
+          ["14:09", "Le client a ouvert la vue AR sur sa terrasse et a positionné le produit à l’échelle 1:1."],
+          ["14:11", "Après la troisième consultation, une alerte prospect a été envoyée au revendeur."],
+          ["14:20", "Le revendeur a appelé le client ; une visite technique a été fixée le jour même."],
+        ],
+      },
+      whatsapp: "Bonjour, nous souhaitons une démonstration de Mechadux et du WebAR à l’échelle 1:1 pour nos pergolas et aménagements extérieurs.",
+    },
+    it: {
+      slug: "pergole-outdoor",
+      name: "Pergole e sistemi per esterni",
+      summary: "Il cliente vede il prodotto in scala reale nel proprio spazio, con istruzioni di montaggio e supporto alla vendita per i rivenditori.",
+      title: "Meno esitazioni prima dell’acquisto per pergole e sistemi per esterni",
+      intro:
+        "La domanda più frequente dei clienti è se il prodotto ci starà. Con un solo link possono posizionarlo sulla propria terrazza in scala 1:1; le informazioni di montaggio e manutenzione arrivano tramite lo stesso QR code.",
+      challenges: [
+        "I dubbi su dimensioni e aspetto allungano il ciclo di vendita.",
+        "Gli showroom dei rivenditori non possono esporre tutti i modelli e le varianti di colore.",
+        "Le informazioni di montaggio e manutenzione restano su carta e non arrivano all’utente finale.",
+      ],
+      outcomes: [
+        { title: "WebAR in scala 1:1", text: "Da un link ricevuto su WhatsApp, il cliente posiziona il prodotto nel proprio spazio in scala reale." },
+        { title: "Catalogo esteso", text: "Il rivenditore mostra su tablet o sul telefono del cliente i modelli non presenti in showroom." },
+        { title: "Segnalazione dei potenziali clienti", text: "Quando un cliente apre il link e visualizza il prodotto in AR, il team commerciale riceve una notifica." },
+        { title: "Istruzioni di montaggio", text: "Le fasi di montaggio e manutenzione sono disponibili in più lingue tramite il QR code sul prodotto." },
+      ],
+      scenario: {
+        place: "Smirne, Turchia — incontro commerciale con il rivenditore",
+        steps: [
+          ["14:02", "Il rivenditore ha inviato su WhatsApp il link di una pergola bioclimatica da 4 × 3 m."],
+          ["14:09", "Il cliente ha aperto la vista AR sulla terrazza e ha posizionato il prodotto in scala 1:1."],
+          ["14:11", "Dopo la terza visualizzazione, al rivenditore è arrivata la segnalazione di un potenziale cliente."],
+          ["14:20", "Il rivenditore ha chiamato il cliente; il sopralluogo è stato fissato per lo stesso giorno."],
+        ],
+      },
+      whatsapp: "Buongiorno, vorremmo una demo di Mechadux e del WebAR in scala 1:1 per le nostre pergole e i nostri prodotti per esterni.",
+    },
+    es: {
+      slug: "pergolas-exterior",
+      name: "Pérgolas y sistemas de exterior",
+      summary: "El cliente ve el producto a escala real en su propio espacio, con guías de montaje y apoyo comercial para distribuidores.",
+      title: "Menos dudas antes de la compra en pérgolas y sistemas de exterior",
+      intro:
+        "La pregunta más habitual del cliente es si el producto cabrá. Permita que lo coloque en su terraza a escala 1:1 desde un único enlace y ofrezca la información de montaje y mantenimiento con el mismo código QR.",
+      challenges: [
+        "Las dudas sobre medidas y aspecto alargan el ciclo de venta.",
+        "Los showrooms de los distribuidores no pueden exponer todos los modelos y colores.",
+        "La información de montaje y mantenimiento se queda en papel y no llega al usuario final.",
+      ],
+      outcomes: [
+        { title: "WebAR a escala 1:1", text: "Desde un enlace recibido por WhatsApp, el cliente coloca el producto en su propio espacio a escala real." },
+        { title: "Catálogo ampliado", text: "El distribuidor muestra en una tableta o en el móvil del cliente modelos que no están en el showroom." },
+        { title: "Avisos de clientes potenciales", text: "Cuando un cliente abre el enlace y ve el producto en AR, el equipo comercial recibe un aviso." },
+        { title: "Guía de montaje", text: "Los pasos de montaje y mantenimiento están disponibles en varios idiomas mediante el código QR del producto." },
+      ],
+      scenario: {
+        place: "Esmirna, Turquía — reunión comercial con el distribuidor",
+        steps: [
+          ["14:02", "El distribuidor envió por WhatsApp el enlace de una pérgola bioclimática de 4 × 3 m."],
+          ["14:09", "El cliente abrió la vista AR en su terraza y colocó el producto a escala 1:1."],
+          ["14:11", "Tras la tercera visualización, el distribuidor recibió un aviso de cliente potencial."],
+          ["14:20", "El distribuidor llamó al cliente; la visita técnica se concertó para ese mismo día."],
+        ],
+      },
+      whatsapp: "Hola, nos gustaría una demostración de Mechadux y de WebAR a escala 1:1 para nuestras pérgolas y productos de exterior.",
     },
   },
   {
@@ -223,6 +454,126 @@ const DATA: {
       note: "Some commercial kitchen equipment falls within the scope of the machinery legislation; confirm your product's scope with your CE consultant.",
       whatsapp: "Hello, we would like a Mechadux demo for our furniture/HORECA products.",
     },
+    de: {
+      slug: "moebel-horeca",
+      name: "Möbel und HORECA-Aus­stattung",
+      summary: "Produktpräsentation im Objektgeschäft; mehrsprachige Anleitungen und Service­unter­stützung für Großküchengeräte.",
+      title: "Eine Produktseite von der Präsentation bis zum Service für Möbel und HORECA-Aus­stattung",
+      intro:
+        "Bei Hotel-, Restaurant- und Café-Projekten wollen Entscheider das Produkt im Raum sehen, und das Personal will die Geräte sicher in seiner eigenen Sprache bedienen. Bringen Sie beides auf derselben Produktseite zusammen.",
+      challenges: [
+        "Muster und Besuche im Ausstellungsraum verlängern das Objektgeschäft.",
+        "In Großküchen ist die Personalfluktuation hoch; Bedienfehler führen zu Störungen.",
+        "Die Sprachfassungen der Anleitungen für den Export aktuell zu halten, ist aufwendig.",
+      ],
+      outcomes: [
+        { title: "Projektpräsentation", text: "Architekten und Betreiber beurteilen die Produkte im Raum im Maßstab 1:1." },
+        { title: "Schulung des Personals", text: "Bedienungs- und Reinigungsschritte öffnen sich über den QR-Code am Gerät in der Sprache des Mitarbeiters." },
+        { title: "Antworten mit Quellenangabe", text: "Fehlercodes und Wartungsfragen werden auf Grundlage des passenden Abschnitts der Anleitung beantwortet." },
+        { title: "Vorbereitet auf die Vorschriften", text: "Für Geräte im Anwendungsbereich der Maschinen­verordnung werden die Anforderungen an digitale Betriebs­anleitungen erfüllt." },
+      ],
+      scenario: {
+        place: "Antalya, Türkei — Hotelküche",
+        steps: [
+          ["06:40", "Bei der Frühstücksvorbereitung zeigte der Kombidämpfer einen Fehlercode an."],
+          ["06:41", "Der Schichtleiter scannte den QR-Code am Gerät; die Anleitung öffnete sich auf Russisch."],
+          ["06:43", "Der Service­assistent beschrieb anhand des passenden Abschnitts der Anleitung die Prüfung des Wasserfilters."],
+          ["06:50", "Der Kombidämpfer war wieder in Betrieb; ein Serviceeinsatz war nicht nötig."],
+        ],
+      },
+      note: "Ein Teil der Großküchengeräte fällt in den Anwendungsbereich des Maschinenrechts; klären Sie den Anwendungsbereich Ihres Produkts mit Ihrem CE-Berater.",
+      whatsapp: "Guten Tag, wir möchten eine Mechadux-Demo für unsere Möbel bzw. HORECA-Produkte.",
+    },
+    fr: {
+      slug: "mobilier-horeca",
+      name: "Mobilier et équipements HORECA",
+      summary: "Présentation produit pour les ventes sur projet ; notices multilingues et assistance technique pour les équipements de cuisine professionnelle.",
+      title: "Une seule page produit, de la présentation au service, pour le mobilier et les équipements HORECA",
+      intro:
+        "Dans les projets d’hôtels, de restaurants et de cafés, les décideurs veulent voir le produit en situation, et le personnel veut utiliser les équipements en toute sécurité dans sa langue. Réunissez les deux sur la même page produit.",
+      challenges: [
+        "Les échantillons et les visites de showroom ralentissent les ventes sur projet.",
+        "Le turnover est élevé dans les cuisines professionnelles ; les erreurs d’utilisation se transforment en pannes.",
+        "Tenir à jour les versions linguistiques des notices pour l’export est difficile.",
+      ],
+      outcomes: [
+        { title: "Présentation de projet", text: "Architectes et exploitants évaluent les produits dans l’espace à l’échelle 1:1." },
+        { title: "Formation du personnel", text: "Les étapes d’utilisation et de nettoyage s’ouvrent dans la langue du collaborateur via le QR code sur l’appareil." },
+        { title: "Réponses sourcées", text: "Les codes de défaut et les questions d’entretien reçoivent une réponse fondée sur la section concernée de la notice." },
+        { title: "Préparation réglementaire", text: "Les exigences relatives aux notices numériques sont remplies pour les équipements relevant du règlement Machines." },
+      ],
+      scenario: {
+        place: "Antalya, Turquie — cuisine d’hôtel",
+        steps: [
+          ["06:40", "Pendant la préparation du petit-déjeuner, le four mixte a affiché un code de défaut."],
+          ["06:41", "Le chef d’équipe a scanné le QR code sur l’appareil ; la notice s’est ouverte en russe."],
+          ["06:43", "L’assistant de service a décrit le contrôle du filtre à eau en s’appuyant sur la section concernée de la notice."],
+          ["06:50", "Le four a été remis en service ; aucune intervention n’a été nécessaire."],
+        ],
+      },
+      note: "Une partie des équipements de cuisine professionnelle relève de la législation sur les machines ; vérifiez le champ d’application pour votre produit avec votre consultant CE.",
+      whatsapp: "Bonjour, nous souhaitons une démonstration de Mechadux pour notre mobilier et nos équipements HORECA.",
+    },
+    it: {
+      slug: "arredo-horeca",
+      name: "Arredo e attrezzature HORECA",
+      summary: "Presentazione del prodotto per le vendite a progetto; manuali multilingue e supporto all’assistenza per le attrezzature da cucina professionale.",
+      title: "Un’unica pagina prodotto, dalla presentazione all’assistenza, per arredo e attrezzature HORECA",
+      intro:
+        "Nei progetti per hotel, ristoranti e caffè, chi decide vuole vedere il prodotto nell’ambiente reale, e il personale vuole usare le attrezzature in sicurezza nella propria lingua. Riunite entrambe le esigenze nella stessa pagina prodotto.",
+      challenges: [
+        "Campionature e visite in showroom rallentano le vendite a progetto.",
+        "Nelle cucine professionali il turnover del personale è alto; gli errori d’uso diventano guasti.",
+        "Mantenere aggiornate le versioni linguistiche dei manuali per l’export è complesso.",
+      ],
+      outcomes: [
+        { title: "Presentazione del progetto", text: "Architetti e gestori valutano i prodotti nell’ambiente in scala 1:1." },
+        { title: "Formazione del personale", text: "Le istruzioni d’uso e di pulizia si aprono nella lingua dell’operatore tramite il QR code sull’apparecchio." },
+        { title: "Risposte con fonte", text: "Codici di errore e domande di manutenzione ricevono risposta in base alla sezione pertinente del manuale." },
+        { title: "Preparazione normativa", text: "Per le attrezzature che rientrano nel regolamento Macchine vengono soddisfatti i requisiti sulle istruzioni digitali." },
+      ],
+      scenario: {
+        place: "Antalya, Turchia — cucina di un hotel",
+        steps: [
+          ["06:40", "Durante la preparazione della colazione, il forno combinato ha segnalato un codice di errore."],
+          ["06:41", "Il capoturno ha scansionato il QR code sull’apparecchio; il manuale si è aperto in russo."],
+          ["06:43", "L’assistente di servizio ha descritto il controllo del filtro dell’acqua in base alla sezione pertinente del manuale."],
+          ["06:50", "Il forno è tornato in funzione; non è stato necessario chiamare l’assistenza tecnica."],
+        ],
+      },
+      note: "Una parte delle attrezzature da cucina professionale rientra nella normativa macchine; verificate l’ambito di applicazione per il vostro prodotto con il vostro consulente CE.",
+      whatsapp: "Buongiorno, vorremmo una demo di Mechadux per i nostri prodotti di arredo e HORECA.",
+    },
+    es: {
+      slug: "mobiliario-horeca",
+      name: "Mobiliario y equipamiento HORECA",
+      summary: "Presentación de producto en ventas por proyecto; manuales multilingües y soporte técnico para equipos de cocina profesional.",
+      title: "Una sola página de producto, de la presentación al servicio técnico, para mobiliario y equipamiento HORECA",
+      intro:
+        "En proyectos de hoteles, restaurantes y cafeterías, quienes deciden quieren ver el producto en su ubicación, y el personal quiere usar los equipos con seguridad en su propio idioma. Reúna ambas cosas en la misma página de producto.",
+      challenges: [
+        "Las muestras y las visitas al showroom ralentizan las ventas por proyecto.",
+        "En las cocinas profesionales la rotación de personal es alta; los errores de uso acaban en averías.",
+        "Mantener al día las versiones lingüísticas de los manuales para la exportación resulta difícil.",
+      ],
+      outcomes: [
+        { title: "Presentación de proyectos", text: "Arquitectos y propietarios evalúan los productos en el espacio a escala 1:1." },
+        { title: "Formación del personal", text: "Los pasos de uso y limpieza se abren en el idioma de cada empleado mediante el código QR del equipo." },
+        { title: "Respuestas con fuente", text: "Los códigos de fallo y las consultas de mantenimiento se responden a partir de la sección correspondiente del manual." },
+        { title: "Preparación normativa", text: "Se cumplen los requisitos de instrucciones digitales para los equipos incluidos en el ámbito del Reglamento de Máquinas." },
+      ],
+      scenario: {
+        place: "Antalya, Turquía — cocina de hotel",
+        steps: [
+          ["06:40", "Durante la preparación del desayuno, el horno mixto mostró un código de fallo."],
+          ["06:41", "El jefe de turno escaneó el código QR del equipo; el manual se abrió en ruso."],
+          ["06:43", "El asistente de servicio describió la comprobación del filtro de agua a partir de la sección correspondiente del manual."],
+          ["06:50", "El horno volvió a funcionar; no hizo falta avisar al servicio técnico."],
+        ],
+      },
+      note: "Parte de los equipos de cocina profesional está incluida en el ámbito de la legislación sobre máquinas; confirme el alcance de su producto con su consultor CE.",
+      whatsapp: "Hola, nos gustaría una demostración de Mechadux para nuestros productos de mobiliario y HORECA.",
+    },
   },
   {
     key: "medical",
@@ -288,6 +639,126 @@ const DATA: {
       },
       note: "For medical devices, the rules on electronic instructions for use (eIFU) are set by Regulations (EU) 2017/745 and (EU) 2021/2226 according to the device type. Scope assessment is the manufacturer's responsibility.",
       whatsapp: "Hello, we would like a Mechadux demo for our medical devices.",
+    },
+    de: {
+      slug: "medizinprodukte",
+      name: "Hersteller von Medizin­produkten",
+      summary: "Mehrsprachige Gebrauchsanweisungen, Wartungs­informationen und Produktpräsentation für medizinisches Fachpersonal und Medizintechniker.",
+      title: "Kontrollierter, mehrsprachiger Zugriff auf Bedienungs- und Wartungs­informationen für Medizin­produkte",
+      intro:
+        "Medizintechnik-Teams brauchen schnellen und verlässlichen Zugriff auf Geräteinformationen. Veröffentlichen Sie Ihre freigegebenen Inhalte unter Revisionskontrolle, und zeigen Sie das Gerät im Vertrieb im Maßstab 1:1 in einer Klinikumgebung.",
+      challenges: [
+        "Sprachfassungen für Anwender in verschiedenen Ländern müssen aktuell und kontrolliert bleiben.",
+        "Medizintechniker brauchen vor Ort schnellen Zugriff auf Wartungs­informationen.",
+        "Im Beschaffungsprozess sollen Aufstellung und Abmessungen des Geräts vorab beurteilt werden.",
+      ],
+      outcomes: [
+        { title: "Freigegebene Inhalte", text: "Keine Übersetzung und keine Antwort wird veröffentlicht, bevor Ihr technisch Verantwortlicher sie freigegeben hat." },
+        { title: "Revisionskontrolle", text: "Die gültige Version und der Änderungsverlauf werden dokumentiert." },
+        { title: "Wartungsunterstützung", text: "Fragen von Technikern werden ausschließlich aus freigegebener Dokumentation und mit Quellenangabe beantwortet." },
+        { title: "Vertriebspräsentation", text: "Das Gerät wird im Maßstab 1:1 in einer Klinik- oder Praxisumgebung gezeigt." },
+      ],
+      scenario: {
+        place: "Düsseldorf, Deutschland — Medizintechnik eines Krankenhauses",
+        steps: [
+          ["10:05", "Vor der planmäßigen Wartung scannte der Techniker den QR-Code am Gerät."],
+          ["10:06", "Der Wartungsabschnitt öffnete sich auf Deutsch, mit Anzeige der gültigen Revision."],
+          ["10:09", "Eine Frage zum Kalibrierintervall wurde anhand des passenden Abschnitts der Anleitung beantwortet."],
+          ["10:30", "Die Wartung war abgeschlossen; eine Ersatzteilanforderung wurde mit der korrekten Teilenummer erstellt."],
+        ],
+      },
+      note: "Bei Medizin­produkten richten sich die Regeln für elektronische Gebrauchsanweisungen (eIFU) nach den Verordnungen (EU) 2017/745 und (EU) 2021/2226, abhängig von der Produktart. Die Bewertung des Anwendungsbereichs liegt in der Verantwortung des Herstellers.",
+      whatsapp: "Guten Tag, wir möchten eine Mechadux-Demo für unsere Medizin­produkte.",
+    },
+    fr: {
+      slug: "dispositifs-medicaux",
+      name: "Fabricants de dispositifs médicaux",
+      summary: "Notices multilingues, informations de maintenance et présentation produit pour les professionnels de santé et les techniciens biomédicaux.",
+      title: "Un accès contrôlé et multilingue aux informations d’utilisation et de maintenance des dispositifs médicaux",
+      intro:
+        "Les équipes biomédicales ont besoin d’un accès rapide et fiable aux informations sur les dispositifs. Publiez vos contenus validés sous contrôle des révisions et, côté commercial, présentez le dispositif à l’échelle 1:1 en environnement hospitalier.",
+      challenges: [
+        "Les versions linguistiques destinées aux utilisateurs de différents pays doivent rester à jour et maîtrisées.",
+        "Les techniciens biomédicaux ont besoin d’un accès rapide aux informations de maintenance sur place.",
+        "Lors des achats, les acheteurs veulent évaluer à l’avance l’implantation et les dimensions du dispositif.",
+      ],
+      outcomes: [
+        { title: "Contenus validés", text: "Aucune traduction ni réponse n’est publiée sans la validation de votre responsable technique." },
+        { title: "Contrôle des révisions", text: "La version en vigueur et l’historique des modifications sont enregistrés." },
+        { title: "Appui à la maintenance", text: "Les questions des techniciens reçoivent une réponse tirée uniquement de la documentation validée, avec la source indiquée." },
+        { title: "Présentation commerciale", text: "Le dispositif est présenté à l’échelle 1:1 dans un environnement d’hôpital ou de clinique." },
+      ],
+      scenario: {
+        place: "Düsseldorf, Allemagne — service biomédical d’un hôpital",
+        steps: [
+          ["10:05", "Avant une maintenance programmée, le technicien a scanné le QR code sur le dispositif."],
+          ["10:06", "La section maintenance s’est ouverte en allemand, avec la révision en vigueur."],
+          ["10:09", "Une question sur l’intervalle d’étalonnage a reçu une réponse fondée sur la section concernée de la notice."],
+          ["10:30", "La maintenance a été terminée ; une demande de pièce de rechange a été ouverte avec la bonne référence."],
+        ],
+      },
+      note: "Pour les dispositifs médicaux, les règles relatives aux notices d’utilisation électroniques (eIFU) sont fixées par les règlements (UE) 2017/745 et (UE) 2021/2226 selon le type de dispositif. L’évaluation du champ d’application relève de la responsabilité du fabricant.",
+      whatsapp: "Bonjour, nous souhaitons une démonstration de Mechadux pour nos dispositifs médicaux.",
+    },
+    it: {
+      slug: "dispositivi-medici",
+      name: "Fabbricanti di dispositivi medici",
+      summary: "Istruzioni multilingue, informazioni di manutenzione e presentazione del prodotto per professionisti sanitari e tecnici biomedicali.",
+      title: "Accesso controllato e multilingue alle informazioni d’uso e manutenzione dei dispositivi medici",
+      intro:
+        "I team di ingegneria clinica hanno bisogno di un accesso rapido e affidabile alle informazioni sui dispositivi. Pubblicate i contenuti approvati con controllo delle revisioni e, in fase di vendita, mostrate il dispositivo in scala 1:1 in un ambiente ospedaliero.",
+      challenges: [
+        "Le versioni linguistiche per gli utilizzatori nei diversi paesi devono restare aggiornate e controllate.",
+        "I tecnici biomedicali hanno bisogno di accedere rapidamente alle informazioni di manutenzione sul posto.",
+        "In fase di acquisto si vogliono valutare in anticipo collocazione e dimensioni del dispositivo.",
+      ],
+      outcomes: [
+        { title: "Contenuti approvati", text: "Nessuna traduzione o risposta viene pubblicata senza l’approvazione del vostro responsabile tecnico." },
+        { title: "Controllo delle revisioni", text: "La versione in vigore e lo storico delle modifiche vengono registrati." },
+        { title: "Supporto alla manutenzione", text: "Alle domande dei tecnici si risponde solo sulla base della documentazione approvata, citando la fonte." },
+        { title: "Presentazione commerciale", text: "Il dispositivo viene mostrato in scala 1:1 in un ambiente ospedaliero o ambulatoriale." },
+      ],
+      scenario: {
+        place: "Düsseldorf, Germania — ingegneria clinica di un ospedale",
+        steps: [
+          ["10:05", "Prima della manutenzione programmata, il tecnico ha scansionato il QR code sul dispositivo."],
+          ["10:06", "La sezione di manutenzione si è aperta in tedesco, con la revisione in vigore."],
+          ["10:09", "Una domanda sull’intervallo di taratura ha ricevuto risposta in base alla sezione pertinente del manuale."],
+          ["10:30", "La manutenzione è stata completata; la richiesta di ricambio è stata aperta con il codice corretto."],
+        ],
+      },
+      note: "Per i dispositivi medici, le regole sulle istruzioni per l’uso elettroniche (eIFU) sono stabilite dai regolamenti (UE) 2017/745 e (UE) 2021/2226 in base al tipo di dispositivo. La valutazione dell’ambito di applicazione spetta al fabbricante.",
+      whatsapp: "Buongiorno, vorremmo una demo di Mechadux per i nostri dispositivi medici.",
+    },
+    es: {
+      slug: "productos-sanitarios",
+      name: "Fabricantes de productos sanitarios",
+      summary: "Instrucciones multilingües, información de mantenimiento y presentación de producto para profesionales sanitarios y técnicos de electromedicina.",
+      title: "Acceso controlado y multilingüe a la información de uso y mantenimiento de productos sanitarios",
+      intro:
+        "Los equipos de electromedicina necesitan un acceso rápido y fiable a la información de los equipos. Publique su contenido aprobado con control de revisiones y, en la fase comercial, muestre el equipo a escala 1:1 en un entorno hospitalario.",
+      challenges: [
+        "Las versiones lingüísticas para usuarios de distintos países deben mantenerse actualizadas y controladas.",
+        "Los técnicos de electromedicina necesitan acceder rápidamente a la información de mantenimiento in situ.",
+        "Durante la compra se quiere valorar de antemano la ubicación y las dimensiones del equipo.",
+      ],
+      outcomes: [
+        { title: "Contenido aprobado", text: "Ninguna traducción ni respuesta se publica sin la aprobación de su responsable técnico." },
+        { title: "Control de revisiones", text: "Se registran la versión vigente y el historial de cambios." },
+        { title: "Soporte de mantenimiento", text: "Las consultas de los técnicos se responden solo a partir de documentación aprobada, citando la fuente." },
+        { title: "Presentación comercial", text: "El equipo se muestra a escala 1:1 en un entorno hospitalario o de clínica." },
+      ],
+      scenario: {
+        place: "Düsseldorf, Alemania — servicio de electromedicina de un hospital",
+        steps: [
+          ["10:05", "Antes del mantenimiento programado, el técnico escaneó el código QR del equipo."],
+          ["10:06", "La sección de mantenimiento se abrió en alemán, con la revisión vigente."],
+          ["10:09", "Una consulta sobre el intervalo de calibración se respondió a partir de la sección correspondiente del manual."],
+          ["10:30", "El mantenimiento finalizó; se abrió una solicitud de recambio con la referencia correcta."],
+        ],
+      },
+      note: "En los productos sanitarios, las normas sobre instrucciones de uso electrónicas (eIFU) las fijan los Reglamentos (UE) 2017/745 y (UE) 2021/2226 según el tipo de producto. La evaluación del ámbito de aplicación es responsabilidad del fabricante.",
+      whatsapp: "Hola, nos gustaría una demostración de Mechadux para nuestros productos sanitarios.",
     },
   },
 ];

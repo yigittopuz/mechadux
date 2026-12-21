@@ -100,6 +100,14 @@
     letter-spacing: var(--tracking-display);
     line-height: var(--leading-display);
     text-wrap: balance;
+    /* Uzun bileşik kelimeler (ör. Almanca "Produktdokumentation") dar ekranda taşmasın;
+       "anywhere" ızgara/flex sütununun en küçük genişliğini de kelimeye göre büyütmez */
+    overflow-wrap: anywhere;
+  }
+
+  /* Almanca başlıklarda tarayıcının heceleme sözlüğüyle tire ile bölünür */
+  :lang(de) :is(h1, h2, h3, h4) {
+    hyphens: auto;
   }
 
   /* Tıklanabilir her öğe el imleci gösterir (Tailwind v4 düğmelerde varsayılanı "default" yapar) */

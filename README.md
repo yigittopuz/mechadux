@@ -4,7 +4,7 @@ Makine ve ekipman üreticileri için 2023/1230/AB uyumlu dijital kullanım kıla
 
 **Teknoloji:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4, Framer Motion, lucide-react.
 
-**Diller:** Türkçe (varsayılan, öneksiz) ve İngilizce (`/en`). Her sayfa diğer dildeki karşılığına bağlanır; hreflang ve site haritası buna göre üretilir.
+**Diller:** Türkçe (varsayılan, öneksiz), İngilizce (`/en`), Almanca (`/de`), Fransızca (`/fr`), İtalyanca (`/it`) ve İspanyolca (`/es`). Her sayfa diğer dillerdeki karşılığına bağlanır; hreflang ve site haritası buna göre üretilir. Ürün simülatöründeki telefon site dilinde açılır; telefonda ayrıca Arapça vardır (7 dil).
 
 ## Başlarken
 
@@ -36,9 +36,11 @@ npm run dev                  # http://localhost:3000
 | `/iletisim?paket=<id>` | `/en/contact?package=<id>` | Demo/teklif formu, paket ön seçimi |
 | `/yasal/kvkk`, `/gizlilik`, `/cerez` | `/en/legal/data-protection`, `/privacy`, `/cookies` | Yasal metinler |
 
+Almanca, Fransızca, İtalyanca ve İspanyolca sayfalar aynı yapıdadır; yollar kendi dilindedir (ör. `/de/loesungen`, `/fr/offres`, `/it/contatti`, `/es/sectores/[slug]`). Tam liste: `src/i18n/config.ts` → `ROUTES`.
+
 ## İçerik nerede düzenlenir
 
-Metinlerin çoğu bileşenlerden ayrı, veri dosyalarında tutulur. Her kayıt Türkçe (`tr`) ve İngilizce (`en`) sürümüyle birlikte yazılır:
+Metinlerin çoğu bileşenlerden ayrı, veri dosyalarında tutulur. Her kayıt altı dilin hepsinde (`tr`, `en`, `de`, `fr`, `it`, `es`) yazılır:
 
 | Dosya | İçerik |
 | --- | --- |
@@ -64,9 +66,13 @@ Tasarım kuralları ve kod haritası: [`CLAUDE.md`](CLAUDE.md).
 - [ ] Mevzuat özetini (`src/content/regulation.ts`) ve sektör notlarını bir CE danışmanına teyit ettirin.
 - [ ] Sektör senaryoları, paket özellikleri, Çözüm Ortaklığı koşulları ve kurucu pilot programı metinlerini gerçek tekliflerinizle karşılaştırın.
 - [ ] Gizlilik politikasındaki platform ifadelerini (anonim istatistik, AB barındırma, servis asistanı verisi) gerçek altyapıyla doğrulayın.
-- [ ] Paket fiyatları netleşince `src/content/packages.ts`'e ekleyin. Uyum ve AI Starter paketinde "4 dil" yazıyor; sitenin geri kalanı 5 dili (TR, DE, EN, FR, AR) anlatıyor. Pakete dahil dil sayısını teklifinize göre netleştirin.
+- [ ] Paket fiyatları netleşince `src/content/packages.ts`'e ekleyin. Uyum ve AI Starter paketinde "4 dil" yazıyor; sitenin geri kalanı 7 dili (TR, EN, DE, FR, IT, ES, AR) anlatıyor. Pakete dahil dil sayısını teklifinize göre netleştirin.
 - [ ] Siteye analiz aracı, harici font, video ya da sohbet aracı eklerseniz alan adını `next.config.ts` içindeki içerik güvenlik politikasına (`CSP`) ekleyin; yoksa tarayıcı onu engeller. Çerez Politikası'nı da güncelleyin.
-- [ ] Simülatördeki Almanca, Fransızca ve Arapça metinleri (`src/components/hero/simulator/data.ts` → `PHONE`, `GUIDE`, `AI_CHAT`, `PARTS` içindeki DE, FR, AR kayıtları) ana dili o dil olan teknik çevirmenlere kontrol ettirin.
+- [ ] Simülatördeki Almanca, Fransızca, İtalyanca, İspanyolca ve Arapça metinleri (`src/components/hero/simulator/data.ts` → `PHONE`, `GUIDE`, `AI_CHAT`, `PARTS` içindeki DE, FR, IT, ES, AR kayıtları) ana dili o dil olan teknik çevirmenlere kontrol ettirin.
+- [ ] Almanca, Fransızca, İtalyanca ve İspanyolca site metinlerini (`// TODO: DE/FR/IT/ES` notlu dosyalar) ana dili o dil olan biri gözden geçirsin. İtalyanca kurumsal "voi" hitabıyla yazıldı.
+- [ ] Yasal metinlerin DE/FR/IT/ES sürümleri İngilizce taslağın çevirisidir ve KVKK'ya dayanır. AB'deki ziyaretçiler için GDPR (DSGVO/RGPD) temelli aydınlatma metni gerekiyorsa avukatınız hazırlasın.
+- [ ] DE/FR/IT/ES sayfalarının paylaşım görseli şimdilik İngilizce görseldir (`src/i18n/metadata.ts` → `OG_IMAGE`). İsterseniz her dil için ayrı görsel ekleyin.
+- [ ] Almanca başlıklardaki uzun bileşik kelimelere yumuşak tire (U+00AD) eklendi; yeni uzun Almanca başlık yazarsanız aynısını yapın.
 - [ ] İngilizce metinleri ana dili İngilizce olan biri veya hedef pazardaki bir iş ortağı gözden geçirsin; özellikle mevzuat ve yasal sayfalar.
 - [ ] İngilizce yasal metinler Türk hukukuna (KVKK) göre yazılmış taslakların çevirisidir. AB'deki ziyaretçiler için GDPR kapsamında ek bilgi gerekip gerekmediğini hukuk danışmanına sorun.
 

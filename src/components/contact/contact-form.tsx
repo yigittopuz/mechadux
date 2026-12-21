@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useActionState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { legalHref } from "@/content/legal";
+import { getLegalDocByKey, legalHref } from "@/content/legal";
 import { getPackage, getPackages } from "@/content/packages";
 import { getSectors } from "@/content/sectors";
 import { PACKAGE_PARAM, type Locale } from "@/i18n/config";
@@ -59,7 +59,100 @@ const T = {
     sending: "Sending…",
     submit: "Send request",
   },
-};
+  // TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+  de: {
+    optional: "(optional)",
+    successTitle: "Ihre Anfrage ist eingegangen",
+    successText:
+      "Unser Team meldet sich innerhalb eines Werktags bei Ihnen. Ihre Anleitung als PDF oder Produktfotos können Sie uns in der Zwischenzeit auch per WhatsApp senden.",
+    name: "Vor- und Nachname",
+    company: "Firma",
+    email: "Geschäftliche E-Mail-Adresse",
+    phone: "Telefon",
+    sector: "Branche",
+    choose: "Bitte wählen",
+    other: "Sonstige",
+    package: "Gewünschtes Paket",
+    undecided: "Noch nicht entschieden",
+    message: "Ihre Nachricht",
+    placeholder: "Angaben wie Anzahl der Produkte, Zielmärkte und aktuelles Format der Anleitung beschleunigen den Ablauf.",
+    website: "Website",
+    consentBefore: "Ich habe den ",
+    consentLink: "Datenschutz­hinweis",
+    consentAfter: " zur Verarbeitung meiner personenbezogenen Daten für die Beantwortung meiner Anfrage gelesen.",
+    sending: "Wird gesendet…",
+    submit: "Anfrage senden",
+  },
+  fr: {
+    optional: "(facultatif)",
+    successTitle: "Votre demande a bien été reçue",
+    successText:
+      "Notre équipe vous contactera sous un jour ouvré. En attendant, vous pouvez aussi nous envoyer votre notice en PDF ou des photos du produit par WhatsApp.",
+    name: "Nom et prénom",
+    company: "Entreprise",
+    email: "E-mail professionnel",
+    phone: "Téléphone",
+    sector: "Secteur",
+    choose: "Sélectionner",
+    other: "Autre",
+    package: "Offre qui vous intéresse",
+    undecided: "Pas encore décidé",
+    message: "Votre message",
+    placeholder: "Des informations comme le nombre de produits, les marchés cibles et le format actuel de vos notices accélèrent le traitement.",
+    website: "Site web",
+    consentBefore: "J’ai lu la ",
+    consentLink: "notice d’information sur la protection des données personnelles",
+    consentAfter: " relative au traitement de mes données personnelles pour répondre à ma demande.",
+    sending: "Envoi en cours…",
+    submit: "Envoyer la demande",
+  },
+  it: {
+    optional: "(facoltativo)",
+    successTitle: "Abbiamo ricevuto la vostra richiesta",
+    successText:
+      "Il nostro team vi contatterà entro un giorno lavorativo. Nel frattempo potete inviarci il manuale in PDF o le foto del prodotto anche via WhatsApp.",
+    name: "Nome e cognome",
+    company: "Azienda",
+    email: "E-mail aziendale",
+    phone: "Telefono",
+    sector: "Settore",
+    choose: "Selezionate",
+    other: "Altro",
+    package: "Pacchetto di interesse",
+    undecided: "Non ho ancora deciso",
+    message: "Il vostro messaggio",
+    placeholder: "Informazioni come numero di prodotti, mercati di destinazione e formato attuale del manuale velocizzano il processo.",
+    website: "Sito web",
+    consentBefore: "Ho letto l’",
+    consentLink: "informativa sulla protezione dei dati personali",
+    consentAfter: " relativa al trattamento dei miei dati personali per rispondere alla mia richiesta.",
+    sending: "Invio in corso…",
+    submit: "Inviate la richiesta",
+  },
+  es: {
+    optional: "(opcional)",
+    successTitle: "Hemos recibido su solicitud",
+    successText:
+      "Nuestro equipo se pondrá en contacto con usted en un día laborable. Mientras tanto, también puede enviarnos el manual en PDF o fotos del producto por WhatsApp.",
+    name: "Nombre y apellidos",
+    company: "Empresa",
+    email: "Correo electrónico corporativo",
+    phone: "Teléfono",
+    sector: "Sector",
+    choose: "Seleccione",
+    other: "Otro",
+    package: "Paquete de interés",
+    undecided: "Aún no lo he decidido",
+    message: "Su mensaje",
+    placeholder: "Datos como el número de productos, los mercados de destino y el formato actual del manual agilizan el proceso.",
+    website: "Sitio web",
+    consentBefore: "He leído el ",
+    consentLink: "aviso de protección de datos personales",
+    consentAfter: " sobre el tratamiento de mis datos personales para responder a mi solicitud.",
+    sending: "Enviando…",
+    submit: "Enviar solicitud",
+  },
+} satisfies Record<Locale, Record<string, string>>;
 
 const input =
   "mt-1.5 block w-full rounded-[5px] border border-line bg-surface px-3.5 py-2.5 text-[15.5px] text-fg outline-none transition-colors duration-200 placeholder:text-fg-muted/60 focus:border-accent focus-visible:outline-none aria-[invalid=true]:border-danger";
@@ -200,7 +293,7 @@ export function ContactForm({ locale: l, defaultPackage }: { locale: Locale; def
           />
           <span>
             {t.consentBefore}
-            <Link href={legalHref(l, l === "en" ? "data-protection" : "kvkk")} className="text-accent underline underline-offset-2">
+            <Link href={legalHref(l, getLegalDocByKey(l, "kvkk").slug)} className="text-accent underline underline-offset-2">
               {t.consentLink}
             </Link>
             {t.consentAfter}
@@ -220,7 +313,7 @@ export function ContactForm({ locale: l, defaultPackage }: { locale: Locale; def
   );
 }
 
-/** ?paket=... (EN: ?package=...) sorgu parametresiyle paket ön seçimi (Suspense içinde kullanılır). */
+/** ?paket=... (dile göre PACKAGE_PARAM: package, offre, pacchetto, paquete) sorgu parametresiyle paket ön seçimi (Suspense içinde kullanılır). */
 export function ContactFormWithParams({ locale }: { locale: Locale }) {
   const id = useSearchParams().get(PACKAGE_PARAM[locale]);
   return <ContactForm locale={locale} defaultPackage={id && getPackage(locale, id) ? id : undefined} />;

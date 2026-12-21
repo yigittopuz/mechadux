@@ -87,7 +87,160 @@ const EN: typeof TR = {
   ],
 };
 
-const T = { tr: TR, en: EN };
+// TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+const DE: typeof TR = {
+  description:
+    "Vier Mechadux-Pakete, jeweils aus einmaliger Einrichtung und 12-monatigem Abonnement: 3D-Vertriebsbeschleuniger, Compliance & AI Starter, AI Service Pro und Complete Product Hub.",
+  h1: "Mit dem Nötigen beginnen, auf demselben QR-Code erweitern",
+  lead: "Jedes Paket besteht aus einer einmaligen Einrichtung und einem 12-monatigen Abonnement. Die Preise richten sich nach der Anzahl der Produkte und Sprachen; nach Prüfung Ihres Produkts erhalten Sie ein schriftliches Angebot.",
+  pilotTitle: "Pilotprogramm für Erstkunden",
+  pilotText: "Für die ersten 5 Unternehmen gelten Pilotkonditionen für Einrichtung und Abonnement.",
+  quote: "Angebot anfordern",
+  terms: "Einrichtung + 12 Monate Abonnement",
+  included: "Enthalten",
+  notIncluded: "Nicht enthalten",
+  cmpEyebrow: "Vergleich",
+  cmpTitle: "Leistungs­umfang der Pakete",
+  cmpCaption: "Vergleich des Leistungs­umfangs der Pakete",
+  feature: "Funktion",
+  faqEyebrow: "Häufige Fragen",
+  faqTitle: "Preise und Vertrag",
+  ctaTitle: "Angebot für Ihr Produkt anfordern",
+  faq: [
+    {
+      q: "Wie werden die Preise festgelegt?",
+      a: "Jedes Paket besteht aus einer einmaligen Einrichtungsgebühr und einem 12-monatigen Abonnement. Die Einrichtungsgebühr richtet sich nach der Anzahl der Produkte, der Anzahl der Sprachen und dem Zustand Ihrer vorhandenen Dokumentation; nach Prüfung Ihres Produkts erhalten Sie ein schriftliches Angebot.",
+    },
+    {
+      q: "Können wir zwischen den Paketen wechseln?",
+      a: "Ja. Da alle Module auf demselben QR-Code und unter derselben Adresse laufen, bleiben Ihre Etiketten und Inhalte beim Wechsel in ein höheres Paket unverändert.",
+    },
+    {
+      q: "Was geschieht, wenn das Abonnement endet?",
+      a: "Sie erhalten sämtliche Inhalte als statisches HTML- und PDF-Paket. Da Ihre eigene Subdomain verwendet wird, funktionieren Ihre QR-Codes auf Ihrem eigenen Server weiter.",
+    },
+    {
+      q: "Was umfasst das Pilotprogramm für Erstkunden?",
+      a: "Für die ersten 5 Unternehmen gelten Pilotkonditionen für Einrichtung und Abonnement. Einzelheiten erhalten Sie mit dem Angebot.",
+    },
+  ],
+};
+
+const FR: typeof TR = {
+  description:
+    "Quatre offres Mechadux, chacune composée d’une mise en service unique et d’un abonnement de 12 mois : Accélérateur de ventes 3D, Compliance & AI Starter, AI Service Pro et Complete Product Hub.",
+  h1: "Commencez par l’essentiel, étendez sur le même QR code",
+  lead: "Chaque offre comprend une mise en service unique et un abonnement de 12 mois. Les prix dépendent du nombre de produits et de langues ; nous vous adressons un devis écrit après examen de votre produit.",
+  pilotTitle: "Programme pilote fondateur",
+  pilotText: "Des conditions pilotes s’appliquent à la mise en service et à l’abonnement pour les 5 premières entreprises.",
+  quote: "Demander un devis",
+  terms: "Mise en service + abonnement de 12 mois",
+  included: "Inclus",
+  notIncluded: "Non inclus",
+  cmpEyebrow: "Comparaison",
+  cmpTitle: "Contenu de chaque offre",
+  cmpCaption: "Comparaison du périmètre des offres",
+  feature: "Fonction",
+  faqEyebrow: "Questions fréquentes",
+  faqTitle: "Tarifs et contrat",
+  ctaTitle: "Obtenez un devis pour votre produit",
+  faq: [
+    {
+      q: "Comment les prix sont-ils déterminés ?",
+      a: "Chaque offre comprend des frais de mise en service uniques et un abonnement de 12 mois. Les frais de mise en service dépendent du nombre de produits, du nombre de langues et de l’état de votre documentation existante ; nous vous adressons un devis écrit après examen de votre produit.",
+    },
+    {
+      q: "Peut-on changer d’offre ?",
+      a: "Oui. Tous les modules fonctionnant sur le même QR code et à la même adresse, vos étiquettes et vos contenus restent inchangés lors du passage à une offre supérieure.",
+    },
+    {
+      q: "Que se passe-t-il à la fin de l’abonnement ?",
+      a: "L’ensemble des contenus vous est remis sous forme de paquet HTML statique et PDF. Comme votre propre sous-domaine est utilisé, vos QR codes continuent de fonctionner sur votre propre serveur.",
+    },
+    {
+      q: "Que couvre le programme pilote fondateur ?",
+      a: "Des conditions pilotes s’appliquent à la mise en service et à l’abonnement pour les 5 premières entreprises. Les détails sont communiqués au stade du devis.",
+    },
+  ],
+};
+
+const IT: typeof TR = {
+  description:
+    "Quattro pacchetti Mechadux, ciascuno composto da un’attivazione una tantum e da un abbonamento di 12 mesi: Acceleratore vendite 3D, Compliance & AI Starter, AI Service Pro e Complete Product Hub.",
+  h1: "Partite da ciò che vi serve, ampliate sullo stesso QR code",
+  lead: "Ogni pacchetto comprende un’attivazione una tantum e un abbonamento di 12 mesi. I prezzi dipendono dal numero di prodotti e di lingue; dopo aver esaminato il vostro prodotto inviamo un’offerta scritta.",
+  pilotTitle: "Programma pilota per i primi clienti",
+  pilotText: "Per le prime 5 aziende si applicano condizioni pilota su attivazione e abbonamento.",
+  quote: "Richiedete un’offerta",
+  terms: "Attivazione + abbonamento di 12 mesi",
+  included: "Incluso",
+  notIncluded: "Non incluso",
+  cmpEyebrow: "Confronto",
+  cmpTitle: "Cosa include ogni pacchetto",
+  cmpCaption: "Confronto dei contenuti dei pacchetti",
+  feature: "Funzione",
+  faqEyebrow: "Domande frequenti",
+  faqTitle: "Prezzi e contratto",
+  ctaTitle: "Richiedete un’offerta per il vostro prodotto",
+  faq: [
+    {
+      q: "Come vengono determinati i prezzi?",
+      a: "Ogni pacchetto comprende un costo di attivazione una tantum e un abbonamento di 12 mesi. Il costo di attivazione dipende dal numero di prodotti, dal numero di lingue e dallo stato della documentazione esistente; dopo aver esaminato il vostro prodotto inviamo un’offerta scritta.",
+    },
+    {
+      q: "È possibile passare da un pacchetto all’altro?",
+      a: "Sì. Poiché tutti i moduli funzionano sullo stesso QR code e allo stesso indirizzo, etichette e contenuti restano invariati quando si passa a un pacchetto superiore.",
+    },
+    {
+      q: "Cosa succede alla scadenza dell’abbonamento?",
+      a: "Tutti i contenuti vi vengono consegnati come pacchetto HTML statico e PDF. Poiché si utilizza il vostro sottodominio, i QR code continuano a funzionare sul vostro server.",
+    },
+    {
+      q: "Cosa comprende il programma pilota per i primi clienti?",
+      a: "Per le prime 5 aziende si applicano condizioni pilota su attivazione e abbonamento. I dettagli vengono comunicati in fase di offerta.",
+    },
+  ],
+};
+
+const ES: typeof TR = {
+  description:
+    "Cuatro paquetes Mechadux, cada uno con una puesta en marcha única y una suscripción de 12 meses: Acelerador de ventas 3D, Compliance & AI Starter, AI Service Pro y Complete Product Hub.",
+  h1: "Empiece por lo que necesita y amplíe sobre el mismo código QR",
+  lead: "Cada paquete consta de una puesta en marcha única y una suscripción de 12 meses. Los precios dependen del número de productos e idiomas; tras revisar su producto le enviamos un presupuesto por escrito.",
+  pilotTitle: "Programa piloto fundador",
+  pilotText: "Las 5 primeras empresas disfrutan de condiciones piloto en la puesta en marcha y la suscripción.",
+  quote: "Solicitar presupuesto",
+  terms: "Puesta en marcha + suscripción de 12 meses",
+  included: "Incluido",
+  notIncluded: "No incluido",
+  cmpEyebrow: "Comparativa",
+  cmpTitle: "Qué incluye cada paquete",
+  cmpCaption: "Comparativa del alcance de los paquetes",
+  feature: "Función",
+  faqEyebrow: "Preguntas frecuentes",
+  faqTitle: "Precios y contrato",
+  ctaTitle: "Solicite un presupuesto para su producto",
+  faq: [
+    {
+      q: "¿Cómo se determinan los precios?",
+      a: "Cada paquete consta de una tarifa única de puesta en marcha y una suscripción de 12 meses. La tarifa de puesta en marcha depende del número de productos, del número de idiomas y del estado de su documentación actual; tras revisar su producto le enviamos un presupuesto por escrito.",
+    },
+    {
+      q: "¿Podemos cambiar de paquete?",
+      a: "Sí. Como todos los módulos funcionan sobre el mismo código QR y la misma dirección, sus etiquetas y contenidos no cambian al pasar a un paquete superior.",
+    },
+    {
+      q: "¿Qué ocurre cuando finaliza la suscripción?",
+      a: "Le entregamos todo el contenido como paquete HTML estático y PDF. Como se utiliza su propio subdominio, sus códigos QR siguen funcionando en su propio servidor.",
+    },
+    {
+      q: "¿Qué incluye el programa piloto fundador?",
+      a: "Las 5 primeras empresas disfrutan de condiciones piloto en la puesta en marcha y la suscripción. Los detalles se comunican en la fase de presupuesto.",
+    },
+  ],
+};
+
+const T: Record<Locale, typeof TR> = { tr: TR, en: EN, de: DE, fr: FR, it: IT, es: ES };
 
 export const packagesMetadata = (l: Locale): Metadata =>
   pageMetadata(l, "packages", { title: UI[l].packages, description: T[l].description });

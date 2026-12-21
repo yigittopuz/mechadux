@@ -4,7 +4,7 @@
 - Marka: Mechadux (mechadux.com | qr.mechadux.com)
 - Konumlandırma: Bir "web ajansı" değil; B2B sanayi, 2027 AB Makine Emniyeti Yönetmeliği (2023/1230/AB) uyumu, kaynaklı AI teknik servis ve 3D/WebAR ürün pasaportu sunan ciddi bir endüstriyel teknoloji platformu.
 - Tasarım Dili: Kurumsal sanayi (Festo/Siemens tarzı sakin, okunur, çok sayfalı kurumsal site). Startup/AI-landing görünümünden uzak durulur.
-- Site yapısı: çok sayfalı, iki dilli. Türkçe önek almaz: `/`, `/cozumler`, `/sektorler` + `/sektorler/[slug]`, `/mevzuat-2027`, `/paketler`, `/kurumsal`, `/cozum-ortakligi`, `/iletisim`, `/yasal/[slug]`. İngilizce `/en` altında, kendi yollarıyla: `/en/solutions`, `/en/industries/[slug]`, `/en/regulation-2027`, `/en/packages`, `/en/company`, `/en/partner-program`, `/en/contact`, `/en/legal/[slug]`.
+- Site yapısı: çok sayfalı, altı dilli (TR, EN, DE, FR, IT, ES). Türkçe önek almaz: `/`, `/cozumler`, `/sektorler` + `/sektorler/[slug]`, `/mevzuat-2027`, `/paketler`, `/kurumsal`, `/cozum-ortakligi`, `/iletisim`, `/yasal/[slug]`. Diğer diller kendi öneki ve yerelleştirilmiş yollarıyla: `/en/solutions`, `/de/loesungen`, `/fr/solutions`, `/it/soluzioni`, `/es/soluciones` … (tam liste `src/i18n/config.ts` → `ROUTES`).
 
 ## KATI ANTİ-AI-SLOP YASAKLARI (İhlal Edilemez)
 1. Varsayılan Inter/Roboto/Arial fontları YASAK.
@@ -38,23 +38,25 @@
 - Yalnızca `transform` ve `opacity`; eğri `[0.22, 1, 0.36, 1]`; `prefers-reduced-motion` desteklenir.
 - Sayfalar varsayılan olarak server component; istemci JS'i yalnızca etkileşimli parçalarda (header, simülatör, form).
 
-## Çok dillilik (TR / EN)
-- Her metin iki dilde yazılır; yeni bir metin yalnızca tek dile eklenmez.
+## Çok dillilik (TR / EN / DE / FR / IT / ES)
+- Her metin altı dilde yazılır; yeni bir metin yalnızca tek dile eklenmez. DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek (TODO notları).
 - Dil yapılandırması ve yollar: `src/i18n/config.ts` (`ROUTES`, `path(key, locale, sub, hash)`). Bağlantılarda sabit yol yazılmaz, `path()` kullanılır.
-- Ortak arayüz metinleri: `src/i18n/ui.ts`. Sayfaya özel metinler görünüm dosyasının başındaki `T = { tr, en }` sözlüğündedir.
+- Ortak arayüz metinleri: `src/i18n/ui.ts`. Sayfaya özel metinler görünüm dosyasının başındaki `T` sözlüğündedir (her dil için bir anahtar).
+- Dil menüsü: `src/components/site/header.tsx` (`LangMenu` üst şeritte, `LangGrid` mobil menüde); dil adları `LOCALE_NAME`.
 - Meta veri, canonical ve hreflang: `src/i18n/metadata.ts` (`pageMetadata`). Dil geçişi: `src/i18n/switch.ts`.
-- Her dilin kendi kök düzeni var: `src/app/(tr)/layout.tsx` ve `src/app/en/layout.tsx` (ikisi de `SiteShell` kullanır). Eşleşmeyen adresler: `src/app/global-not-found.tsx`.
-- Sayfa içeriği `src/views/*.tsx` görünümlerindedir; `src/app/(tr)/**/page.tsx` ve `src/app/en/**/page.tsx` yalnızca görünümü dil parametresiyle çağırır.
+- Her dilin kendi kök düzeni var: `src/app/(tr)/layout.tsx`, `src/app/{en,de,fr,it,es}/layout.tsx` (hepsi `SiteShell` kullanır). Eşleşmeyen adresler: `src/app/global-not-found.tsx` ve her dilin `[...missing]` + `not-found.tsx`'i.
+- Bilinmeyen sektör/yasal slug'larına gerçek 404: `src/proxy.ts` (yeni dil eklenirse `matcher` listesi de güncellenir).
+- Sayfa içeriği `src/views/*.tsx` görünümlerindedir; `src/app/**/page.tsx` dosyaları yalnızca görünümü dil parametresiyle çağırır.
 
 ## Kod Haritası
 - Tasarım tokenları: `src/app/globals.css` (`@theme` — Tailwind v4, ayrı config yok). Fontlar: `src/app/fonts.ts`.
 - Ortak kabuk: `src/components/site/site-shell.tsx` (`<html lang>`, Header, Footer, MobileCta).
 - Düzen bileşenleri: `src/components/layout/` (`Container`, `Section`, `SectionHeader`, `PageHeader`, `Breadcrumb`, `CtaBand`, `Faq`).
-- İçerik verisi: `src/content/` (`solutions`, `sectors`, `packages`, `regulation`, `legal`, `nav`); her kayıt `tr` ve `en` alanı taşır. Metin değişiklikleri buradan yapılır.
+- İçerik verisi: `src/content/` (`solutions`, `sectors`, `packages`, `regulation`, `legal`, `nav`); her kayıt her dil için bir alan taşır. Metin değişiklikleri buradan yapılır.
 - Şirket bilgileri ve WhatsApp numarası: `src/lib/site.ts` (`COMPANY`, `WHATSAPP_NUMBER`). Köşeli parantezli değerler yer tutucudur.
 - İletişim formu: `src/lib/contact-action.ts` — `CONTACT_WEBHOOK_URL` ortam değişkenine JSON gönderir (gönderimde `locale` alanı bulunur).
-- Ürün simülatörü: `src/components/hero/simulator/`. Metinler `data.ts`'de: telefon dışı metinler site dilinde (`SIM[locale]`); telefon ekranının içi seçilen telefon dilinde (`PHONE`, `GUIDE`, `AI_CHAT`, `PARTS`, hepsi `Record<GuideLang>`: TR, DE, EN, FR, AR).
-- Telefon dili ziyaretçinin tarayıcı dilinden gelir (`detectLang`), desteklenmiyorsa sitenin dili; AR sağdan sola (`RTL_LANGS`). Yeni bir telefon metni beş dilin hepsine eklenir.
+- Ürün simülatörü: `src/components/hero/simulator/`. Metinler `data.ts`'de: telefon dışı metinler site dilinde (`SIM[locale]`); telefon ekranının içi seçilen telefon dilinde (`PHONE`, `GUIDE`, `AI_CHAT`, `PARTS`, hepsi `Record<GuideLang>`: TR, EN, DE, FR, IT, ES, AR).
+- Telefon, seçili site dilinde açılır (`DEFAULT_LANG[locale]`); ziyaretçi telefondan başka dil seçebilir. AR yalnızca telefon dilidir ve sağdan soladır (`RTL_LANGS`). Yeni bir telefon metni yedi dilin hepsine eklenir.
 
 ## Next.js sürüm notları
 @AGENTS.md

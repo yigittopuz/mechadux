@@ -32,7 +32,48 @@ const T = {
     fileText: "You can send your manual directly via WhatsApp.",
     fileButton: "Send via WhatsApp",
   },
-};
+  // TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+  de: {
+    title: "Kontakt und Demo-Anfrage",
+    description: "Kontaktformular, WhatsApp und Telefon für Demo-Anfragen, Angebote und allgemeine Fragen zu Mechadux.",
+    hours: "Geschäfts­zeiten",
+    h1: "Demo oder Angebot anfragen",
+    lead: "Füllen Sie das Formular aus; unser Team meldet sich innerhalb eines Werktags. Wenn Sie uns Ihre Anleitung als PDF oder ein Produktfoto senden, zeigen wir Ihnen im ersten Termin eine Demo mit Ihrem eigenen Produkt.",
+    fileTitle: "Dateien senden geht schneller",
+    fileText: "Sie können Ihre Anleitung direkt per WhatsApp senden.",
+    fileButton: "Per WhatsApp senden",
+  },
+  fr: {
+    title: "Contact et demande de démonstration",
+    description: "Formulaire de contact, WhatsApp et téléphone pour vos demandes de démonstration, de devis et vos questions sur Mechadux.",
+    hours: "Horaires",
+    h1: "Demander une démonstration ou un devis",
+    lead: "Remplissez le formulaire : notre équipe vous répond sous un jour ouvré. Si vous nous transmettez votre notice en PDF ou une photo du produit, nous vous présenterons dès le premier rendez-vous une démonstration réalisée avec votre propre produit.",
+    fileTitle: "Envoyer un fichier, c’est plus rapide",
+    fileText: "Vous pouvez nous envoyer votre notice directement par WhatsApp.",
+    fileButton: "Envoyer par WhatsApp",
+  },
+  it: {
+    title: "Contatti e richiesta demo",
+    description: "Modulo di contatto, WhatsApp e telefono per richieste di demo, preventivi e domande generali su Mechadux.",
+    hours: "Orari di lavoro",
+    h1: "Richiedete una demo o un preventivo",
+    lead: "Compilate il modulo: il nostro team vi ricontatterà entro un giorno lavorativo. Se ci inviate il manuale in PDF o una foto del prodotto, al primo incontro vi mostreremo una demo realizzata con il vostro prodotto.",
+    fileTitle: "Inviare un file è più rapido",
+    fileText: "Potete inviarci il manuale direttamente via WhatsApp.",
+    fileButton: "Inviate via WhatsApp",
+  },
+  es: {
+    title: "Contacto y solicitud de demostración",
+    description: "Formulario de contacto, WhatsApp y teléfono para solicitudes de demostración, presupuestos y consultas generales sobre Mechadux.",
+    hours: "Horario de atención",
+    h1: "Solicite una demostración o un presupuesto",
+    lead: "Rellene el formulario y nuestro equipo le responderá en un día laborable. Si nos envía el manual en PDF o una foto del producto, en la primera reunión le mostraremos una demostración hecha con su propio producto.",
+    fileTitle: "Enviar un archivo es más rápido",
+    fileText: "Puede enviarnos el manual directamente por WhatsApp.",
+    fileButton: "Enviar por WhatsApp",
+  },
+} satisfies Record<Locale, Record<string, string>>;
 
 export const contactMetadata = (l: Locale): Metadata =>
   pageMetadata(l, "contact", { title: T[l].title, description: T[l].description });

@@ -39,7 +39,56 @@ const T = {
     compare: "Compare packages",
     others: "Other industries",
   },
-};
+  // TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+  de: {
+    need: "Ausgangslage",
+    needTitle: "Was im Einsatz passiert",
+    with: "Mit Mechadux",
+    scenario: "Beispielszenario",
+    scenarioNote: "Exemplarisches Szenario; die Zeitangaben dienen nur zur Veranschaulichung.",
+    rec: "Empfohlener Aufbau",
+    recTitle: "Wichtige Module und Pakete für diese Branche",
+    modules: "Module",
+    compare: "Pakete vergleichen",
+    others: "Weitere Branchen",
+  },
+  fr: {
+    need: "Le besoin",
+    needTitle: "Ce qui se passe sur le terrain",
+    with: "Avec Mechadux",
+    scenario: "Exemple de scénario",
+    scenarioNote: "Scénario illustratif ; les horaires sont donnés à titre d’exemple.",
+    rec: "Configuration recommandée",
+    recTitle: "Modules et offres clés pour ce secteur",
+    modules: "Modules",
+    compare: "Comparer les offres",
+    others: "Autres secteurs",
+  },
+  it: {
+    need: "L’esigenza",
+    needTitle: "Cosa succede sul campo",
+    with: "Con Mechadux",
+    scenario: "Scenario di esempio",
+    scenarioNote: "Scenario illustrativo; gli orari sono indicativi.",
+    rec: "Configurazione consigliata",
+    recTitle: "Moduli e pacchetti principali per questo settore",
+    modules: "Moduli",
+    compare: "Confrontate i pacchetti",
+    others: "Altri settori",
+  },
+  es: {
+    need: "La necesidad",
+    needTitle: "Lo que ocurre sobre el terreno",
+    with: "Con Mechadux",
+    scenario: "Escenario de ejemplo",
+    scenarioNote: "Escenario ilustrativo; los horarios son orientativos.",
+    rec: "Configuración recomendada",
+    recTitle: "Módulos y paquetes clave para este sector",
+    modules: "Módulos",
+    compare: "Comparar paquetes",
+    others: "Otros sectores",
+  },
+} satisfies Record<Locale, Record<"need" | "needTitle" | "with" | "scenario" | "scenarioNote" | "rec" | "recTitle" | "modules" | "compare" | "others", string>>;
 
 export function industryMetadata(l: Locale, s: Sector): Metadata {
   const sub = Object.fromEntries(LOCALES.map((x) => [x, translateSectorSlug(s.slug, l, x)]));

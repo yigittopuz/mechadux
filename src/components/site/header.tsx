@@ -1,14 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Globe, Menu, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Globe, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Container } from "@/components/layout/container";
 import { ButtonLink } from "@/components/ui/button";
 import { getNav, type NavGroup } from "@/content/nav";
-import { path, type Locale } from "@/i18n/config";
+import { LOCALES, LOCALE_NAME, path, type Locale } from "@/i18n/config";
 import { switchLocalePath } from "@/i18n/switch";
 import { UI } from "@/i18n/ui";
 import { cn } from "@/lib/cn";
@@ -20,40 +20,118 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Diğer dile geçiş: aynı sayfanın karşılığına tam sayfa yüklemesiyle gider (her dilin kendi kök düzeni var). */
-function LangSwitch({
-  locale,
-  className,
-  onClick,
-  long,
-}: {
-  locale: Locale;
-  className?: string;
-  onClick?: () => void;
-  long?: boolean;
-}) {
+/** Dil bağlantısı: aynı sayfanın o dildeki karşılığına tam sayfa yüklemesiyle gider (her dilin kendi kök düzeni var). */
+function useLangHref(locale: Locale) {
   const pathname = usePathname();
-  const to: Locale = locale === "tr" ? "en" : "tr";
+  return (to: Locale) => switchLocalePath(pathname, locale, to);
+}
+
+/** Üst şeritteki dil menüsü: altı dil, her biri kendi adıyla. */
+function LangMenu({ locale }: { locale: Locale }) {
   const t = UI[locale];
+  const href = useLangHref(locale);
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      ref.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <a
-      href={switchLocalePath(pathname, locale, to)}
-      hrefLang={to}
-      lang={to}
-      onClick={onClick}
-      aria-label={`${t.languageLabel}: ${t.otherLanguage}`}
-      className={className}
-    >
-      <Globe className="size-3.5" strokeWidth={1.5} aria-hidden />
-      {long ? t.otherLanguage : t.otherLanguageShort}
-    </a>
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={`${t.languageLabel}: ${LOCALE_NAME[locale]}`}
+        onClick={() => setOpen((v) => !v)}
+        className="inline-flex h-9 items-center gap-1.5 text-white hover:text-white/80"
+      >
+        <Globe className="size-3.5" strokeWidth={1.5} aria-hidden />
+        {locale.toUpperCase()}
+        <ChevronDown
+          className={cn("size-3 transition-transform duration-200", open && "rotate-180")}
+          strokeWidth={1.5}
+          aria-hidden
+        />
+      </button>
+      {open && (
+        <ul
+          id={menuId}
+          className="absolute top-full right-0 mt-1 w-48 rounded-md border border-line bg-surface py-1 text-[14px] text-fg"
+        >
+          {LOCALES.map((l) => (
+            <li key={l}>
+              <a
+                href={href(l)}
+                hrefLang={l}
+                lang={l}
+                aria-current={l === locale ? "true" : undefined}
+                className={cn(
+                  "flex items-center gap-3 px-3 py-2 transition-colors duration-200 hover:bg-canvas",
+                  l === locale && "font-semibold",
+                )}
+              >
+                <span className="flex-1">{LOCALE_NAME[l]}</span>
+                {l === locale ? (
+                  <Check className="size-4 text-accent" strokeWidth={1.5} aria-hidden />
+                ) : (
+                  <span className="label-mono text-fg-muted">{l.toUpperCase()}</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** Mobil menüdeki dil seçimi: tüm diller ızgarada. */
+function LangGrid({ locale, onNavigate }: { locale: Locale; onNavigate: () => void }) {
+  const t = UI[locale];
+  const href = useLangHref(locale);
+  return (
+    <nav aria-label={t.languageLabel} className="mt-3 grid grid-cols-3 gap-2">
+      {LOCALES.map((l) => (
+        <a
+          key={l}
+          href={href(l)}
+          hrefLang={l}
+          lang={l}
+          aria-current={l === locale ? "true" : undefined}
+          onClick={onNavigate}
+          className={cn(
+            "flex h-11 items-center justify-center rounded-[5px] border text-[14px] font-medium transition-colors duration-200",
+            l === locale ? "border-fg bg-fg text-white" : "border-line text-fg hover:border-fg/40",
+          )}
+        >
+          {LOCALE_NAME[l]}
+        </a>
+      ))}
+    </nav>
   );
 }
 
 function UtilityBar({ locale }: { locale: Locale }) {
   const t = UI[locale];
   return (
-    <div className="bg-ink text-[13px] text-white/75 print:hidden">
+    <div className="relative z-[60] bg-ink text-[13px] text-white/75 print:hidden">
       <Container className="flex h-9 items-center justify-between gap-4">
         <p className="truncate">
           <span className="hidden sm:inline">{t.regulationBar(REGULATION.code[locale], REGULATION.effectiveLabel[locale])}</span>
@@ -67,20 +145,21 @@ function UtilityBar({ locale }: { locale: Locale }) {
             {t.regulationGuide}
           </Link>
         </p>
-        <div className="hidden shrink-0 items-center gap-5 md:flex">
-          {isPlaceholder(COMPANY.phone) ? (
-            <span>{COMPANY.phone}</span>
-          ) : (
-            <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} className="hover:text-white">
-              {COMPANY.phone}
-            </a>
-          )}
-          <span className="hidden h-3.5 w-px bg-white/20 xl:block" aria-hidden />
-          <span className="hidden xl:inline">{COMPANY.hours[locale]}</span>
-          <span className="h-3.5 w-px bg-white/20" aria-hidden />
-          <LangSwitch locale={locale} className="inline-flex items-center gap-1.5 text-white hover:text-white/80" />
+        <div className="flex shrink-0 items-center gap-5">
+          <div className="hidden items-center gap-5 md:flex">
+            {isPlaceholder(COMPANY.phone) ? (
+              <span>{COMPANY.phone}</span>
+            ) : (
+              <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} className="hover:text-white">
+                {COMPANY.phone}
+              </a>
+            )}
+            <span className="hidden h-3.5 w-px bg-white/20 xl:block" aria-hidden />
+            <span className="hidden xl:inline">{COMPANY.hours[locale]}</span>
+            <span className="h-3.5 w-px bg-white/20" aria-hidden />
+          </div>
+          <LangMenu locale={locale} />
         </div>
-        <LangSwitch locale={locale} className="inline-flex shrink-0 items-center gap-1.5 text-white md:hidden" />
       </Container>
     </div>
   );
@@ -294,12 +373,7 @@ export function Header({ locale }: { locale: Locale }) {
                 <ButtonLink href={contactHref} size="lg" className="mt-4 w-full" onClick={close}>
                   {t.demo}
                 </ButtonLink>
-                <LangSwitch
-                  locale={locale}
-                  long
-                  onClick={close}
-                  className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-[5px] border border-line text-[15px] font-medium text-fg"
-                />
+                <LangGrid locale={locale} onNavigate={close} />
               </Container>
             </motion.div>
           )}

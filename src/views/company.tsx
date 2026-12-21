@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/layout/cta-band";
 import { PageHeader } from "@/components/layout/page-header";
 import { Section, SectionHeader } from "@/components/layout/section";
+import { SECURITY_ANCHOR } from "@/content/nav";
 import type { Locale } from "@/i18n/config";
 import { pageMetadata } from "@/i18n/metadata";
 import { UI } from "@/i18n/ui";
@@ -37,7 +38,6 @@ const TR = {
       text: "Yönetmelik en az 10 yıllık erişim istiyor. Altyapımızı ve sözleşmelerimizi bu süreye göre kurgularız.",
     },
   ],
-  securityAnchor: "veri-guvenligi",
   secEyebrow: "Veri güvenliği",
   secTitle: "Kontrol sizde kalır: içerik, veri ve alan adı",
   secLead: "Kurumsal bilgi güvenliği ve satın alma süreçlerinde en sık sorulan üç konu.",
@@ -102,7 +102,6 @@ const EN: typeof TR = {
       text: "The Regulation requires at least 10 years of access. We design our infrastructure and contracts around that period.",
     },
   ],
-  securityAnchor: "data-security",
   secEyebrow: "Data security",
   secTitle: "You stay in control: content, data and domain",
   secLead: "The three topics raised most often in corporate information security and procurement reviews.",
@@ -141,7 +140,264 @@ const EN: typeof TR = {
   tax: "Tax office / number",
 };
 
-const T = { tr: TR, en: EN };
+// TODO: DE/FR/IT/ES metinleri anadil kontrolünden geçirilecek.
+const DE: typeof TR = {
+  title: "Unternehmen",
+  description: "Über Mechadux: unsere Arbeits­prinzipien, unser Ansatz zur Datensicherheit und unsere Unternehmensangaben.",
+  h1: "Digitale Produkt­dokumentation für Industrie­hersteller",
+  lead: "Mechadux überführt die Betriebs­anleitungen von Herstellern von Maschinen, Anlagen und langlebigen Gebrauchsgütern in eine rechtskonforme, mehrsprachige und langlebige digitale Struktur.",
+  aboutEyebrow: "Über uns",
+  aboutTitle: "Warum Mechadux",
+  storyPlaceholder:
+    "[Unternehmensgeschichte: Gründungsjahr, Industrie- und Softwareerfahrung der Gründer und der Bedarf, aus dem Mechadux entstanden ist. Wird vom Unternehmen ergänzt.]",
+  why: "Die Maschinen­verordnung (EU) 2023/1230 erlaubt die digitale Bereitstellung der Betriebs­anleitung, verlangt aber, dass sie mindestens 10 Jahre zugänglich bleibt. Mechadux wurde entwickelt, damit Hersteller diese Pflicht erfüllen können, ohne die Kontrolle abzugeben.",
+  prEyebrow: "Arbeits­prinzipien",
+  prTitle: "Wie wir arbeiten",
+  principles: [
+    {
+      title: "Konkrete Ergebnisse",
+      text: "Jede Einrichtung knüpfen wir an ein messbares Ziel: die Erfüllung einer regulatorischen Anforderung, die Zahl der Serviceanfragen, die Dauer des Vertriebszyklus.",
+    },
+    {
+      title: "Respekt vor technischen Dokumenten",
+      text: "Ihre Betriebs­anleitung ist ein technisches Dokument. Wir interpretieren ihren Inhalt nicht um; wir gliedern, übersetzen und veröffentlichen ihn mit Ihrer Freigabe.",
+    },
+    {
+      title: "Langfristiger Zugang",
+      text: "Die Verordnung verlangt mindestens 10 Jahre Zugänglichkeit. Unsere Infrastruktur und unsere Verträge sind auf diesen Zeitraum ausgelegt.",
+    },
+  ],
+  secEyebrow: "Datensicherheit",
+  secTitle: "Sie behalten die Kontrolle: Inhalte, Daten und Domain",
+  secLead: "Die drei Themen, die in Prüfungen von Informationssicherheit und Einkauf am häufigsten zur Sprache kommen.",
+  security: [
+    {
+      title: "Freigabesperre durch den Kunden",
+      text: "Keine Übersetzung, Revision und kein Inhalt des Service­assistenten wird veröffentlicht, bevor Ihr technisch Verantwortlicher ihn freigibt. Jede Änderung wird mit Name der freigebenden Person und Datum protokolliert.",
+      spec: [
+        ["Übersetzungen", "Freigegebene Version online"],
+        ["Service­assistent", "Nur aus freigegebener Anleitung"],
+        ["Änderungen", "Revisionsprotokoll und Freigebender"],
+      ],
+    },
+    {
+      title: "Daten­portabilität",
+      text: "Die Anleitungen werden auf Ihrer eigenen Subdomain (qr.ihrefirma.de) veröffentlicht. Sie können alle mehrsprachigen Inhalte jederzeit als statisches HTML- und PDF-Paket auf Ihren eigenen Server übernehmen.",
+      spec: [
+        ["Domain", "qr.ihrefirma.de"],
+        ["Export", "Statisches HTML und PDF"],
+        ["Anbieter­bindung", "Keine; die QR-Codes bleiben Ihre"],
+      ],
+    },
+    {
+      title: "Hosting in der EU und anonyme Nutzung",
+      text: "Endanwender werden nie nach Namen, Telefonnummer oder Registrierung gefragt. Die Plattform wird in Rechenzentren der Europäischen Union gemäß DSGVO und KVKK gehostet.",
+      spec: [
+        ["Hosting", "EU-Rechenzentrum"],
+        ["Endanwender", "Keine Registrierung, keine Formulare"],
+        ["Vorschriften", "DSGVO und KVKK"],
+      ],
+    },
+  ],
+  infoEyebrow: "Unternehmensangaben",
+  infoTitle: "Offizielle Angaben",
+  legalName: "Firmenname",
+  tax: "Finanzamt / Steuernummer",
+};
+
+const FR: typeof TR = {
+  title: "Entreprise",
+  description: "À propos de Mechadux : nos principes de travail, notre approche de la sécurité des données et nos informations légales.",
+  h1: "Documentation produit numérique pour les fabricants industriels",
+  lead: "Mechadux transpose les notices d’instructions des fabricants de machines, d’équipements et de biens durables dans une structure numérique conforme, multilingue et pérenne.",
+  aboutEyebrow: "À propos",
+  aboutTitle: "Pourquoi Mechadux",
+  storyPlaceholder:
+    "[Histoire de l’entreprise : année de création, expérience industrielle et logicielle des fondateurs, besoin à l’origine de Mechadux. À compléter par l’entreprise.]",
+  why: "Le règlement Machines (UE) 2023/1230 autorise la fourniture de la notice d’instructions sous forme numérique, mais exige qu’elle reste accessible pendant au moins 10 ans. Mechadux a été conçu pour que les fabricants puissent remplir cette obligation sans perdre le contrôle.",
+  prEyebrow: "Principes de travail",
+  prTitle: "Notre façon de travailler",
+  principles: [
+    {
+      title: "Des résultats concrets",
+      text: "Nous associons chaque mise en place à un objectif mesurable : respect d’une exigence réglementaire, nombre d’appels au service, durée du cycle de vente.",
+    },
+    {
+      title: "Respect des documents techniques",
+      text: "Votre notice est un document technique. Nous n’en réinterprétons pas le contenu ; nous le structurons, le traduisons et le publions avec votre approbation.",
+    },
+    {
+      title: "Un accès à long terme",
+      text: "Le règlement exige au moins 10 ans d’accès. Nous concevons notre infrastructure et nos contrats en fonction de cette durée.",
+    },
+  ],
+  secEyebrow: "Sécurité des données",
+  secTitle: "Vous gardez le contrôle : contenu, données et domaine",
+  secLead: "Les trois sujets les plus souvent abordés lors des évaluations de sécurité de l’information et des achats.",
+  security: [
+    {
+      title: "Verrou d’approbation client",
+      text: "Aucune traduction, révision ou contenu de l’assistant de service n’est publié sans l’approbation de votre responsable technique. Chaque modification est enregistrée avec le nom de l’approbateur et la date.",
+      spec: [
+        ["Traductions", "Version approuvée en ligne"],
+        ["Assistant de service", "Notice approuvée uniquement"],
+        ["Modifications", "Journal des révisions et approbateur"],
+      ],
+    },
+    {
+      title: "Portabilité des données",
+      text: "Les notices sont publiées sur votre propre sous-domaine (qr.votreentreprise.fr). Vous pouvez à tout moment récupérer l’ensemble du contenu multilingue sur votre propre serveur sous forme de paquet HTML statique et PDF.",
+      spec: [
+        ["Domaine", "qr.votreentreprise.fr"],
+        ["Export", "HTML statique et PDF"],
+        ["Dépendance", "Aucune ; les QR codes vous appartiennent"],
+      ],
+    },
+    {
+      title: "Hébergement dans l’UE et utilisation anonyme",
+      text: "L’utilisateur final n’a jamais à fournir de nom, de numéro de téléphone ni à s’inscrire. La plateforme est hébergée dans des centres de données de l’Union européenne conformément au RGPD et à la KVKK.",
+      spec: [
+        ["Hébergement", "Centre de données UE"],
+        ["Utilisateurs finaux", "Ni inscription ni formulaire"],
+        ["Réglementation", "RGPD et KVKK"],
+      ],
+    },
+  ],
+  infoEyebrow: "Informations sur l’entreprise",
+  infoTitle: "Informations légales",
+  legalName: "Raison sociale",
+  tax: "Centre des impôts / numéro fiscal",
+};
+
+const IT: typeof TR = {
+  title: "Azienda",
+  description: "Chi è Mechadux: i nostri principi di lavoro, il nostro approccio alla sicurezza dei dati e i dati societari.",
+  h1: "Documentazione digitale di prodotto per i costruttori industriali",
+  lead: "Mechadux trasferisce le istruzioni per l’uso dei costruttori di macchine, attrezzature e beni durevoli in una struttura digitale conforme, multilingue e duratura.",
+  aboutEyebrow: "Chi siamo",
+  aboutTitle: "Perché Mechadux",
+  storyPlaceholder:
+    "[Storia dell’azienda: anno di fondazione, esperienza industriale e software dei fondatori, esigenza da cui è nato Mechadux. Da completare a cura dell’azienda.]",
+  why: "Il regolamento Macchine (UE) 2023/1230 consente di fornire le istruzioni per l’uso in formato digitale, ma richiede che restino accessibili per almeno 10 anni. Mechadux è stato sviluppato perché i fabbricanti possano adempiere a questo obbligo senza rinunciare al controllo.",
+  prEyebrow: "Principi di lavoro",
+  prTitle: "Come lavoriamo",
+  principles: [
+    {
+      title: "Risultati concreti",
+      text: "Colleghiamo ogni configurazione a un obiettivo misurabile: il rispetto di un requisito normativo, il numero di chiamate all’assistenza, la durata del ciclo di vendita.",
+    },
+    {
+      title: "Rispetto per la documentazione tecnica",
+      text: "Il vostro manuale è un documento tecnico. Non ne reinterpretiamo il contenuto: lo strutturiamo, lo traduciamo e lo pubblichiamo con la vostra approvazione.",
+    },
+    {
+      title: "Accesso a lungo termine",
+      text: "Il regolamento richiede almeno 10 anni di accesso. Progettiamo infrastruttura e contratti in funzione di questo periodo.",
+    },
+  ],
+  secEyebrow: "Sicurezza dei dati",
+  secTitle: "Il controllo resta a voi: contenuti, dati e dominio",
+  secLead: "I tre temi sollevati più spesso nelle verifiche di sicurezza delle informazioni e negli acquisti aziendali.",
+  security: [
+    {
+      title: "Blocco di approvazione del cliente",
+      text: "Nessuna traduzione, revisione o contenuto dell’assistente all’assistenza viene pubblicato senza l’approvazione del vostro responsabile tecnico. Ogni modifica viene registrata con il nome di chi l’ha approvata e la data.",
+      spec: [
+        ["Traduzioni", "Online la versione approvata"],
+        ["Assistente all’assistenza", "Solo dal manuale approvato"],
+        ["Modifiche", "Registro revisioni e approvatore"],
+      ],
+    },
+    {
+      title: "Portabilità dei dati",
+      text: "I manuali vengono pubblicati sul vostro sottodominio (qr.vostraazienda.it). In qualsiasi momento potete trasferire tutti i contenuti multilingue sul vostro server come pacchetto HTML statico e PDF.",
+      spec: [
+        ["Dominio", "qr.vostraazienda.it"],
+        ["Esportazione", "HTML statico e PDF"],
+        ["Vincoli", "Nessuno; i QR code restano vostri"],
+      ],
+    },
+    {
+      title: "Hosting nell’UE e utilizzo anonimo",
+      text: "All’utente finale non vengono mai chiesti nome, numero di telefono o registrazione. La piattaforma è ospitata in data center dell’Unione europea in conformità al GDPR e alla KVKK.",
+      spec: [
+        ["Hosting", "Data center UE"],
+        ["Utenti finali", "Nessuna registrazione o modulo"],
+        ["Normative", "GDPR e KVKK"],
+      ],
+    },
+  ],
+  infoEyebrow: "Dati societari",
+  infoTitle: "Informazioni ufficiali",
+  legalName: "Ragione sociale",
+  tax: "Ufficio delle imposte / codice fiscale",
+};
+
+const ES: typeof TR = {
+  title: "Empresa",
+  description: "Sobre Mechadux: nuestros principios de trabajo, nuestro enfoque de la seguridad de datos y los datos de la empresa.",
+  h1: "Documentación digital de producto para fabricantes industriales",
+  lead: "Mechadux traslada los manuales de instrucciones de los fabricantes de maquinaria, equipos y bienes duraderos a una estructura digital conforme, multilingüe y duradera.",
+  aboutEyebrow: "Quiénes somos",
+  aboutTitle: "Por qué Mechadux",
+  storyPlaceholder:
+    "[Historia de la empresa: año de fundación, experiencia industrial y de software de los fundadores y la necesidad de la que surgió Mechadux. A completar por la empresa.]",
+  why: "El Reglamento de Máquinas (UE) 2023/1230 permite facilitar las instrucciones de uso en formato digital, pero exige que permanezcan accesibles durante al menos 10 años. Mechadux se desarrolló para que los fabricantes puedan cumplir esta obligación sin ceder el control.",
+  prEyebrow: "Principios de trabajo",
+  prTitle: "Cómo trabajamos",
+  principles: [
+    {
+      title: "Resultados concretos",
+      text: "Vinculamos cada puesta en marcha a un objetivo medible: el cumplimiento de un requisito normativo, el número de llamadas al servicio técnico, la duración del ciclo de venta.",
+    },
+    {
+      title: "Respeto por la documentación técnica",
+      text: "Su manual es un documento técnico. No reinterpretamos su contenido; lo estructuramos, lo traducimos y lo publicamos con su aprobación.",
+    },
+    {
+      title: "Acceso a largo plazo",
+      text: "El Reglamento exige al menos 10 años de acceso. Diseñamos nuestra infraestructura y nuestros contratos en función de ese plazo.",
+    },
+  ],
+  secEyebrow: "Seguridad de datos",
+  secTitle: "Usted mantiene el control: contenido, datos y dominio",
+  secLead: "Los tres temas que surgen con más frecuencia en las revisiones de seguridad de la información y de compras.",
+  security: [
+    {
+      title: "Bloqueo de aprobación del cliente",
+      text: "Ninguna traducción, revisión ni contenido del asistente de servicio se publica sin la aprobación de su responsable técnico. Cada cambio queda registrado con el nombre de quien lo aprobó y la fecha.",
+      spec: [
+        ["Traducciones", "Versión aprobada publicada"],
+        ["Asistente de servicio", "Solo desde el manual aprobado"],
+        ["Cambios", "Registro de revisiones y aprobador"],
+      ],
+    },
+    {
+      title: "Portabilidad de datos",
+      text: "Los manuales se publican en su propio subdominio (qr.suempresa.es). En cualquier momento puede llevar todo el contenido multilingüe a su propio servidor como paquete de HTML estático y PDF.",
+      spec: [
+        ["Dominio", "qr.suempresa.es"],
+        ["Exportación", "HTML estático y PDF"],
+        ["Dependencia", "Ninguna; los códigos QR son suyos"],
+      ],
+    },
+    {
+      title: "Alojamiento en la UE y uso anónimo",
+      text: "Nunca se pide al usuario final su nombre, teléfono ni un registro. La plataforma se aloja en centros de datos de la Unión Europea conforme al RGPD y la KVKK.",
+      spec: [
+        ["Alojamiento", "Centro de datos en la UE"],
+        ["Usuarios finales", "Sin registro ni formularios"],
+        ["Normativa", "RGPD y KVKK"],
+      ],
+    },
+  ],
+  infoEyebrow: "Datos de la empresa",
+  infoTitle: "Información oficial",
+  legalName: "Razón social",
+  tax: "Delegación de Hacienda / NIF",
+};
+
+const T: Record<Locale, typeof TR> = { tr: TR, en: EN, de: DE, fr: FR, it: IT, es: ES };
 
 export const companyMetadata = (l: Locale): Metadata =>
   pageMetadata(l, "company", { title: T[l].title, description: T[l].description });
@@ -186,7 +442,7 @@ export function CompanyView({ locale: l }: { locale: Locale }) {
         </ul>
       </Section>
 
-      <Section id={t.securityAnchor} aria-labelledby="security">
+      <Section id={SECURITY_ANCHOR[l]} aria-labelledby="security">
         <SectionHeader
           id="security"
           eyebrow={t.secEyebrow}
