@@ -486,9 +486,9 @@ export function HomeView({ locale: l }: { locale: Locale }) {
             </ButtonLink>
           }
         />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {getSectors(l).map((s) => (
-            <li key={s.slug}>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {getSectors(l).map((s, i) => (
+            <li key={s.slug} className={i < 2 ? "lg:col-span-3" : "sm:last:odd:col-span-2 lg:col-span-2"}>
               <Link
                 href={sectorHref(l, s)}
                 className="group flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors duration-200 hover:border-fg/30"

@@ -29,7 +29,7 @@ npm run dev                  # http://localhost:3000
 | --- | --- | --- |
 | `/` | `/en` | Ana sayfa: giriş, ürün simülatörü, mevzuat özeti, çözümler, sektörler, süreç |
 | `/cozumler` | `/en/solutions` | Dört modül: dijital kılavuz, servis asistanı, 3D parça seçici ve WebAR, saha analitiği |
-| `/sektorler/[slug]` | `/en/industries/[slug]` | Sektör dizini ve 4 sektör sayfası |
+| `/sektorler/[slug]` | `/en/industries/[slug]` | Sektör dizini ve 5 sektör sayfası |
 | `/mevzuat-2027` | `/en/regulation-2027` | 2023/1230/AB rehberi, karşılaştırma tablosu, SSS |
 | `/paketler` | `/en/packages` | Paketler, kapsam karşılaştırması, fiyatlandırma SSS |
 | `/kurumsal`, `/cozum-ortakligi` | `/en/company`, `/en/partner-program` | Hakkımızda, veri güvenliği, şirket bilgileri; ortaklık programı |
