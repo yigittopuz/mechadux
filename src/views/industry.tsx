@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Info } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/layout/cta-band";
 import { PageHeader } from "@/components/layout/page-header";
@@ -90,6 +91,8 @@ const T = {
   },
 } satisfies Record<Locale, Record<"need" | "needTitle" | "with" | "scenario" | "scenarioNote" | "rec" | "recTitle" | "modules" | "compare" | "others", string>>;
 
+const GALLERY = ["bathroom", "lobby", "kitchen"] as const;
+
 export function industryMetadata(l: Locale, s: Sector): Metadata {
   const sub = Object.fromEntries(LOCALES.map((x) => [x, translateSectorSlug(s.slug, l, x)]));
   return pageMetadata(l, "industries", { title: s.name, description: s.summary, sub });
@@ -156,6 +159,31 @@ export function IndustryView({ locale: l, sector: s }: { locale: Locale; sector:
         </div>
       </Section>
 
+      {/* Mekân görselleri */}
+      {s.gallery && (
+        <Section aria-labelledby="gallery">
+          <SectionHeader id="gallery" title={s.gallery.title} />
+          <ul className="mt-10 grid gap-6 sm:grid-cols-3">
+            {s.gallery.captions.map((c, i) => (
+              <li key={c}>
+                <figure>
+                  <Image
+                    src={`/sectors/stone/${GALLERY[i]}.webp`}
+                    alt=""
+                    width={800}
+                    height={1000}
+                    sizes="(min-width: 1280px) 400px, (min-width: 640px) 33vw, 100vw"
+                    className="h-auto w-full rounded-lg border border-line"
+                  />
+                  <figcaption className="mt-3 text-[15px] text-fg">{c}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[14px] text-fg-muted">{s.gallery.note}</p>
+        </Section>
+      )}
+
       {/* Senaryo */}
       <Section tone="muted" aria-labelledby="scenario">
         <div className="grid gap-12 lg:grid-cols-12">
@@ -186,47 +214,49 @@ export function IndustryView({ locale: l, sector: s }: { locale: Locale; sector:
       </Section>
 
       {/* Modüller ve paketler */}
-      <Section aria-labelledby="recommended">
-        <SectionHeader id="recommended" eyebrow={t.rec} title={t.recTitle} />
-        <div className="mt-12 grid gap-10 lg:grid-cols-2">
-          <div>
-            <h3 className="text-[15px] font-semibold text-fg-muted">{t.modules}</h3>
-            <ul className="mt-4 divide-y divide-line border-y border-line">
-              {solutions.map((m) => (
-                <li key={m.id}>
-                  <Link href={solutionHref(l, m)} className="group flex items-center gap-4 py-4">
-                    <m.Icon className="size-5 shrink-0 text-accent" strokeWidth={1.5} />
-                    <span className="flex-1 text-[16px] font-medium text-fg transition-colors duration-200 group-hover:text-accent">{m.name}</span>
-                    <ArrowRight className="size-4 text-fg-muted transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+      {packages.length > 0 && (
+        <Section aria-labelledby="recommended">
+          <SectionHeader id="recommended" eyebrow={t.rec} title={t.recTitle} />
+          <div className="mt-12 grid gap-10 lg:grid-cols-2">
+            <div>
+              <h3 className="text-[15px] font-semibold text-fg-muted">{t.modules}</h3>
+              <ul className="mt-4 divide-y divide-line border-y border-line">
+                {solutions.map((m) => (
+                  <li key={m.id}>
+                    <Link href={solutionHref(l, m)} className="group flex items-center gap-4 py-4">
+                      <m.Icon className="size-5 shrink-0 text-accent" strokeWidth={1.5} />
+                      <span className="flex-1 text-[16px] font-medium text-fg transition-colors duration-200 group-hover:text-accent">{m.name}</span>
+                      <ArrowRight className="size-4 text-fg-muted transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-[15px] font-semibold text-fg-muted">{UI[l].packages}</h3>
+              <ul className="mt-4 space-y-3">
+                {packages.map((p) => (
+                  <li key={p.id} className="rounded-lg border border-line p-5">
+                    <p className="text-[17px] font-semibold text-fg">{p.name}</p>
+                    <p className="mt-1 text-[14.5px] text-fg-muted">{p.who}</p>
+                  </li>
+                ))}
+              </ul>
+              <Link href={path("packages", l)} className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-accent hover:text-accent-hover">
+                {t.compare}
+                <ArrowRight className="size-4" strokeWidth={1.5} />
+              </Link>
+            </div>
           </div>
-          <div>
-            <h3 className="text-[15px] font-semibold text-fg-muted">{UI[l].packages}</h3>
-            <ul className="mt-4 space-y-3">
-              {packages.map((p) => (
-                <li key={p.id} className="rounded-lg border border-line p-5">
-                  <p className="text-[17px] font-semibold text-fg">{p.name}</p>
-                  <p className="mt-1 text-[14.5px] text-fg-muted">{p.who}</p>
-                </li>
-              ))}
-            </ul>
-            <Link href={path("packages", l)} className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-accent hover:text-accent-hover">
-              {t.compare}
-              <ArrowRight className="size-4" strokeWidth={1.5} />
-            </Link>
-          </div>
-        </div>
-      </Section>
+        </Section>
+      )}
 
       {/* Diğer sektörler */}
       <Section tone="muted" aria-labelledby="other-industries">
         <h2 id="other-industries" className="text-[22px]">
           {t.others}
         </h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((o) => (
             <li key={o.key}>
               <Link

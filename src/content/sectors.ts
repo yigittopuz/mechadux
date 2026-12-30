@@ -1,4 +1,4 @@
-import { Armchair, Factory, Stethoscope, Tent, type LucideIcon } from "lucide-react";
+import { Armchair, Factory, Layers, Stethoscope, Tent, type LucideIcon } from "lucide-react";
 import { path, type Locale } from "@/i18n/config";
 import type { SolutionKey } from "./solutions";
 
@@ -10,6 +10,8 @@ type SectorText = {
   intro: string;
   challenges: string[];
   outcomes: { title: string; text: string }[];
+  /** Mekân görselleri (`public/sectors/stone`): banyo, lobi, mutfak sırasıyla. */
+  gallery?: { title: string; captions: [string, string, string]; note: string };
   scenario: { place: string; steps: [string, string][] };
   note?: string;
   whatsapp: string;
@@ -759,6 +761,223 @@ const DATA: ({
       },
       note: "En los productos sanitarios, las normas sobre instrucciones de uso electrónicas (eIFU) las fijan los Reglamentos (UE) 2017/745 y (UE) 2021/2226 según el tipo de producto. La evaluación del ámbito de aplicación es responsabilidad del fabricante.",
       whatsapp: "Hola, nos gustaría una demostración de Mechadux para nuestros productos sanitarios.",
+    },
+  },
+  {
+    // Taş ihracatçıları makine kılavuzu paketlerini kullanmaz; kurulum ayrıca planlanır.
+    key: "stone",
+    Icon: Layers,
+    packages: [],
+    solutions: [],
+    tr: {
+      slug: "mermer-dogal-tas",
+      name: "Mermer ve Doğal Taş İhracatçıları",
+      summary: "Alıcının plakayı telefonunda, mekân içinde ve gerçek ölçekte görmesi; metraj ve teklif özetinin aynı sayfada hazırlanması.",
+      title: "Stok plakanız, alıcınızın telefonunda mekândaki haliyle açılsın",
+      intro:
+        "Alıcınız plakadaki QR kodu okutur ya da bağlantıya dokunur. Plakayı kelebek dizilimde ve mekânda görür, kaç plaka gerektiğini hesaplar, teklif ister. Uygulama indirmez.",
+      challenges: [
+        "Plaka fotoğrafı, damarın duvarda veya tezgâhta nasıl duracağını göstermez; alıcı karar vermeden numune ve ek görsel ister.",
+        "Metraj, fire ve plaka sayısı yazışmayla netleşir; her düzeltme yeni bir tur açar.",
+        "Fuarda beğenilen plakanın lot ve ölçü bilgisi, alıcı ülkesine döndüğünde elinde olmaz.",
+      ],
+      outcomes: [
+        { title: "Mekânda görünüm", text: "Plaka düz, 2'li veya 4'lü kelebek dizilimde; banyo, otel lobisi ve mutfak adasında gerçek ölçüsüyle görünür." },
+        { title: "Plaka hesabı", text: "Alıcı metrekare ya da en × boy girer; fire dahil plaka sayısını, tahmini tutarı ve stok yeterliliğini görür." },
+        { title: "Hazır teklif özeti", text: "Tek sayfalık A4 özet yazdırılır ya da WhatsApp ve e-postayla gönderilir. Alıcıdan ad veya telefon istenmez." },
+        { title: "Her lota kendi QR kodu", text: "Koddan o lotun dokusu, ölçüsü, kalınlığı ve stoğu açılır. Sayfa Türkçe, İngilizce ve Arapçadır." },
+      ],
+      gallery: {
+        title: "Aynı plaka, projedeki yerinde",
+        captions: ["Banyo, 2'li kelebek dizilim", "Otel lobisi, 4'lü kelebek dizilim", "Mutfak adası, düz dizilim"],
+        note: "Görseller kurgusal örnek plakalarla hazırlanmış bilgisayar çizimleridir.",
+      },
+      scenario: {
+        place: "Verona, İtalya — doğal taş fuarı",
+        steps: [
+          ["11:20", "Dubaili mimar standdaki plakanın QR kodunu okuttu; sayfa Arapça açıldı."],
+          ["11:22", "Plakayı 2'li kelebek dizilimde otel lobisi görünümünde inceledi."],
+          ["11:24", "45,5 m² alan ve %20 fire girdi; 10 plaka, toplam 57 m² gerektiğini gördü."],
+          ["11:26", "Lot numarası ve metrajın yazılı olduğu özeti WhatsApp'tan ihracatçıya gönderdi."],
+        ],
+      },
+      note: "Teklif özeti tahminidir ve üzerinde böyle yazar; proforma faturayı ihracatçı düzenler. Kendi stokunuzla kurulum pilot çalışma olarak planlanır.",
+      whatsapp: "Merhaba, mermer ve doğal taş ihraç ediyoruz. Plaka showroom'u için Mechadux demosu istiyoruz.",
+    },
+    en: {
+      slug: "marble-natural-stone",
+      name: "Marble and Natural Stone Exporters",
+      summary: "Buyers see the slab at true scale in a room on their phone, and work out quantities and a quote summary on the same page.",
+      title: "Your stock slabs, shown in place on the buyer's phone",
+      intro:
+        "The buyer scans the QR code on the slab or taps a link, sees the slab bookmatched and in a room, works out how many slabs are needed and requests a quote. No app to install.",
+      challenges: [
+        "A slab photo does not show how the veins will look on a wall or worktop; buyers ask for samples and more images before deciding.",
+        "Area, waste and slab count are settled by message, and every correction starts another round.",
+        "The lot and size details of a slab seen at a fair are no longer at hand once the buyer is back home.",
+      ],
+      outcomes: [
+        { title: "Seen in place", text: "The slab appears at true size in straight, bookmatch or 4-way layouts in a bathroom, a hotel lobby and on a kitchen island." },
+        { title: "Slab calculation", text: "Buyers enter square metres or width × length and see the slab count including waste, an estimated total and whether stock is sufficient." },
+        { title: "Quote summary ready to send", text: "A one-page A4 summary can be printed or sent by WhatsApp or email. Buyers are not asked for a name or phone number." },
+        { title: "A QR code for every lot", text: "The code opens the texture, size, thickness and stock of that lot. The page is available in Turkish, English and Arabic." },
+      ],
+      gallery: {
+        title: "The same slab, where it will be used",
+        captions: ["Bathroom, bookmatch", "Hotel lobby, 4-way match", "Kitchen island, straight layout"],
+        note: "Images are computer renderings made with fictional sample slabs.",
+      },
+      scenario: {
+        place: "Verona, Italy — natural stone fair",
+        steps: [
+          ["11:20", "An architect from Dubai scanned the QR code on a slab at the stand; the page opened in Arabic."],
+          ["11:22", "The architect viewed the slab bookmatched in the hotel lobby setting."],
+          ["11:24", "Entering 45.5 m² and 20% waste showed that 10 slabs, 57 m² in total, were needed."],
+          ["11:26", "The summary with the lot number and quantities was sent to the exporter on WhatsApp."],
+        ],
+      },
+      note: "The quote summary is an estimate and says so; the exporter issues the proforma invoice. Set-up with your own stock is planned as a pilot project.",
+      whatsapp: "Hello, we export marble and natural stone. We would like a Mechadux demo of the slab showroom.",
+    },
+    de: {
+      slug: "marmor-naturstein",
+      name: "Marmor- und Naturstein-Exporteure",
+      summary: "Käufer sehen die Platte maßstabsgetreu im Raum auf ihrem Smartphone und ermitteln Menge und Angebots­übersicht auf derselben Seite.",
+      title: "Ihre Lagerplatten auf dem Smartphone des Käufers, direkt im Raum gezeigt",
+      intro:
+        "Der Käufer scannt den QR-Code an der Platte oder öffnet einen Link. Er sieht die Platte gespiegelt verlegt und im Raum, ermittelt die benötigte Plattenzahl und fordert ein Angebot an. Eine App ist nicht nötig.",
+      challenges: [
+        "Ein Plattenfoto zeigt nicht, wie die Maserung an der Wand oder auf der Arbeitsplatte wirkt; Käufer verlangen vor der Entscheidung Muster und weitere Bilder.",
+        "Fläche, Verschnitt und Plattenzahl werden per Nachricht geklärt; jede Korrektur löst eine neue Runde aus.",
+        "Charge und Maße einer auf der Messe gesehenen Platte sind nicht mehr zur Hand, wenn der Käufer wieder zu Hause ist.",
+      ],
+      outcomes: [
+        { title: "Ansicht im Raum", text: "Die Platte erscheint in Originalgröße, gerade, 2-fach oder 4-fach gespiegelt, im Bad, in der Hotellobby und an der Kücheninsel." },
+        { title: "Plattenberechnung", text: "Käufer geben Quadratmeter oder Breite × Länge ein und sehen Plattenzahl mit Verschnitt, geschätzten Gesamtpreis und ob der Bestand reicht." },
+        { title: "Fertige Angebots­übersicht", text: "Eine einseitige A4-Übersicht lässt sich drucken oder per WhatsApp und E-Mail senden. Name oder Telefonnummer werden nicht abgefragt." },
+        { title: "Ein QR-Code pro Charge", text: "Der Code öffnet Textur, Maße, Stärke und Bestand der Charge. Die Seite gibt es auf Türkisch, Englisch und Arabisch." },
+      ],
+      gallery: {
+        title: "Dieselbe Platte am späteren Einsatzort",
+        captions: ["Bad, 2-fach gespiegelt", "Hotellobby, 4-fach gespiegelt", "Kücheninsel, gerade Verlegung"],
+        note: "Die Bilder sind Computergrafiken mit fiktiven Musterplatten.",
+      },
+      scenario: {
+        place: "Verona, Italien — Naturstein­messe",
+        steps: [
+          ["11:20", "Ein Architekturbüro aus Dubai scannte am Stand den QR-Code einer Platte; die Seite öffnete sich auf Arabisch."],
+          ["11:22", "Die Platte wurde 2-fach gespiegelt in der Hotellobby betrachtet."],
+          ["11:24", "Nach Eingabe von 45,5 m² und 20 % Verschnitt wurden 10 Platten mit insgesamt 57 m² angezeigt."],
+          ["11:26", "Die Übersicht mit Chargennummer und Mengen ging per WhatsApp an den Exporteur."],
+        ],
+      },
+      note: "Die Angebots­übersicht ist eine Schätzung und als solche gekennzeichnet; die Proforma-Rechnung stellt der Exporteur aus. Die Einrichtung mit Ihrem eigenen Bestand wird als Pilotprojekt geplant.",
+      whatsapp: "Guten Tag, wir exportieren Marmor und Naturstein. Wir möchten eine Mechadux-Demo des Platten-Showrooms.",
+    },
+    fr: {
+      slug: "marbre-pierre-naturelle",
+      name: "Exportateurs de marbre et de pierre naturelle",
+      summary: "L’acheteur voit la tranche à l’échelle réelle dans une pièce, sur son téléphone, puis calcule les quantités et prépare un récapitulatif sur la même page.",
+      title: "Vos tranches en stock, mises en situation sur le téléphone de l’acheteur",
+      intro:
+        "L’acheteur scanne le QR code de la tranche ou ouvre un lien. Il voit la tranche en livre ouvert et dans une pièce, calcule le nombre de tranches nécessaires et demande un devis. Aucune application à installer.",
+      challenges: [
+        "La photo d’une tranche ne montre pas le rendu des veines sur un mur ou un plan de travail ; l’acheteur demande des échantillons et d’autres images avant de décider.",
+        "Surface, chutes et nombre de tranches se règlent par messages ; chaque correction relance un échange.",
+        "De retour chez lui, l’acheteur n’a plus sous la main le lot et les dimensions de la tranche vue au salon.",
+      ],
+      outcomes: [
+        { title: "Mise en situation", text: "La tranche apparaît à sa taille réelle, en pose droite, en livre ouvert ou en double livre ouvert, dans une salle de bains, un hall d’hôtel et sur un îlot de cuisine." },
+        { title: "Calcul des tranches", text: "L’acheteur saisit des mètres carrés ou largeur × longueur et voit le nombre de tranches, chutes comprises, le total estimé et si le stock suffit." },
+        { title: "Récapitulatif prêt à envoyer", text: "Un récapitulatif A4 d’une page s’imprime ou s’envoie par WhatsApp ou e-mail. Ni nom ni téléphone ne sont demandés à l’acheteur." },
+        { title: "Un QR code par lot", text: "Le code ouvre la texture, les dimensions, l’épaisseur et le stock du lot. La page existe en turc, en anglais et en arabe." },
+      ],
+      gallery: {
+        title: "La même tranche, là où elle sera posée",
+        captions: ["Salle de bains, livre ouvert", "Hall d’hôtel, double livre ouvert", "Îlot de cuisine, pose droite"],
+        note: "Images de synthèse réalisées avec des tranches d’exemple fictives.",
+      },
+      scenario: {
+        place: "Vérone, Italie — salon de la pierre naturelle",
+        steps: [
+          ["11:20", "Un cabinet d’architectes de Dubaï a scanné le QR code d’une tranche sur le stand ; la page s’est ouverte en arabe."],
+          ["11:22", "La tranche a été examinée en livre ouvert dans le décor « hall d’hôtel »."],
+          ["11:24", "Avec 45,5 m² et 20 % de chutes, la page a indiqué 10 tranches, soit 57 m² au total."],
+          ["11:26", "Le récapitulatif, avec numéro de lot et quantités, a été envoyé à l’exportateur par WhatsApp."],
+        ],
+      },
+      note: "Le récapitulatif est une estimation et le précise ; la facture proforma est établie par l’exportateur. La mise en place avec votre propre stock est planifiée sous forme de projet pilote.",
+      whatsapp: "Bonjour, nous exportons du marbre et de la pierre naturelle. Nous souhaitons une démonstration du showroom de tranches Mechadux.",
+    },
+    it: {
+      slug: "marmo-pietra-naturale",
+      name: "Esportatori di marmo e pietra naturale",
+      summary: "L’acquirente vede la lastra in scala reale in un ambiente, sul proprio telefono, e nella stessa pagina calcola quantità e riepilogo dell’offerta.",
+      title: "Le vostre lastre a magazzino, ambientate sul telefono dell’acquirente",
+      intro:
+        "L’acquirente scansiona il QR code della lastra o apre un link. Vede la lastra a macchia aperta e in un ambiente, calcola quante lastre servono e richiede un’offerta. Nessuna app da installare.",
+      challenges: [
+        "La foto di una lastra non mostra come appariranno le venature su una parete o un piano; prima di decidere l’acquirente chiede campioni e altre immagini.",
+        "Superficie, sfrido e numero di lastre si definiscono per messaggio; ogni correzione apre un nuovo giro.",
+        "Tornato nel proprio paese, l’acquirente non ha più a portata di mano lotto e misure della lastra vista in fiera.",
+      ],
+      outcomes: [
+        { title: "Vista ambientata", text: "La lastra appare a misura reale, in posa dritta, a macchia aperta o a macchia aperta a quattro, in un bagno, nella hall di un hotel e su un’isola cucina." },
+        { title: "Calcolo delle lastre", text: "L’acquirente inserisce i metri quadrati o larghezza × lunghezza e vede il numero di lastre con lo sfrido, il totale stimato e se la scorta è sufficiente." },
+        { title: "Riepilogo pronto da inviare", text: "Il riepilogo A4 di una pagina si stampa o si invia via WhatsApp o e-mail. All’acquirente non si chiedono nome o telefono." },
+        { title: "Un QR code per ogni lotto", text: "Il codice apre texture, misure, spessore e disponibilità del lotto. La pagina è in turco, inglese e arabo." },
+      ],
+      gallery: {
+        title: "La stessa lastra, dove verrà posata",
+        captions: ["Bagno, macchia aperta", "Hall di hotel, macchia aperta a quattro", "Isola cucina, posa dritta"],
+        note: "Le immagini sono rendering realizzati con lastre di esempio fittizie.",
+      },
+      scenario: {
+        place: "Verona, Italia — fiera della pietra naturale",
+        steps: [
+          ["11:20", "Uno studio di architettura di Dubai ha scansionato il QR code di una lastra allo stand; la pagina si è aperta in arabo."],
+          ["11:22", "La lastra è stata osservata a macchia aperta nella hall dell’hotel."],
+          ["11:24", "Con 45,5 m² e il 20% di sfrido, la pagina ha indicato 10 lastre, 57 m² in totale."],
+          ["11:26", "Il riepilogo con numero di lotto e quantità è stato inviato all’esportatore su WhatsApp."],
+        ],
+      },
+      note: "Il riepilogo è una stima e lo indica chiaramente; la fattura proforma è emessa dall’esportatore. La configurazione con il vostro magazzino viene pianificata come progetto pilota.",
+      whatsapp: "Buongiorno, esportiamo marmo e pietra naturale. Vorremmo una demo dello showroom di lastre Mechadux.",
+    },
+    es: {
+      slug: "marmol-piedra-natural",
+      name: "Exportadores de mármol y piedra natural",
+      summary: "El comprador ve la tabla a escala real en un ambiente, en su teléfono, y calcula cantidades y resumen de presupuesto en la misma página.",
+      title: "Sus tablas en stock, ambientadas en el teléfono del comprador",
+      intro:
+        "El comprador escanea el código QR de la tabla o abre un enlace. Ve la tabla a libro abierto y en un ambiente, calcula cuántas tablas necesita y solicita un presupuesto. Sin instalar ninguna aplicación.",
+      challenges: [
+        "La foto de una tabla no muestra cómo quedarán las vetas en una pared o una encimera; el comprador pide muestras y más imágenes antes de decidir.",
+        "La superficie, la merma y el número de tablas se concretan por mensaje; cada corrección abre otra ronda.",
+        "De vuelta en su país, el comprador ya no tiene a mano el lote ni las medidas de la tabla que vio en la feria.",
+      ],
+      outcomes: [
+        { title: "Vista en el ambiente", text: "La tabla aparece a tamaño real, en colocación recta, a libro abierto o a libro abierto de cuatro tablas, en un baño, el vestíbulo de un hotel y una isla de cocina." },
+        { title: "Cálculo de tablas", text: "El comprador introduce metros cuadrados o ancho × largo y ve el número de tablas con la merma, el total estimado y si hay stock suficiente." },
+        { title: "Resumen listo para enviar", text: "El resumen A4 de una página se imprime o se envía por WhatsApp o correo electrónico. No se pide nombre ni teléfono al comprador." },
+        { title: "Un código QR por lote", text: "El código abre la textura, las medidas, el espesor y el stock del lote. La página está en turco, inglés y árabe." },
+      ],
+      gallery: {
+        title: "La misma tabla, en su lugar de uso",
+        captions: ["Baño, libro abierto", "Vestíbulo de hotel, libro abierto de cuatro tablas", "Isla de cocina, colocación recta"],
+        note: "Las imágenes son infografías realizadas con tablas de ejemplo ficticias.",
+      },
+      scenario: {
+        place: "Verona, Italia — feria de la piedra natural",
+        steps: [
+          ["11:20", "Un estudio de arquitectura de Dubái escaneó el código QR de una tabla en el stand; la página se abrió en árabe."],
+          ["11:22", "La tabla se examinó a libro abierto en el ambiente de vestíbulo de hotel."],
+          ["11:24", "Con 45,5 m² y un 20 % de merma, la página indicó 10 tablas, 57 m² en total."],
+          ["11:26", "El resumen con el número de lote y las cantidades se envió al exportador por WhatsApp."],
+        ],
+      },
+      note: "El resumen es una estimación y así lo indica; la factura proforma la emite el exportador. La puesta en marcha con su propio stock se planifica como proyecto piloto.",
+      whatsapp: "Hola, exportamos mármol y piedra natural. Nos gustaría una demostración del showroom de tablas de Mechadux.",
     },
   },
 ];
